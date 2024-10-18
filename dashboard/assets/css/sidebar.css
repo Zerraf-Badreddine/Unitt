@@ -1,0 +1,125 @@
+body {
+  background-color: var(--dark-color-alt);
+}
+.container {
+  display: flex;
+}
+.sidebar {
+  width: 250px;
+  background-color: var(--dark-color);
+  padding: 20px;
+  box-sizing: border-box;
+  position: fixed;
+  bottom: 0px;
+  top: 0;
+  transition: width 0.3s ease;
+}
+
+.sidebar.minimized {
+  width: 80px;
+}
+
+
+.profile {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.profile img {
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+}
+.profile .name {
+  font-size: 14px;
+  color: var(--half-white);
+  margin-left: 10px;
+}
+.profile .role {
+  font-size: 12px;
+  color: var(--secondary-text);
+  margin-left: 10px;
+}
+
+.nav-items {
+  list-style: none;
+  padding: 0;
+}
+.nav-items li {
+  margin-bottom: 20px;
+}
+
+.nav-items li a {
+  color: var(--half-white);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  border-radius: 5px;
+  transition: background-color 0.3s;
+  gap: 10px;
+}
+
+.nav-items li a:hover {
+  background-color: var(--second-color);
+}
+.footer {
+  position: absolute;
+  bottom: 20px;
+  width: 210px;
+}
+.footer .logout {
+  display: flex;
+  align-items: center;
+  color: var(--half-white);
+  text-decoration: none;
+  padding: 10px;
+  border-radius: 5px;
+  transition: 0.3s;
+  outline: solid 3px var(--second-color);
+}
+
+.footer .logout i {
+  margin-right: 10px;
+}
+.footer .logout:hover {
+  background-color: var(--second-color);
+}
+/* .content {
+  flex-grow: 1;
+  background-color: #1a1a1a;
+  padding: 20px;
+  color: #ffffff;
+} */
+.toggle-btn {
+  position: absolute;
+  top: 10px;
+  right: -15px;
+  background-color: var(--second-color);
+  color: var(--half-white);
+  border: none;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.sidebar.minimized .profile .name,
+.sidebar.minimized .profile .role,
+.sidebar.minimized .search,
+.sidebar.minimized .footer {
+  display: none;
+}
+.sidebar.minimized .nav-items li a {
+  justify-content: center;
+}
+.sidebar.minimized .nav-items li a span {
+  display: none;
+}
+.sidebar.minimized .toggle-btn {
+  transform: rotate(180deg);
+}
