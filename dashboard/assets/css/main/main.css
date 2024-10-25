@@ -1,0 +1,15 @@
+body
+{
+    display: flex;
+}
+
+.txt
+{
+    color: var(--color-white);
+}
+
+.content
+{
+    margin-left: 250px;
+    transition: 0.3s;
+}

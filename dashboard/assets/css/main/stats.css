@@ -14,8 +14,7 @@ input[type="date"] {
 }
 /* remove calendar icon for all browsers */
 
-input[type="date"]
-{
+input[type="date"] {
   padding: 5px 10px;
   text-align: center;
   background-color: var(--color-light-dark);
@@ -27,13 +26,18 @@ input[type="date"]
   box-shadow: var(--box-shadow);
 }
 
-input[type="date"]:hover
-{
-    box-shadow: none;
+input[type="date"]:hover {
+  box-shadow: none;
 }
 
 input[type="date"]:focus {
   outline: none;
+}
+
+.content .top-container .title {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .numbers {
@@ -50,7 +54,7 @@ input[type="date"]:focus {
   align-items: center;
   justify-content: center;
   border-radius: 2rem;
-  padding: 1.4rem;
+  padding: 1.2rem;
   background-color: var(--color-light-dark);
   box-shadow: var(--box-shadow);
   transition: 0.15s;
@@ -100,34 +104,33 @@ input[type="date"]:focus {
   gap: 1rem;
 }
 
-.new-users
-{
+.new-users {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding: 1.4em;
+  gap: 1rem;
   background-color: var(--color-light-dark);
   border-radius: 2rem;
   box-shadow: var(--box-shadow);
+  padding: 1.2rem;
   transition: 0.15s;
   cursor: pointer;
   margin-top: 1rem;
 }
 
-.new-users:hover
-{
-    box-shadow: none;
+.new-users:hover {
+  box-shadow: none;
 }
 
-.new-users .header {
-  margin: 0 0 1rem;
+.new-users h3 {
   display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-align: left;
 }
 
 .new-users-container {
   display: flex;
   gap: 1rem;
-  width: 100%;
   justify-content: space-evenly;
 }
 
@@ -156,7 +159,7 @@ input[type="date"]:focus {
 .recent-operations table {
   background-color: var(--color-light-dark);
   width: 100%;
-  padding: 1.4rem;
+  padding: 1.2rem;
   text-align: center;
   box-shadow: var(--box-shadow);
   border-radius: 2rem;
@@ -171,6 +174,9 @@ input[type="date"]:focus {
 .recent-operations table thead h3 {
   text-align: left;
   margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 }
 
 .recent-operations table tbody td {
@@ -180,7 +186,7 @@ input[type="date"]:focus {
   color: var(--secondary-text);
 }
 
-.recent-operations table tbody td:last-child {
+.recent-operations table tbody td-child {
   border: none;
 }
 
@@ -205,123 +211,226 @@ input[type="date"]:focus {
   color: var(--color-warning);
 }
 
-
-.reminder
-{
-    display: flex;
-    flex-direction: column;
-    background-color: var(--color-light-dark);
-    padding: 1.4rem;
-    text-align: center;
-    box-shadow: var(--box-shadow);
-    border-radius: 2rem;
-    margin-top: 1rem;  
-    transition: 0.15s;
+.reminder {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-light-dark);
+  padding: 1.2rem;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  border-radius: 2rem;
+  margin-top: 1rem;
+  transition: 0.15s;
 }
 
-.reminder:hover
-{
-    box-shadow: none;
+.reminder:hover {
+  box-shadow: none;
 }
 
 .reminder .header,
 .reminder .header .title,
-.reminder .header .icons
-{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
+.reminder .header .icons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.reminder .header .icons
-{
-    gap: 1.5rem;
+.reminder .header .icons {
+  gap: 1.5rem;
 }
 
-.reminder .header .icons i
-{
-    cursor: pointer;
+.reminder .header .icons i {
+  cursor: pointer;
 }
 
-.reminder .content
-{
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin: 0;
-    padding-left: 0; padding-right: 0;
+.reminder .content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 0;
+  padding-right: 0;
 }
 
-.reminder .content .remind
-{
-    background-color: var(--color-background);
-    display: flex;
-    flex-direction: column;
-    padding: 0.8rem;
-    border-radius: 0.4rem;
+.reminder .content .remind {
+  background-color: var(--color-background);
+  display: flex;
+  flex-direction: column;
+  padding: 0.8rem;
+  border-radius: 0.4rem;
 }
 
-.reminder .content .remind
-{
-    border-left: solid 0.8rem;
+.reminder .content .remind {
+  border-left: solid 0.8rem;
 }
 
-.reminder .content .remind span
-{
-    text-align: left;
+.reminder .content .remind span {
+  text-align: left;
+  font-size: 12px;
+  color: var(--secondary-text);
+}
+
+.reminder .content .remind .admin {
+  color: var(--color-blue);
+}
+
+.reminder .content .remind .reminder-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.reminder .content .success {
+  border-color: var(--color-success);
+}
+
+.reminder .content .danger {
+  border-color: var(--color-danger);
+}
+
+.reminder .content .warning {
+  border-color: var(--color-warning);
+}
+
+.reminder .content .remind .fa-regular {
+  margin-right: 0.2rem;
+}
+
+.reminder .content .success .fa-regular {
+  color: var(--color-success);
+}
+
+.reminder .content .danger .fa-regular {
+  color: var(--color-danger);
+}
+
+.reminder .content .warning .fa-regular {
+  color: var(--color-warning);
+}
+
+.reminder .content .fa-solid {
+  cursor: pointer;
+}
+
+@media (max-width: 1178px) {
+  .numbers {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .bottom-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 955px) {
+  .numbers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .users-reminder-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 735px) {
+  .sidebar {
+    width: 80px !important;
+  }
+
+  main {
+    margin-left: 80px !important;
+  }
+
+  .sidebar .profile .name,
+  .sidebar .profile .role,
+  .sidebar .search,
+  .sidebar .footer {
+    display: none;
+  }
+
+  .sidebar .nav-items li a {
+    justify-content: center;
+  }
+
+  .sidebar .nav-items li a:hover {
+    justify-content: center;
+    transform: none;
+  }
+
+  .sidebar .nav-items li a span {
+    display: none;
+  }
+
+  .sidebar .toggle-btn {
+    transform: rotate(180deg);
+  }
+
+  .numbers {
+    grid-template-columns: 1fr;
+  }
+
+  .bottom-container {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .new-users-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .card-icon {
+    height: 60px;
+    width: 60px;
+  }
+
+  .teachers-number {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 593px) {
+  .numbers {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar div,
+  .sidebar ul {
+    display: none;
+  }
+
+  .sidebar {
+    width: 0 !important;
+    padding: 10px !important;
+  }
+  main {
+    margin-left: 10px !important;
+  }
+
+  .sidebar .toggle-btn {
+    left: 3px;
+  }
+
+  table thead tr th:nth-child(3),
+  table thead tr th:nth-child(4),
+  table tbody tr td:nth-child(3),
+  table tbody tr td:nth-child(4),
+  table tbody tr td:nth-child(5) {
+    display: none;
+  }
+
+  .card-icon {
+    height: 50px;
+    width: 50px;
+  }
+
+  .teachers-number {
+    font-size: 20px;
+  }
+
+  input[type="date"] {
+    padding: 3px 6px;
     font-size: 12px;
-    color: var(--secondary-text);
-}
-
-.reminder .content .remind .admin
-{
-    color: var(--color-blue);
-}
-
-.reminder .content .remind .reminder-info
-{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.reminder .content .success
-{
-    border-color: var(--color-success);
-}
-
-.reminder .content .danger
-{
-    border-color: var(--color-danger);
-}
-
-.reminder .content .warning
-{
-    border-color: var(--color-warning);
-}
-
-.reminder .content .remind .fa-regular
-{
-    margin-right: 0.2rem;
-}
-
-.reminder .content .success .fa-regular
-{
-    color: var(--color-success);
-}
-
-.reminder .content .danger .fa-regular
-{
-    color: var(--color-danger);
-}
-
-.reminder .content .warning .fa-regular
-{
-    color: var(--color-warning);
-}
-
-.reminder .content .fa-solid
-{
-    cursor: pointer;
+  }
 }

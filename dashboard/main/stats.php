@@ -16,7 +16,10 @@
         <?php include("../components/sidebar.php"); ?>
         <main class="content">
             <div class="top-container">
-                <h1 class="txt title">Statistics</h1>
+                <h1 class="txt title">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Statistics</span>
+                </h1>
                 <input type="date">
                 <section class="numbers">
                     <div class="card-number">
@@ -85,9 +88,10 @@
             <div class="bottom-container">
                 <div class="bottom-left-container">
                     <section class="new-users">
-                        <div class="header">
-                            <h3>New Users</h3>
-                        </div>
+                        <h3>
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span>New Users</span>
+                        </h3>
                         <div class="new-users-container">
                             <div class="user">
                                 <img src="https://placehold.co/60x60" alt="User-img">
@@ -116,7 +120,10 @@
                         <table>
                             <thead>
                                 <th>
-                                    <h3>Recent Operations</h3>
+                                    <h3>
+                                        <i class="fas fa-history"></i>
+                                        <span>Recent</span>
+                                    </h3>
                                 </th>
                                 <tr>
                                     <th>Operation</th>
@@ -223,7 +230,7 @@
         </main>
     </div>
 
-    <script src="../assets/js/sidebar.js"></script>
+    <!-- <script src="../assets/js/sidebar.js"></script> -->
 </body>
 
 </html>
