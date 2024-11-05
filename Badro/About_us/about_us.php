@@ -6,10 +6,11 @@
     <title>About Us</title>
     <link rel="stylesheet" href="about_us.css" />
     <link rel="stylesheet" href="../Component/footer/footer.css" />
+    <link rel="stylesheet" href="../public/assets/css/navbar.css" />
     <script src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
   </head>
   <body>
-  <?php include '../Component/navbar/navbar.html'; ?>
+  <?php include '../../public/components/navbar.php'; ?>
     <main>
       <div class="container-frame">
         <div class="wrapper">
