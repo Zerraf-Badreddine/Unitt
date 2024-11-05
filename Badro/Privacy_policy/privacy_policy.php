@@ -6,7 +6,7 @@
   <title>Privacy Policy | unitt</title>
   <link rel="stylesheet" href="privacy_policy.css">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../public/assets/css/navbar.css" />
+  <link rel="stylesheet" href="../../public/assets/css/navbar.css" />
 
 </head>
 
