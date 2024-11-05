@@ -1,0 +1,30 @@
+/* Custom Scrollbar for WebKit browsers (Chrome, Safari, Edge) */
+textarea::-webkit-scrollbar {
+    width: 10px;
+    /* Slimmer scrollbar for minimalistic look */
+}
+
+textarea::-webkit-scrollbar-thumb {
+    background-color: #3a3a3a;
+    /* Modern blue tone for scrollbar thumb */
+    border-radius: 5px;
+    /* Rounded scrollbar thumb */
+}
+
+textarea::-webkit-scrollbar-thumb:hover {
+    background-color: #3a3a3a;
+    /* Darker blue on hover */
+}
+
+textarea::-webkit-scrollbar-track {
+    background-color: #3a3a3a;
+    /* Light scrollbar track to blend with background */
+}
+
+/* Custom Scrollbar for Firefox */
+textarea {
+    scrollbar-width: thin;
+    /* Thin scrollbar for minimalistic look */
+    scrollbar-color: #716aa4 #3a3a3a;
+    /* Blue thumb and light track */
+}

@@ -1,0 +1,73 @@
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 500px;
+    background-color: var(--color-light-dark);
+    border-radius: 25px;
+    display: flex;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 10px;
+}
+
+.email-icon {
+    border-radius: 50%;
+    border: 2px solid var(--color-success);
+    padding: 5px 15px;
+    font-size: 2.5rem;
+    color: var(--color-success);
+}
+
+.title {
+    font-size: 2rem;
+    color: var(--color-white);
+    margin: 20px 0;
+    text-align: center;
+}
+
+#inst {
+    font-size: 1.03rem;
+    color: var(--color-white);
+    text-align: center;
+}
+
+.btn {
+    width: 120px;
+    margin: 20px 0;
+    background-color: var(--secondary-text);
+    border: none;
+    outline: none;
+    height: 49px;
+    border-radius: 49px;
+    color: var(--color-white);
+    text-transform: uppercase;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--color-second);
+}
+
+.btn:active {
+    transform: scale(0.95);
+}
+
+@media screen and (max-width: 550px) {
+    .container {
+        width: 90%;
+    }
+}
