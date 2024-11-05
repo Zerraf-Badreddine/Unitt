@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="../assets/css/generalStyle.css" />
   <link rel="stylesheet" href="../assets/css/editProfile.css" />
   <link rel="stylesheet" href="../assets/css/customTextArea.css" />
+  <link rel="stylesheet" href="../assets/css/navbar.css">
   <script defer src="../assets/js/customTextArea.js"></script>
   <script src="https://kit.fontawesome.com/9d55e2c040.js" crossorigin="anonymous"></script>
   <title>Edit Profile</title>

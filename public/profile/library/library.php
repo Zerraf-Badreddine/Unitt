@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="../../assets/css/generalStyle.css" />
   <link rel="stylesheet" href="../../assets/css/library.css" />
+  <link rel="stylesheet" href="../assets/css/navbar.css">
   <title>Library</title>
 </head>
 
