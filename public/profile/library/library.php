@@ -11,7 +11,7 @@
 
 <body>
 <header>
-  <?php include '../../components/header.php'?>
+  <?php include '../../components/navbar.php'?>
   </header>
   <div class="desc-section">
     <div>
