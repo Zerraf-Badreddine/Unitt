@@ -49,6 +49,10 @@
               <div>Don't have educational email? <span>Contact Us</span></div>
             </div>
             <div class="input-field">
+              <input type="text" placeholder="" required>
+              <label><i class="fa-solid fa-lock"></i> University name</label>
+            </div>
+            <div class="input-field">
               <input type="password" placeholder="" required>
               <label><i class="fa-solid fa-lock"></i> password</label>
             </div>
