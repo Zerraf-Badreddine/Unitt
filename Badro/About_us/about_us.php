@@ -31,7 +31,7 @@
             </div>
           </div>
           <div class="logo">
-            <img id="logo" src="img/etc.png" alt="" />
+            <p id="logo-p">UNItt</p>
           </div>
         </div>
         <div class="scroll-down-container">
@@ -213,7 +213,7 @@
 
                 <div class="content">
                     <div class="contentBx">
-                      <h3>Zerraf Badreddine<br><span>UI/UX Designer</span></h3>
+                      <h3>Akram Khaled Belbakhouche<br><span>UI/UX Designer</span></h3>
                     </div>
                     <ul class="sci">
                         <li style="--i: 1">
