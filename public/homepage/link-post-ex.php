@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="assets/css/general.css">
@@ -9,6 +10,8 @@
     <link rel="stylesheet" href="assets/css/sidebar-styles.css">
     <link rel="stylesheet" href="assets/css/notifications-styles.css">
     <link rel="stylesheet" href="assets/css/comments.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
+
 
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,11 +23,16 @@
 
 <body>
     <div class="container">
+        <div class="header-container">
+            <?php include 'components/navbar.php'; ?>
+        </div>
         <div class="univerces-bar sidebar">
             <?php include 'components/sidebar.php'; ?>
         </div>
         <div class="posts-section">
-            <?php include 'components/post-link.php'; ?>
+            <div class="feed-container">
+                <?php include 'components/post-link.php'; ?>
+            </div>
         </div>
         <div class="notifications-bar notifications-sidebar">
             <?php include 'components/notifications.php'; ?>
@@ -32,4 +40,5 @@
         <?php include 'components/uni-noti-resp.php'; ?>
     </div>
 </body>
+
 </html>

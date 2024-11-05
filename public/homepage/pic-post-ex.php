@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="assets/css/sidebar-styles.css">
     <link rel="stylesheet" href="assets/css/notifications-styles.css">
     <link rel="stylesheet" href="assets/css/comments.css">
+    <link rel="stylesheet" href="assets/css/navbar.css">
 
 
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
@@ -21,7 +22,10 @@
 </head>
 
 <body>
-    <div class="container">
+<div class="container">
+        <div class="header-container">
+            <?php include 'components/navbar.php'; ?>
+        </div>
         <div class="univerces-bar sidebar">
             <?php include 'components/sidebar.php'; ?>
         </div>
