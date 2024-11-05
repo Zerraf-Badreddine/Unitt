@@ -1,0 +1,169 @@
+@import url(general.css);
+
+.login-form
+{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    /* for all browsers */
+    transform: translate(-50%, -50%);
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -o-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    /* for all browsers */
+
+    border-radius: 15px;
+    box-shadow: 0 0 15px var(--second-color);
+    padding: 10px 30px;
+}
+
+.txt
+{
+    text-transform: capitalize;
+    color: var(--half-white);
+}
+
+.title
+{
+    font-size: 50px;
+    text-align: center;
+}
+
+.inputs
+{
+    display: flex;
+    flex-direction: column;
+}
+
+.input
+{
+    padding: 15px 40px;
+    background-color: var(--gray-color-alt);
+    width: 300px;
+    border: none;
+    border-radius: 5px;
+    font-family: poppins;
+    font-size: 15px;
+    color: var(--gray-color);
+    margin: 10px 0;
+}
+
+.input:focus
+{
+    outline: none;
+}
+
+.buttons
+{
+    padding: 15px 0;
+    display: flex;
+    gap: 10px;
+}
+
+.button
+{
+    font-family: poppins;
+    padding: 8px 15px;
+    font-size: 16px;
+    border-radius: 5px;
+    flex: 1;
+    cursor: pointer;
+    border: none;
+    transition: 0.08s;
+}
+
+
+
+.button:active
+{
+    outline: solid 4px var(--second-color);
+    scale: 0.9;
+}
+
+.button:hover
+{
+    opacity: 0.9;
+}
+
+.forgot
+{
+    text-align: center;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 15px;
+    color: var(--second-color);
+    transition: 0.3s;
+}
+
+.forgot:hover
+{
+    scale: 1.1;
+}
+
+.fa-user, .fa-lock
+{
+    position: absolute;
+    left: 10px;
+    color: var(--half-white);   
+}
+
+.fa-eye, .fa-eye-slash
+{
+    right: 10px;
+    position: absolute;
+    color: var(--half-white);
+    cursor: pointer;
+}
+
+.user-div, .pass-div
+{
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.alert
+{
+    position: fixed;
+    width: 300px;
+    height: 100px;
+    background-color: rgb(239, 48, 48);
+    z-index: 9999;
+    top: 30px;
+    left: -300px;
+    border-left: solid 12px var(--danger-color);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    padding-left: 10px;
+    transition: left 0.3s ease;
+}
+
+.alert.show
+{
+    left: 20px;
+    animation: pulse 0.7s ease-in-out;
+}
+
+.alert i
+{
+    position: absolute;
+    left: 5px;
+    font-size: 18px;
+}
+
+@keyframes pulse
+{
+    0%, 100%{
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    25%, 75% {
+        transform: scale(0.9);
+    }
+}

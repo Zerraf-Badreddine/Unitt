@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>main page</title>
+    <link rel="stylesheet" href="../assets/css/general.css" />
+    <link rel="stylesheet" href="../assets/css/sidebar.css">
+</head>
+
+<body>
+
+    <nav class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="profile">
+                <img src="https://placehold.co/40x40" alt="profile picture">
+                <div>
+                    <div class="name">Akram Belbakhouche</div>
+                    <div class="role">Admin</div>
+                </div>
+            </div>
+
+            <ul class="nav-items">
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-rss"></i>
+                        <span>Feeds</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-user"></i>
+                        <span>Users</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-flag"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-folder-plus"></i>
+                        <span>UniVerse Requests</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <span>Register Requests</span>
+                    </a>
+                </li>
+            </ul>
+
+            <div class="footer">
+                <a class="logout" href="#">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+
+            <button class="toggle-btn" onclick="toggleSidebar()">
+                <i class="fas fa-chevron-left"></i>
+            </button>
+    </nav>
+
+    <script src="../assets/js/sidebar.js"></script>
+</body>
+
+</html>
