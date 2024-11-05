@@ -79,7 +79,7 @@
             <label><i class="fa-regular fa-envelope"></i><span> Phone Number</span></label>
           </div>
         </div>
-        <div class="buttons">
+        <div class="btns">
           <a href="profile.php"> <input type="button" value="cancel" /></a>
           <input type="submit" name="save" value="Save" />
         </div>
