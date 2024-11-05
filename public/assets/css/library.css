@@ -1,0 +1,380 @@
+.desc-section {
+    margin: 110px 0px 0px 80px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+}
+
+.desc-title {
+    color: white;
+    font-weight: bold;
+    font-size: 2.5rem;
+}
+
+.desc {
+    font-size: 22px;
+    color: white;
+    width: 350px;
+    margin: 15px 0 40px 0;
+}
+
+.add {
+    display: flex;
+    flex-direction: row;
+    width: fit-content;
+    color: var(--color-white);
+    font-weight: 500;
+    font-size: 24px;
+
+}
+
+.button-style {
+    background-color: var(--secondary-text);
+    border: 1px solid #ebebeb;
+    border-radius: 25px;
+    box-shadow: 0px 0px 0.4rem #101010;
+    padding: 7px 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.add i {
+    margin-top: 3px;
+    margin-right: 3px;
+}
+
+.button-style:hover {
+    background-color: var(--color-second);
+}
+
+.button-style:active {
+    transform: scale(0.95);
+    box-shadow: inset 1px 1px 0.2rem #101010;
+}
+
+.module-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--color-white);
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 20px 0px 15px 0px;
+    width: 100%;
+}
+
+.line-left {
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-second);
+    border-radius: 5px;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+.line-right {
+    flex-grow: 1;
+    height: 3px;
+    background-color: var(--color-second);
+    border-radius: 5px;
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+}
+
+.module-content {
+    margin-left: 15px;
+    overflow: hidden;
+    transition: height 1s ease, opacity 1s ease, transform 1s ease;
+}
+
+.course,
+.worksheets,
+.books,
+.resources {
+    font-size: 24px;
+    color: white;
+    font-weight: 500;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    margin: 5px 15px;
+    font-size: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+ul li {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-weight: 500;
+    cursor: pointer;
+    position: relative;
+    height: 260px;
+    width: 220px;
+    background-color: var(--color-dark-dark);
+    border-radius: 8px;
+    /* border: 2px solid #ebebeb; */
+    color: var(--secondary-text);
+    font-size: 18px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    margin-top: 10px;
+    text-align: center;
+    transition: all 0.3s ease;
+    padding: 2px;
+}
+
+ul li:hover {
+    scale: 1.03;
+}
+
+ul li:active {
+    transform: scale(0.96);
+}
+
+ul li div {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+ul li div i {
+    position: absolute;
+    font-size: 28px;
+}
+
+ul li p {
+    padding: 3px;
+    color: var(--color-white);
+}
+
+.add-content {
+    font-size: 24px;
+}
+
+ul li:last-child i {
+    position: static;
+}
+
+.preview {
+    width: 90%;
+    height: 85%;
+    background-image: url("logic_book.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.no-click {
+    pointer-events: none;
+    /* Disables clicking */
+    cursor: not-allowed;
+}
+
+.add-module {
+    position: fixed;
+    width: 400px;
+    top: 50%;
+    left: 50%;
+    z-index: 10;
+    border-radius: 12px;
+    background-color: var(--color-light-dark);
+    box-shadow: 0px 0px 0.4em #131212;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    padding: 15px;
+    transition: 0.4s;
+    transform: translate(-50%, -50%) scale(0);
+    display: flex;
+    justify-content: center;
+
+}
+
+.done {
+
+    width: fit-content !important;
+    color: white;
+    padding: 5px 10px;
+    font-size: 18px;
+    margin-top: 7px;
+    align-self: center;
+
+}
+
+.add-module-active {
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.add-module div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.add-module i {
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+}
+
+input {
+    height: 35px;
+    width: 80%;
+    font-size: 15px;
+    background-color: var(--color-background);
+    color: white;
+    padding: 20px 5px;
+    border: 1px solid white;
+    font-family: "Poppins";
+    border-radius: 12px;
+}
+
+
+input:focus {
+    outline: none;
+    box-shadow: 0px 0px 4px rgba(141, 126, 126, 0.5);
+    background-color: var(--color-dark-dark);
+    border: 1px solid var(--secondary-text);
+}
+
+label {
+    position: absolute;
+    font-size: 16px;
+    color: #727566;
+    font-weight: normal;
+    top: 22px;
+    left: 30px;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    text-transform: lowercase;
+}
+
+input:focus+label,
+input:not(:placeholder-shown)+label,
+textarea:focus+label,
+textarea:not(:placeholder-shown)+label {
+    top: 3px;
+    left: 30px;
+    padding: 1px 3px;
+    background-color: var(--color-background);
+    border-radius: 8px;
+    color: white;
+    outline: solid 1px #c0c1db;
+    font-size: 13px;
+}
+
+.add-content-section {
+    position: fixed;
+    width: 400px;
+    top: 50%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-50%) rotateX(90deg);
+    z-index: 10;
+    border-radius: 20px;
+    background-color: #3a3a3a;
+    box-shadow: 0px 0px 0.4em #131212;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: column;
+    padding: 15px;
+    transition: 0.9s;
+}
+
+.add-content-section div {
+    width: 100%;
+}
+
+.add-content-section div div {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 0px 15px;
+    position: relative;
+}
+
+.add-content-section .done {
+    margin-top: 20px;
+}
+
+.add-content-section div i {
+    font-size: 25px;
+    color: white;
+    cursor: pointer;
+}
+
+.add-content-section div div label {
+    position: absolute;
+    font-size: 16px;
+    color: #727566;
+    font-weight: normal;
+    top: 8px;
+    left: 22px;
+    pointer-events: none;
+    transition: all 0.2s ease;
+    text-transform: lowercase;
+}
+
+.add-content-section div div input:focus+label,
+.add-content-section div div input:not(:placeholder-shown)+label {
+    top: -10px;
+    left: 20px;
+    padding: 1px 3px;
+    background-color: #1e1e1e;
+    border-radius: 8px;
+    color: white;
+    outline: solid 1px #c0c1db;
+    font-size: 13px;
+}
+
+.add-content-active {
+    transform: translateX(-50%) translateY(-50%) rotateX(0deg);
+}
+
+@media screen and (max-width: 430px) {
+
+    .module-title {
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    ul li {
+        width: 150px;
+        height: 180px;
+
+    }
+}
+
+@media screen and (max-width: 650px) {
+
+    .module-title {
+        font-size: 24px;
+        font-weight: 700;
+    }
+
+    ul li {
+        width: 150px;
+        height: 180px;
+
+    }
+
+    ul li p {
+        font-size: 14px;
+    }
+
+    .desc-section {
+        margin-left: 40px;
+    }
+}
