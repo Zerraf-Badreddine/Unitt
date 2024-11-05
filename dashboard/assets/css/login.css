@@ -1,4 +1,9 @@
-@import url(general.css);
+@import url("general.css");
+
+body
+{
+    background-color: var(--color-background);
+}
 
 .login-form
 {
@@ -12,16 +17,15 @@
     -o-transform: translate(-50%, -50%);
     -ms-transform: translate(-50%, -50%);
     /* for all browsers */
-
     border-radius: 15px;
-    box-shadow: 0 0 15px var(--second-color);
+    box-shadow: 0 0 15px var(--color-second);
     padding: 10px 30px;
 }
 
 .txt
 {
     text-transform: capitalize;
-    color: var(--half-white);
+    color: var(--color-white);
 }
 
 .title
@@ -39,19 +43,19 @@
 .input
 {
     padding: 15px 40px;
-    background-color: var(--gray-color-alt);
+    background-color: var(--color-light-dark);
     width: 300px;
     border: none;
     border-radius: 5px;
     font-family: poppins;
     font-size: 15px;
-    color: var(--gray-color);
+    color: var(--secondary-text);
     margin: 10px 0;
 }
 
 .input:focus
 {
-    outline: none;
+    outline: solid 2px var(--color-second);
 }
 
 .buttons
@@ -73,11 +77,9 @@
     transition: 0.08s;
 }
 
-
-
 .button:active
 {
-    outline: solid 4px var(--second-color);
+    outline: solid 4px var(--color-second);
     scale: 0.9;
 }
 
@@ -92,7 +94,7 @@
     text-decoration: underline;
     cursor: pointer;
     font-size: 15px;
-    color: var(--second-color);
+    color: var(--color-second);
     transition: 0.3s;
 }
 
@@ -105,14 +107,14 @@
 {
     position: absolute;
     left: 10px;
-    color: var(--half-white);   
+    color: var(--color-white);   
 }
 
 .fa-eye, .fa-eye-slash
 {
     right: 10px;
     position: absolute;
-    color: var(--half-white);
+    color: var(--color-white);
     cursor: pointer;
 }
 
@@ -131,8 +133,9 @@
     background-color: rgb(239, 48, 48);
     z-index: 9999;
     top: 30px;
-    left: -300px;
-    border-left: solid 12px var(--danger-color);
+    /* left: -300px; */
+    left: 10px;
+    border-left: solid 12px var(--color-danger);
     color: white;
     display: flex;
     align-items: center;

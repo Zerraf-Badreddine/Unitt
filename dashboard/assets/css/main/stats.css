@@ -34,12 +34,6 @@ input[type="date"]:focus {
   outline: none;
 }
 
-.content .top-container .title {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-
 .numbers {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

@@ -1,0 +1,156 @@
+#register-requests {
+  background-color: var(--color-second);
+}
+
+.table-container table thead tr th button {
+  all: unset;
+  cursor: pointer;
+  margin-left: 0.2rem;
+}
+
+table tbody tr td {
+  font-size: 14px;
+  color: var(--secondary-text);
+}
+
+table tbody tr td a,
+table tbody tr td i {
+  color: var(--color-blue);
+}
+
+table tbody tr td .role {
+  font-weight: 600;
+}
+
+table tbody tr .concern {
+  width: 200px;
+  height: 100%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+  overflow-y: auto;
+}
+
+table tbody tr .actions .btn.accept {
+  background-color: var(--color-success);
+}
+
+table tbody tr .actions .btn.refuse {
+  background-color: var(--color-danger);
+}
+
+table tbody tr .actions .btn i {
+  color: var(--color-white);
+}
+
+table tbody tr td .actions.accepted,
+table tbody tr td .actions i {
+  color: var(--color-success);
+}
+
+table tbody tr td .actions.refused {
+  color: var(--color-danger);
+}
+
+.handeled-requests-list table tbody tr td .actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+}
+
+.requests-list {
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 1364px) {
+  table tbody tr .concern {
+    -webkit-line-clamp: 3;
+  }
+  table tbody tr td .actions {
+    display: grid;
+    gap: 0.5rem;
+  }
+  table tbody tr td .actions .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+  }
+}
+
+@media (max-width: 832px) {
+  .sidebar {
+    width: 80px !important;
+  }
+  main {
+    margin-left: 80px !important;
+  }
+  .sidebar .profile .name,
+  .sidebar .profile .role,
+  .sidebar .search,
+  .sidebar .footer {
+    display: none;
+  }
+  .sidebar .nav-items li a {
+    justify-content: center;
+  }
+  .sidebar .nav-items li a:hover {
+    transform: none;
+  }
+  .sidebar .nav-items li a span {
+    display: none;
+  }
+  .sidebar .toggle-btn {
+    transform: rotate(180deg);
+  }
+  .table-container,
+  .banned-reports-list .table-container {
+    max-height: 12rem;
+  }
+  .search-filter input,
+  .search-filter .filters button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .table-container table {
+    font-size: 12px;
+  }
+  table tbody tr .concern {
+    -webkit-line-clamp: 4;
+  }
+}
+
+@media (max-width: 539px) {
+  .sidebar div,
+  .sidebar ul {
+    display: none;
+  }
+
+  .sidebar {
+    width: 0 !important;
+    padding: 10px !important;
+  }
+  main {
+    margin-left: 10px !important;
+  }
+
+  .sidebar .toggle-btn {
+    left: 3px;
+  }
+  .search-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filter .search-bar {
+    width: 100%;
+  }
+
+  .search-filter .filters {
+    width: 100%;
+    margin-left: 2px; /*outline of the search bar*/
+  }
+}
