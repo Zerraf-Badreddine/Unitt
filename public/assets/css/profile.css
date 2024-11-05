@@ -1,0 +1,373 @@
+.container {
+    display: grid;
+    grid-template-columns: 2fr 4fr;
+    margin-top: 80px;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--color-light-dark);
+    padding: 0px 4% 15px;
+    margin-top: 110px;
+    margin-left: 25px;
+    border-radius: 15px;
+    height: fit-content;
+    box-shadow: 0px 0px 0.4em var(--color-dark-dark);
+}
+
+#profile-pic {
+    border-radius: 50%;
+    border: 4px solid var(--secondary-text);
+    box-shadow: 0px 0px 0.4em var(--secondary-text);
+    height: 200px;
+    width: 200px;
+    transform: translateY(-50%);
+}
+
+.info-section {
+    transform: translateY(-90px);
+    color: var(--color-white);
+}
+
+.user-name {
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.user-name i {
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.user-name i:hover {
+    color: var(--color-white);
+}
+
+.user-name::after {
+    content: "(Student)";
+    display: block;
+    font-size: 23px;
+}
+
+.bio {
+    margin-top: 15px;
+    font-size: 16px;
+}
+
+.title,
+.user-name,
+.user-name a,
+.lib a {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--secondary-text);
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+    margin: 0;
+}
+
+ul li i,
+.lib i,
+.Uni-name i {
+    margin-right: 5px;
+}
+
+.ul-style li,
+.Uni-name {
+    font-size: 16px;
+    transition: 0.3s ease;
+    padding: 3px;
+    cursor: pointer;
+    width: fit-content;
+}
+
+.ul-style li:hover,
+.Uni-name:hover {
+    transform: translatex(-15px);
+    color: var(--color-second);
+}
+
+.Uni-name {
+    padding-left: 40px;
+}
+
+.lib {
+    padding: 5px 0px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.lib:hover {
+    transform: scale(1.1);
+    color: var(--color-second);
+}
+
+.activity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 40px;
+}
+
+@media screen and (max-width: 850px) {
+    .container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .profile-info {
+        margin: 110px 30px 0px 30px;
+    }
+
+    .activity ul {
+        padding: 0px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .links li,
+    .Uni-name {
+        font-size: 14px;
+    }
+
+    .title,
+    .user-name {
+        font-size: 24px;
+    }
+
+    .bio {
+        font-size: 14px;
+    }
+}
+
+.create-post {
+    display: flex;
+    margin-bottom: 10px;
+}
+
+.create-post-btn {
+    background-color: var(--color-second);
+    color: var(--color-white);
+    padding: 10px 15px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: .2s;
+}
+
+.create-post-btn:hover {
+    background-color: var(--hover-gray);
+    color: var(--color-second);
+}
+
+.post {
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    transition: .2s;
+}
+
+.post a {
+    text-decoration: none;
+}
+
+.post:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.username {
+    margin-bottom: 8px;
+    color: var(--secondary-text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.filters {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.filter {
+    background-color: var(--hover-gray);
+    color: var(--color-white);
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    height: 30px;
+}
+
+.post-content {
+    color: var(--color-white);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.text-post p {
+    margin: 0;
+}
+
+.image-post img {
+    background-color: var(--color-gray-alt);
+    width: 100%;
+    height: 315px;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.image-post {
+    position: relative;
+}
+
+.link-post p {
+    margin: 0;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    /* 16:9 aspect ratio */
+    height: 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.filter-posts {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background-color: var(--color-light-dark);
+    transition: .2s;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.filter-posts:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.filter-options {
+    display: flex;
+    gap: 10px;
+}
+
+.filter-btn {
+    background-color: var(--hover-gray);
+    color: var(--color-white);
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    height: 30px;
+    border: none;
+}
+
+.filter-btn:hover {
+    background-color: var(--color-second);
+}
+
+.time-filters select {
+    padding: 5px;
+    border-radius: 4px;
+    border: none;
+    background-color: var(--hover-gray);
+    color: var(--color-white);
+}
+
+.feed-container {
+    width: 90%;
+    max-width: unset;
+    flex-grow: 1;
+    transition: all 0.3s ease;
+}
+
+.post-footer {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.post-footer> :last-child {
+    margin-left: auto;
+}
+
+.post-voting {
+    background-color: var(--color-second);
+    color: var(--color-white);
+    border: none;
+    font-size: 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    height: 30px;
+    margin: 2px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.vote-btn,
+.comment,
+.share {
+    width: 30px;
+    background-color: var(--color-second);
+    color: var(--color-white);
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 50%;
+    cursor: pointer;
+    height: 30px;
+    transition: .2s;
+    border-radius: 10px;
+}
+
+.comment {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.share {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.vote-btn:hover,
+.comment:hover,
+.share:hover {
+    background-color: var(--hover-gray);
+    color: var(--color-second);
+}
+
+.vote-count {
+    margin: 0 10px;
+    color: var(--color-white);
+    font-size: 16px;
+}

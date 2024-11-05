@@ -1,0 +1,25 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "C++ Launch",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "${fileDirname}\\${fileBasenameNoExtension}.exe", // Path to the executable
+            "args": [], // Any command line arguments you want to pass
+            "stopAtEntry": false,
+            "cwd": "${fileDirname}", // Set working directory to the file's directory
+            "environment": [],
+            "externalConsole": true, // Optional: set to true if you want to see console output
+            "MIMode": "gdb",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                }
+            ],
+            "preLaunchTask": "C/C++: g++.exe build active file" // Reference the build task
+        }
+    ]
+}

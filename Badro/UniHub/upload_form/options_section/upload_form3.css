@@ -1,0 +1,10 @@
+.button {
+  bottom: -240px !important;
+}
+
+
+@media (max-width: 650px) {
+  .button {
+    bottom: -170px !important;
+  }
+}
