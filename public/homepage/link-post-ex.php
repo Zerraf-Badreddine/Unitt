@@ -23,9 +23,6 @@
 
 <body>
     <div class="container">
-        <div class="header-container">
-            <?php include 'components/navbar.php'; ?>
-        </div>
         <div class="univerces-bar sidebar">
             <?php include 'components/sidebar.php'; ?>
         </div>
