@@ -8,12 +8,13 @@
   <link rel="stylesheet" href="../assets/css/profile.css" />
   <link rel="stylesheet" href="../assets/css/generalStyle.css" />
   <link rel="stylesheet" href="../assets/css/post-styles.css" />
+  <link rel="stylesheet" href="../assets/css/navbar.css">
   <script defer src="https://kit.fontawesome.com/9d55e2c040.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
   <header>
-  <?php include '../components/header.php'?>
+  <?php include '../components/navbar.php'?>
   </header>
   <div class="container">
     <div class="profile-info">
