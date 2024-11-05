@@ -1,7 +1,6 @@
 @import url("../general.css");
 
 body {
-  height: 10000px;
   background-color: var(--color-background);
 }
 
