@@ -6,10 +6,11 @@
     <title>About Us</title>
     <link rel="stylesheet" href="about_us.css" />
     <link rel="stylesheet" href="../Component/footer/footer.css" />
+    <link rel="stylesheet" href="../../public/assets/css/navbar.css" />
     <script src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
   </head>
   <body>
-  <?php include '../Component/navbar/navbar.html'; ?>
+  <?php include '../../public/components/navbar.php'; ?>
     <main>
       <div class="container-frame">
         <div class="wrapper">
@@ -31,7 +32,7 @@
             </div>
           </div>
           <div class="logo">
-            <img id="logo" src="img/etc.png" alt="" />
+            <p id="logo-p">UNItt</p>
           </div>
         </div>
         <div class="scroll-down-container">
@@ -213,7 +214,7 @@
 
                 <div class="content">
                     <div class="contentBx">
-                      <h3>Zerraf Badreddine<br><span>UI/UX Designer</span></h3>
+                      <h3>Akram Khaled Belbakhouche<br><span>UI/UX Designer</span></h3>
                     </div>
                     <ul class="sci">
                         <li style="--i: 1">
