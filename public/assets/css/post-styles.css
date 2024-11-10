@@ -1,13 +1,14 @@
-.create-post{
+.create-post {
     display: flex;
     margin-bottom: 10px;
 }
+
 .create-post-btn {
-    background-color: var(--color-second); 
-    color: var(--color-white); 
+    background-color: var(--color-second);
+    color: var(--color-white);
     padding: 10px 15px;
-    text-decoration: none; 
-    border-radius: 5px; 
+    text-decoration: none;
+    border-radius: 5px;
     font-weight: normal;
     transition: .2s;
 }
@@ -24,7 +25,7 @@
     align-items: center;
     margin-top: 10px;
     justify-content: space-between;
-}  
+}
 
 .search-bar {
     flex: 1;
@@ -118,7 +119,8 @@
 .video-container {
     position: relative;
     width: 100%;
-    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    padding-bottom: 56.25%;
+    /* 16:9 aspect ratio */
     height: 0;
 }
 
@@ -174,7 +176,7 @@
 }
 
 .feed-container {
-    width: 100%;
+    width: 95%;
     max-width: unset;
     flex-grow: 1;
     align-self: stretch;
