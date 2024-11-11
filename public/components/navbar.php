@@ -7,9 +7,9 @@
             <ul>
                 <li><a href="#">Profile</a></li>
                 <li><a href="#">Homepage</a></li>
-                <li><a href="#">UniHubs</a></li>
-                <li><a href="#">About Us</a></li>
-                <li><a href="#">Contact Us</a></li>
+                <li><a href="../UniHub/unihub.php">UniHubs</a></li>
+                <li><a href="../About_us/about_us.php">About Us</a></li>
+                <li><a href="../Contact_Us/contact.php">Contact Us</a></li>
             </ul>
         </nav>
         <div class="buttons">

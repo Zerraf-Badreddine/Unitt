@@ -3,8 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Home</title>
-    <link rel="stylesheet" href="unihub.css" />
+    <title>Unihub</title>
+    <link rel="stylesheet" href="../assets/css/unihub.css" />
+
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check"
@@ -31,7 +32,7 @@
           </button>
         </li>
         <li>
-          <a href="unihub_home.html">
+          <a href="../homepage/homepage.php">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               height="24px"
@@ -65,7 +66,7 @@
         <li>
           <button class="dropdown-btn">
             <img
-              src="img/ensia-new-logo-1-e1677764094479.png"
+              src="../assets/img/ensia-new-logo-1-e1677764094479.png"
               width="24px"
               height="24px"
               draggable="false"
@@ -159,7 +160,7 @@
           <div class="scroll-container">
             <div class="card">
               <img
-                src="img/Screenshot 2024-10-25 222954.png"
+                src="../assets/img/Screenshot 2024-10-25 222954.png"
                 alt="Module 1"
               />
               <div class="text-holder">
@@ -167,7 +168,7 @@
               </div>
             </div>
             <div class="card">
-              <img src="img/dsa1.png" alt="Module 2" />
+              <img src="../assets/img/dsa1.png" alt="Module 2" />
               <div class="text-holder">
                 <p>DSA1</p>
               </div>

@@ -5,7 +5,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us</title>
-    <link rel="stylesheet" href="contact.css">
+    <link rel="stylesheet" href="../assets/css/footer.css" />
+    <link rel="stylesheet" href="../assets/css/navbar.css" />
+    <link rel="stylesheet" href="../assets/css/contact.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
     </style>
@@ -13,7 +15,7 @@
 </head>
 
 <body>
-<?php include '../../public/components/navbar.php'; ?>
+<?php include '../components/navbar.php'; ?>
     <div class="contact-container">
         <div class="contact-info">
             <div class="Werehere">
@@ -22,7 +24,7 @@
             </div>
 
             <p>We'd love to hear from you</p>
-            <img src="assets/undraw_mailbox_re_dvds 1.svg" alt="Contact Icon" class="contact-image">
+            <img src="../assets/img/undraw_mailbox_re_dvds 1.svg" alt="Contact Icon" class="contact-image">
         </div>
         <div class="contact-form">
             <form>
@@ -49,10 +51,11 @@
         <div>OR send it directly from here</div>
         <div>
             <a href="mailto:example@gmail.com">
-                <img src="assets/gmail.png" alt="Email Icon">
+                <img src="../assets/img/gmail.png" alt="Email Icon">
             </a>
         </div>
     </div>
+    <?php include '../components/footer.php'; ?>
     <script src="script.js"></script>
 </body>
 

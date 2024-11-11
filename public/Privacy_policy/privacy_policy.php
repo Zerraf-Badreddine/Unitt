@@ -4,14 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | unitt</title>
-  <link rel="stylesheet" href="privacy_policy.css">
+  <link rel="stylesheet" href="../assets/css/privacy_policy.css">
+  <link rel="stylesheet" href="../assets/css/footer.css" />
+  <link rel="stylesheet" href="../assets/css/navbar.css" />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../public/assets/css/navbar.css" />
-
 </head>
 
 <body>
-<?php include '../../public/components/navbar.php'; ?>
+<?php include '../components/footer.php'; ?>
 
   <div class="container">
 <header>
@@ -68,7 +68,9 @@
     <footer>
       <p>If you have questions about this Privacy Policy, please contact us here <a href="../Contact_Us/contact.php"> Contact</a>.</p>
     </footer>
+    <?php include '../components/footer.php'; ?>
   </div>
+
 
 </body>
 </html>

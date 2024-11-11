@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>About Us</title>
-    <link rel="stylesheet" href="about_us.css" />
-    <link rel="stylesheet" href="../Component/footer/footer.css" />
-    <link rel="stylesheet" href="../../public/assets/css/navbar.css" />
+    <link rel="stylesheet" href="../assets/css/about_us.css" />
+    <link rel="stylesheet" href="../assets/css/footer.css" />
+    <link rel="stylesheet" href="../assets/css/navbar.css" />
     <script src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
   </head>
   <body>
-  <?php include '../../public/components/navbar.php'; ?>
+  <?php include '../components/navbar.php'; ?>
     <main>
       <div class="container-frame">
         <div class="wrapper">
@@ -42,7 +42,7 @@
             aria-label="Scroll down to frame2"
             onclick="scrollToFrame()"
           >
-            <img src="img/cursordown.png" alt="Scroll down" />
+            <img src="../assets/img/cursordown.png" alt="Scroll down" />
           </a>
         </div>
       </div>
@@ -67,7 +67,7 @@
           </div>
           <div class="right1">
             <img
-              src="img/undraw_teaching_re_g7e3 1.png"
+              src="../assets/img/undraw_teaching_re_g7e3 1.png"
               alt=""
               class="mission-image"
             />
@@ -77,7 +77,7 @@
         <div class="vision-container">
           <div class="right2">
             <img
-              src="img/undraw_online_articles_re_yrkj 1.png"
+              src="../assets/img/undraw_online_articles_re_yrkj 1.png"
               alt=""
               class="mission-image"
             />
@@ -114,7 +114,7 @@
           </div>
           <div class="right3">
             <img
-              src="img/undraw_goals_re_lu76 1.png"
+              src="../assets/img/undraw_goals_re_lu76 1.png"
               alt=""
               class="mission-image"
             />
@@ -134,7 +134,7 @@
             <div class="card">
 
                 <div class="imbBx">
-                    <img src="./img/badro.jpg" alt="">
+                    <img src="../assets/img/badro.jpg" alt="">
                 </div>
 
                 <div class="content">
@@ -159,7 +159,7 @@
             <div class="card">
 
                 <div class="imbBx">
-                    <img src="./img/yacine.jpg" alt="">
+                    <img src="../assets/img/yacine.jpg" alt="">
                 </div>
 
                 <div class="content">
@@ -184,7 +184,7 @@
             <div class="card">
 
                 <div class="imbBx">
-                    <img src="./img/ibrahim.jpeg" alt="">
+                    <img src="../assets/img/ibrahim.jpeg" alt="">
                 </div>
 
                 <div class="content">
@@ -209,7 +209,7 @@
             <div class="card">
 
                 <div class="imbBx">
-                    <img src="./img/badro4.jpg" alt="">
+                    <img src="../assets/img/akram.jpg" alt="">
                 </div>
 
                 <div class="content">
@@ -237,7 +237,7 @@
 
     </main>
 
-    <?php include '../Component/footer/footer.php'; ?> <!-- Include the footer component -->
+    <?php include '../components/footer.php'; ?> <!-- Include the footer component -->
 
     
     <script defer src="https://unpkg.com/scrollreveal"></script>
