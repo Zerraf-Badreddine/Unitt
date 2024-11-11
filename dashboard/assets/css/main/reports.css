@@ -1,0 +1,296 @@
+#reports {
+  background-color: var(--color-second);
+}
+
+.report-types {
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--color-blue);
+  outline: solid 2px var(--color-blue);
+  background-color: transparent;
+}
+
+table tbody .report-type {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+table tbody .report-link {
+  color: var(--color-blue);
+  display: flex;
+  align-items: center;
+  gap: 0.1rem;
+}
+
+table tbody .date-time {
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+  width: 110px;
+}
+
+.overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  background-color: rgba(125, 141, 161, 0.1);
+}
+
+.actions-list-popup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background-color: var(--color-light-dark);
+  box-shadow: var(--box-shadow);
+  padding: 1rem;
+  max-width: 400px;
+  min-width: 150px;
+  border-radius: 0.6rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
+.actions-list-popup i {
+  position: absolute;
+  font-size: 22px;
+  top: -2%;
+  right: -2%;
+  color: var(--color-second);
+  cursor: pointer;
+}
+
+.actions-list-popup i:hover {
+  color: var(--color-danger);
+  cursor: 1;
+}
+
+.actions-list-popup p {
+  color: var(--color-warning);
+  text-align: left;
+  font-size: 13.5px;
+  border-left: solid 0.6rem var(--color-warning);
+  width: fit-content;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.2rem;
+  line-height: 1.4rem;
+}
+
+.actions-list-popup .selections {
+  display: flex;
+  flex-direction: column;
+  font-size: 15px;
+}
+
+.actions-list-popup .selections div {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.radio-group {
+  position: relative;
+  padding-left: 30px;
+  margin-bottom: 20px;
+  cursor: pointer;
+}
+
+input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.radio-group label::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--color-second);
+  border-radius: 50%;
+  background-color: var(--color-background);
+  transition: background-color 0.3s;
+}
+
+input[type="radio"]:checked + label::before {
+  background-color: var(--color-second);
+}
+
+input[type="radio"]:checked + label::after {
+  content: "";
+  position: absolute;
+  left: 6.5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--color-white);
+}
+
+.actions-list-popup .selections .btn-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.actions-list-popup .selections button {
+  padding: 0.5rem 1rem;
+  background-color: var(--color-second);
+  border: none;
+  border-radius: 6px;
+  color: var(--color-white);
+  width: fit-content;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.15s;
+}
+.actions-list-popup .selections button:hover {
+  opacity: 0.85;
+}
+
+.actions-list-popup .selections button:active {
+  scale: 0.9;
+}
+
+.handeled-reports-list,
+.reports-stats {
+  margin-top: 3rem;
+}
+
+.actions span {
+  color: var(--secondary-text);
+  font-size: 14px;
+}
+
+.admin-action {
+  padding: 0.2rem 0.4rem;
+  border-radius: 0.6rem;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.admin-action.success {
+  background-color: var(--color-success);
+}
+
+.admin-action.warning {
+  background-color: var(--color-warning);
+}
+
+.admin-action.danger {
+  background-color: var(--color-danger);
+}
+
+.table-container table thead tr th button {
+  all: unset;
+  cursor: pointer;
+  margin-left: 0.2rem;
+}
+
+.reports-made
+{
+  color: var(--color-success);
+}
+
+.reports-recieved
+{
+  color: var(--color-danger);
+}
+
+@media (max-width: 832px) {
+  .sidebar {
+    width: 80px !important;
+  }
+  main {
+    margin-left: 80px !important;
+  }
+  .sidebar .profile .name,
+  .sidebar .profile .role,
+  .sidebar .search,
+  .sidebar .footer {
+    display: none;
+  }
+  .sidebar .nav-items li a {
+    justify-content: center;
+  }
+  .sidebar .nav-items li a:hover {
+    transform: none;
+  }
+  .sidebar .nav-items li a span {
+    display: none;
+  }
+  .sidebar .toggle-btn {
+    transform: rotate(180deg);
+  }
+  .table-container,
+  .banned-reports-list .table-container {
+    max-height: 12rem;
+  }
+  .profile-pic,
+  .banned-reports-list .profile-pic {
+    height: 40px;
+    width: 40px;
+  }
+  .search-filter input,
+  .search-filter .filters button {
+    font-size: 12px;
+    padding: 5px;
+  }
+  .table-container table {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 469px) {
+  .sidebar div,
+  .sidebar ul {
+    display: none;
+  }
+
+  .sidebar {
+    width: 0 !important;
+    padding: 10px !important;
+  }
+  main {
+    margin-left: 10px !important;
+  }
+
+  .sidebar .toggle-btn {
+    left: 3px;
+  }
+  .search-filter {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-filter .search-bar {
+    width: 100%;
+  }
+
+  .search-filter .filters {
+    width: 100%;
+    margin-left: 2px; /*outline of the searcg bar*/
+  }
+}

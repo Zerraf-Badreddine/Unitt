@@ -6,12 +6,8 @@
 
 body {
   font-family: "Poppins", sans-serif;
-  font-weight: bold;
   background-color: #1e1e1e;
   color: #fff;
-  display: flex;
-  justify-content: center;
-  align-items: center;
   align-content: center;
   flex-direction: column;
 }
@@ -50,12 +46,14 @@ body {
   font-size: 80px;
   color: #fff;
   text-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
 }
 
 .line2 {
   font-size: 80px;
   color: #fff;
   text-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  font-weight: bold;
 }
 .line2 .span_excla {
   color: #b7b7b7;

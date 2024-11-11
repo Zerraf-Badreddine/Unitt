@@ -1,3 +1,5 @@
+<script defer src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
+
 <!-- footer.php -->
 <footer class="footer">
     <div class="container row">

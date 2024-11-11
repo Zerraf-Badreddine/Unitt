@@ -29,12 +29,6 @@ body {
     min-width: fit-content;
 }
 
-
-html,
-body {
-    height: 100%;
-}
-
 ::-webkit-scrollbar {
     width: 4px;
     height: 4px;

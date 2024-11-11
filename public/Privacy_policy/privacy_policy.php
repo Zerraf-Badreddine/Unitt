@@ -11,9 +11,9 @@
 </head>
 
 <body>
-<?php include '../components/footer.php'; ?>
+<?php include '../components/navbar.php'; ?>
 
-  <div class="container">
+  <div class="container-privacy">
 <header>
   <h1>Privacy Policy</h1>
   <p>Effective Date: November 5, 2024</p>
@@ -65,12 +65,9 @@
       <p>We may update this Privacy Policy to reflect changes to our practices. We will notify you of any changes by updating the "Effective Date."</p>
     </section>
 
-    <footer>
-      <p>If you have questions about this Privacy Policy, please contact us here <a href="../Contact_Us/contact.php"> Contact</a>.</p>
-    </footer>
-    <?php include '../components/footer.php'; ?>
   </div>
 
+  <?php include '../components/footer.php'; ?>
 
 </body>
 </html>

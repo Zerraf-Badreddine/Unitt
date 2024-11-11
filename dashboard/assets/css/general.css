@@ -14,7 +14,27 @@
     --color-danger: #FF0060;
     --color-success: #1B9C85;
     --color-warning: #F7D060;
+    --color-gray: #333333;
+    --color-blue-hover: #404468;
 }
+
+::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: var(--color-background);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: var(--color-second);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #404468;
+  }
+
 
 *
 {
@@ -32,7 +52,12 @@ body
     height: 5000px;
 }
 
-p
+p, a
 {
     all: unset;
+}
+
+a
+{
+    cursor: pointer;
 }

@@ -6,12 +6,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="../../assets/css/generalStyle.css" />
   <link rel="stylesheet" href="../../assets/css/library.css" />
+  <link rel="stylesheet" href="../../assets/css/navbar.css">
   <title>Library</title>
 </head>
 
 <body>
 <header>
-  <?php include '../../components/header.php'?>
+  <?php include '../../components/navbar.php'?>
   </header>
   <div class="desc-section">
     <div>
@@ -44,13 +45,13 @@
     <div class="module-content">
       <div class="course">Course</div>
       <div class="course-content">
-        <ul>
+        <ul class="ul-style">
           <li class="add-content for-course"><i class="fa-solid fa-plus"></i>Add</li>
         </ul>
       </div>
       <div class="worksheets">Worksheets</div>
       <div class="worksheets-content">
-        <ul>
+        <ul class="ul-style">
           <li>
             <div class="preview" style="background-image: url('../../assets/img/logic_exercises.png');"><i
                 class="fa-brands fa-google-drive"></i></div>
@@ -61,7 +62,7 @@
       </div>
       <div class="books">Books</div>
       <div class="books-content">
-        <ul>
+        <ul class="ul-style">
           <li>
             <div class="preview" style="background-image: url('../../assets/img/logic_book.png');"><i
                 class="fa-brands fa-google-drive"></i></div>
@@ -72,7 +73,7 @@
       </div>
       <div class="resources">Resources</div>
       <div class="resources-content">
-        <ul>
+        <ul class="ul-style">
           <li class="add-content for-resources"><i class="fa-solid fa-plus"></i>Add</li>
         </ul>
       </div>
@@ -85,7 +86,7 @@
     <div class="module-content">
       <div class="course">Course</div>
       <div class="course-content">
-        <ul>
+        <ul class="ul-style">
           <li>
             <div class="preview" style="background-image: url('../../assets/img/database_course.png');"><i
                 class="fa-brands fa-google-drive"></i></div>
@@ -96,7 +97,7 @@
       </div>
       <div class="worksheets">Worksheets</div>
       <div class="worksheets-content">
-        <ul>
+        <ul class="ul-style">
           <li>
             <div class="preview" style="background-image: url('../../assets/img/database_exercises.png');"><i
                 class="fa-brands fa-google-drive"></i></div>
@@ -107,13 +108,13 @@
       </div>
       <div class="books">Books</div>
       <div class="books-content">
-        <ul>
+        <ul class="ul-style">
           <li class="add-content for-books"><i class="fa-solid fa-plus"></i>Add</li>
         </ul>
       </div>
       <div class="resources">Resources</div>
       <div class="resources-content">
-        <ul>
+        <ul class="ul-style">
           <li class="add-content for-resources"><i class="fa-solid fa-plus"></i>Add</li>
         </ul>
       </div>

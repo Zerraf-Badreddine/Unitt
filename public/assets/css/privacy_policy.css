@@ -11,30 +11,26 @@
     background-color: #181a1e;
     color: #f8f6f6;
     line-height: 1.6;
-    display: flex;
-    justify-content: center;
-    align-items: center;
     min-height: 100vh;
-    padding: 20px;
   }
   
   /* Container Styling */
-  .container {
+  .container-privacy {
     max-width: 800px;
     padding: 40px 20px;
     background-color:  rgb(32, 37, 40);
     border-radius: 10px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
-    margin: 20px;
+    margin-top: 200px;
   }
   
   /* Header */
-  header {
+  .container-privacy header {
     text-align: center;
     margin-bottom: 30px;
   }
   
-  header h1 {
+  .container-privacy header h1 {
     font-size: 2.2em;
     font-weight: 600;
     /* color: #1a1a1a; */
@@ -42,27 +38,29 @@
     margin-bottom: 10px;
   }
   
-  header p {
+  .container-privacy header p {
     /* color: #666; */
     opacity: 0.8;
     font-size: 0.95em;
   }
   
   /* Section Styling */
-  section {
+  .container-privacy section {
     margin-bottom: 25px;
     padding-bottom: 15px;
     border-bottom: 1px solid #e0e0e0;
+    padding-left: 20px;
+    padding-right: 20px;
   }
   
-  section h2 {
+  .container-privacy section h2 {
     font-size: 1.5em;
     font-weight: 500;
     color: #716AA4;
     margin-bottom: 15px;
   }
   
-  section p, section ul {
+  .container-privacy section p,.container-privacy section ul {
     color: #f8f6f6;
     font-weight: 300;
     font-size: 1.05em;
@@ -78,22 +76,6 @@
     margin-bottom: 8px;
   }
   
-  /* Footer Styling */
-  footer {
-    text-align: center;
-    font-size: 0.95em;
-    color: #555;
-    margin-top: 20px;
-  }
-  
-  footer a {
-    color: #0056b3;
-    text-decoration: none;
-  }
-  
-  footer a:hover {
-    text-decoration: underline;
-  }
   
   /* Responsive for screens 768px and under */
   @media (max-width: 768px) {
@@ -116,10 +98,6 @@
   
     ul {
       padding-left: 15px;
-    }
-  
-    footer {
-      font-size: 0.9em;
     }
   }
   

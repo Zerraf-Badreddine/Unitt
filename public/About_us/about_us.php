@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="../assets/css/about_us.css" />
     <link rel="stylesheet" href="../assets/css/footer.css" />
     <link rel="stylesheet" href="../assets/css/navbar.css" />
-    <script src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
   </head>
   <body>
   <?php include '../components/navbar.php'; ?>
