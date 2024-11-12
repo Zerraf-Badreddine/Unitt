@@ -23,9 +23,9 @@
                 </h1>
             </header>
             <section class="feed-container">
-            <?php include("../../public/components/posts-link-home.php"); ?>
-            <?php include("../../public/components/posts-img-home.php"); ?>
-            <?php include("../../public/components/posts-text-home.php"); ?>
+            <?php include("../../public/components/post-link-home.php"); ?>
+            <?php include("../../public/components/post-pic-home.php"); ?>
+            <?php include("../../public/components/post-text-home.php"); ?>
             </section>
         </main>
     </div>
