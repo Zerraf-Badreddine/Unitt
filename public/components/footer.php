@@ -3,23 +3,23 @@
         <div class="footer-col">
             <h4>company</h4>
             <ul>
-                <li><a href="../About_us/about_us.php">about us</a></li>
-                <li><a href="../Privacy_policy/privacy_policy.php">privacy policy</a></li>
-                <li><a href="../index.php">visit website</a></li>
+                <li><a href="/public/About_us/about_us.php">about us</a></li>
+                <li><a href="/public/Privacy_policy/privacy_policy.php">privacy policy</a></li>
+                <li><a href="/public/index.php">visit website</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>get help</h4>
             <ul>
                 <li><a href="#">FAQ</a></li>
-                <li><a href="../Contact_Us/contact.php">Contact Us</a></li>
+                <li><a href="/public/Contact_Us/contact.php">Contact Us</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>Services</h4>
             <ul>
-                <li><a href="../homepage/homepage.php">Feed</a></li>
-                <li><a href="../UniHub/unihub.php">Unihub</a></li>
+                <li><a href="/public/homepage/homepage.php">Feed</a></li>
+                <li><a href="/public/UniHub/unihub.php">Unihub</a></li>
 
             </ul>
         </div>
