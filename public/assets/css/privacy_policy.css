@@ -16,12 +16,13 @@
   
   /* Container Styling */
   .container-privacy {
-    max-width: 800px;
+    max-width: 100%;
     padding: 40px 20px;
     background-color:  rgb(32, 37, 40);
     border-radius: 10px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
     margin-top: 200px;
+
   }
   
   /* Header */
