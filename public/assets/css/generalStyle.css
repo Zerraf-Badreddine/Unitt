@@ -1,47 +1,63 @@
 @import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css");
 
 :root {
-    --color-second: #716AA4;
-    --color-background: #181a1e;
-    --color-light-dark: rgb(32, 37, 40);
-    --color-dark-dark: rgba(0, 0, 0, 0.4);
-    --color-white: #f8f6f6;
-    --color-gray: #8C8C8C;
-    --color-gray-alt: #474747;
-    --hover-gray: #333333;
-    --secondary-text: #7d8da1;
-    --card-border-radius: 2rem;
-    --box-shadow: 0 2rem 3rem var(--color-dark-dark);
-    --color-blue: #6C9BCF;
-    --color-danger: #FF0060;
-    --color-success: #1B9C85;
-    --color-warning: #F7D060;
+  --color-second: #716aa4;
+  --color-background: #181a1e;
+  --color-light-dark: #202528;
+  --color-dark-dark: rgba(0, 0, 0, 0.4);
+  --color-white: #f8f6f6;
+  --color-gray: #8c8c8c;
+  --color-gray-alt: #474747;
+  --color-gray-dark: #333333;
+  --color-blue-hover: #404468;
+  --secondary-text: #7d8da1;
+  --card-border-radius: 2rem;
+  --box-shadow: 0 2rem 3rem var(--color-dark-dark);
+  --color-blue: #6c9bcf;
+  --color-danger: #ff0060;
+  --color-success: #1b9c85;
+  --color-warning: #f7d060;
 }
 
 * {
-    margin: 0px;
-    box-sizing: border-box;
+  margin: 0;
+  box-sizing: border-box;
+  padding: 0;
 }
 
 body {
-    background-color: var(--color-background);
-    font-family: "Poppins", sans-serif;
-    min-width: fit-content;
+  background-color: var(--color-background);
+  font-family: "Poppins", sans-serif;
+  min-width: fit-content;
+}
+
+ul li,
+a,
+p {
+  list-style: none;
+  text-decoration: none;
+  color: unset;
+}
+
+html,
+body {
+  height: 100%;
 }
 
 ::-webkit-scrollbar {
-    width: 4px;
-    height: 4px;
+  width: 4px;
+  height: 4px;
 }
 
 ::-webkit-scrollbar-track {
-    background-color: var(--color-background);
+  background-color: var(--color-background);
 }
 
 ::-webkit-scrollbar-thumb {
-    background-color: var(--color-second);
+  background-color: var(--color-second);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background-color: #404468;
+  background-color: var(--color-blue-hover);
 }

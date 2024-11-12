@@ -1,27 +1,24 @@
-
-<header class="main-header" id="mainHeader">
-    <div class="logo">
-        <a href="#">UNITT</a>
-    </div>
-    <nav class="nav-links" id="navMenu">
-        <ul>
-            <li><a href="#">Profile</a></li>
-            <li><a href="#">Homepage</a></li>
-            <li><a href="../UniHub/unihub.php">UniHubs</a></li>
-            <li><a href="../About_us/about_us.php">About Us</a></li>
-            <li><a href="../Contact_Us/contact.php">Contact Us</a></li>
+<header class="header">
+    <nav class="navbar">
+        <a href="#" class="nav-logo">UNITT</a>
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="/public/homepage/homepage.php" class="nav-link">Feeds</a>
+            </li>
+            <li class="nav-item">
+                <a href="/public/UniHub/unihub.php" class="nav-link">UniHub</a>
+            </li>
+            <li class="nav-item">
+                <a href="/public/Contact_Us/contact.php" class="nav-link">Contact US</a>
+            </li>
+            <li class="nav-item">
+                <a href="/public/About_us/about_us.php" class="nav-link">About Us</a>
+            </li>
         </ul>
+        <div class="bars">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
     </nav>
-    <div class="buttons">
-        <div class="join">
-            <a href="#">Join US</a>
-        </div>
-        <div class="login">
-            <a href="#">Login</a>
-        </div>
-    </div>
-    <div class="menu-toggle" id="menuToggle">
-        <i class="fas fa-bars"></i>
-    </div>
 </header>
-
