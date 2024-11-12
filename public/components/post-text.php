@@ -17,5 +17,5 @@
             <button class="share"><i class="fa-solid fa-share"></i></button>
         </div>
     </div>
-    <?php include 'components/comment-section.php'; ?>
+    <?php include '../components/comment-section.php'; ?>
 </div>

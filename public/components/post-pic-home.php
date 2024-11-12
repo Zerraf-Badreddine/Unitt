@@ -8,7 +8,7 @@
             <div class="filters">
                 <p class="filter">tag</p>
             </div>
-            <img src="assets/images/image.png" alt="User uploaded image">
+            <img src="../assets/img/image.png" alt="User uploaded image">
             <p>This is an image post.</p>
         </div>
     </a>

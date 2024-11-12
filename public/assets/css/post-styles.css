@@ -27,6 +27,11 @@
     justify-content: space-between;
 }
 
+.search-home{
+    margin-left: 20px;
+    width: 100%;
+}
+
 .search-bar {
     flex: 1;
     padding: 0.8rem 1rem;
@@ -46,7 +51,6 @@
 .post {
     width: 100%;
     padding: 15px;
-    margin-bottom: 20px;
     border-radius: 8px;
     transition: .2s;
     margin: 20px;
