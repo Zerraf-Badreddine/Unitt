@@ -18,7 +18,7 @@
           </button>
         </li>
         <li>
-          <a href="../homepage/homepage.php">
+          <a href="../../homepage/homepage.php">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               height="24px"
