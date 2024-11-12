@@ -1,14 +1,11 @@
-<script defer src="https://kit.fontawesome.com/3b161c540c.js" crossorigin="anonymous"></script>
-
-<!-- footer.php -->
 <footer class="footer">
     <div class="container row">
         <div class="footer-col">
             <h4>company</h4>
             <ul>
-                <li><a href="#">about us</a></li>
+                <li><a href="../About_us/about_us.php">about us</a></li>
                 <li><a href="../Privacy_policy/privacy_policy.php">privacy policy</a></li>
-                <li><a href="#">visit website</a></li>
+                <li><a href="../index.php">visit website</a></li>
             </ul>
         </div>
         <div class="footer-col">
@@ -21,10 +18,9 @@
         <div class="footer-col">
             <h4>Services</h4>
             <ul>
-                <li><a href="#">Feed</a></li>
+                <li><a href="../homepage/homepage.php">Feed</a></li>
                 <li><a href="../UniHub/unihub.php">Unihub</a></li>
-                <li><a href="#"></a></li>
-                <li><a href="#"></a></li>
+
             </ul>
         </div>
         <div class="footer-col">
