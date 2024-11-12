@@ -4,13 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="assets/css/general.css">
-    <link rel="stylesheet" href="assets/css/homepage.css">
-    <link rel="stylesheet" href="assets/css/sidebar-styles.css">
-    <link rel="stylesheet" href="assets/css/notifications-styles.css">
-    <link rel="stylesheet" href="assets/css/post-styles.css">
-    <link rel="stylesheet" href="assets/css/uni-noti-resp.css">
-    <link rel="stylesheet" href="assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/general-homepage.css">
+    <link rel="stylesheet" href="../assets/css/homepage.css">
+    <link rel="stylesheet" href="../assets/css/sidebar-styles.css">
+    <link rel="stylesheet" href="../assets/css/notifications-styles.css">
+    <link rel="stylesheet" href="../assets/css/post-styles.css">
+    <link rel="stylesheet" href="../assets/css/uni-noti-resp.css">
+    <link rel="stylesheet" href="../assets/css/navbar.css">
 
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
 
@@ -26,20 +26,20 @@
 <body>
     <div class="container">
         <div class="univerces-bar sidebar">
-            <?php include 'components/sidebar.php'; ?>
+            <?php include '../components/sidebar.php'; ?>
         </div>
         <div class="posts-section">
             <div class="feed-container">
-                <?php include 'components/search-home.php'; ?>
-                <?php include 'components/post-text-home.php'; ?>
-                <?php include 'components/post-pic-home.php'; ?>
-                <?php include 'components/post-link-home.php'; ?>
+                <?php include '../components/search-home.php'; ?>
+                <?php include '../components/post-text-home.php'; ?>
+                <?php include '../components/post-pic-home.php'; ?>
+                <?php include '../components/post-link-home.php'; ?>
             </div>
         </div>
         <div class="notifications-bar notifications-sidebar">
-            <?php include 'components/notifications.php'; ?>
+            <?php include '../components/notifications.php'; ?>
         </div>
-        <?php include 'components/uni-noti-resp.php'; ?>
+        <?php include '../components/uni-noti-resp.php'; ?>
     </div>
 </body>
 

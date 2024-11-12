@@ -5,8 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=, initial-scale=1.0">
 
-    <link rel="stylesheet" href="assets/css/general.css">
-    <link rel="stylesheet" href="assets/css/notification-page-styles.css">
+    <link rel="stylesheet" href="../assets/css/general-homepage.css">
+    <link rel="stylesheet" href="../assets/css/notification-page-styles.css">
 
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
 
