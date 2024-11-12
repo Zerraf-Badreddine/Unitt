@@ -5,14 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unitt</title>
-    <link rel="stylesheet" href="/public/assets/css/generalStyle.css">
-    <link rel="stylesheet" href="/public/assets/css/navbar.css">
-    <link rel="stylesheet" href="/public/assets/css/footer.css">
-    <link rel="stylesheet" href="/public/assets/css/index.css">
+    <link rel="stylesheet" href="./assets/css/generalStyle.css">
+    <link rel="stylesheet" href="./assets/css/navbar.css">
+    <link rel="stylesheet" href="./assets/css/footer.css">
+    <link rel="stylesheet" href="./assets/css/index.css">
 </head>
 
 <body>
-    <?php include "components/navbar.php" ?>
+    <?php include "./components/navbar.php" ?>
 
     <main>
       <div class="text-container">
@@ -23,11 +23,11 @@
         <a href="./auth/SignInUp.php" class="button">Step In</a>
       </div>
       <div class="hero-container">
-        <img src="/public/assets/img/heros/indexhero.svg" alt="hero-img" />
+        <img src="./assets/img/heros/indexhero.svg" alt="hero-img" />
       </div>
     </main>
 
-    <?php include "components/footer.php" ?>
+    <?php include "./components/footer.php" ?>
 </body>
 
 </html>
