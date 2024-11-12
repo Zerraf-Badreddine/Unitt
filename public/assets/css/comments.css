@@ -1,0 +1,105 @@
+
+.comments-section {
+    background-color: var(--color-light-dark);
+    color: var(--color-white);
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.comments-section h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.comment-in-section {
+    padding: 10px 0;
+}
+
+.add-comment {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.add-comment textarea {
+    width: calc(100% - 80px);
+    margin-right: 10px;
+    border-radius: 15px;
+    background-color: var(--color-light-dark);
+    resize: none;
+    color: white;
+}
+
+.add-comment textarea::placeholder {
+    padding-top: 8px;
+    padding-left: 5px;
+}
+
+.add-comment-btn {
+    background-color: var(--color-second);
+    color: var(--color-white);
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .2s;
+    margin: 2px;
+}
+
+.add-comment-btn:hover {
+    background-color: var(--hover-gray);
+    color: var(--color-second);
+}
+
+.replies-section {
+    margin-left: 20px;
+    margin-top: 10px;
+    padding-left: 10px;
+    border-left: 2px solid var(--secondary-text);
+}
+
+.reply {
+    margin-bottom: 10px;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.add-reply {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.add-reply textarea {
+    width: calc(100% - 80px);
+    margin-right: 10px;
+    border-radius: 15px;
+    background-color: var(--color-light-dark);
+    resize: none;
+    color: white;
+}
+
+.add-reply textarea::placeholder {
+    padding-top: 8px;
+    padding-left: 5px;
+}
+
+.add-reply-btn,
+.reply-btn {
+    background-color: var(--color-second);
+    color: var(--color-white);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.add-reply-btn:hover,
+.reply-btn:hover {
+    background-color: var(--hover-gray);
+    color: var(--color-second);
+}
