@@ -1,18 +1,18 @@
 <header class="header">
     <nav class="navbar">
-        <a href="../homepage/homepage.php" class="nav-logo">UNITT</a>
+        <a href="/Unitt/public/homepage/homepage.php" class="nav-logo">UNITT</a>
         <ul class="nav-menu">
             <li class="nav-item active">
-                <a href="./homepage/homepage.php" class="nav-link">Feeds</a>
+                <a href="../homepage/homepage.php" class="nav-link">Feeds</a>
             </li>
             <li class="nav-item">
-                <a href="./UniHub/unihub.php" class="nav-link">UniHub</a>
+                <a href="../UniHub/unihub.php" class="nav-link">UniHub</a>
             </li>
             <li class="nav-item">
-                <a href="./Contact_Us/contact.php" class="nav-link">Contact US</a>
+                <a href="../Contact_Us/contact.php" class="nav-link">Contact US</a>
             </li>
             <li class="nav-item">
-                <a href="./About_us/about_us.php" class="nav-link">About Us</a>
+                <a href="../About_us/about_us.php" class="nav-link">About Us</a>
             </li>
         </ul>
         <div class="bars">

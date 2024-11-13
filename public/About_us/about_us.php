@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="../assets/css/about_us.css" />
     <link rel="stylesheet" href="../assets/css/footer.css" />
     <link rel="stylesheet" href="../assets/css/navbar.css" />
+    <link rel="stylesheet" href="../assets/css/generalStyle.css" />
   </head>
   <body>
   <?php include '../components/navbar.php'; ?>
