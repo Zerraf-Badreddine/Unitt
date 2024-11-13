@@ -34,9 +34,7 @@ reset.addEventListener("click", () => {
 function showAlert(message) {
   alert.querySelector("span").textContent = message;
   alert.classList.add("show");
-  setTimeout(() => {
-    alert.classList.remove("show"), 2000;
-  });
+  setTimeout(() => alert.classList.remove("show"), 2000);
 }
 
 // Input validation functions
