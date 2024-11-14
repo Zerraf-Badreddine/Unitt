@@ -36,11 +36,11 @@ document.addEventListener("DOMContentLoaded", function () {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     const phoneRegex = /^\d{10,15}$/; // basic validation for 10-15 digits
     const urlPatterns = {
-        facebook: /^https?:\/\/(www\.)?facebook\.com\/[A-Za-z0-9._%-]+$/,
-        instagram: /^https?:\/\/(www\.)?instagram\.com\/[A-Za-z0-9._%-]+$/,
-        github: /^https?:\/\/(www\.)?github\.com\/[A-Za-z0-9._%-]+$/,
-        linkedin: /^https?:\/\/(www\.)?linkedin\.com\/in\/[A-Za-z0-9._%-]+$/,
-        other: /^https?:\/\/[A-Za-z0-9._%-]+\.[A-Za-z]{2,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//=]*)$/
+        facebook: /^(https?:\/\/)?(www\.)?facebook\.com\/[A-Za-z0-9._%-=?!]+$/,
+        instagram: /^(https?:\/\/)?(www\.)?instagram\.com\/[A-Za-z0-9._%-=?!]+$/,
+        github: /^(https?:\/\/)?(www\.)?github\.com\/[A-Za-z0-9._%-=?!]+$/,
+        linkedin: /^(https?:\/\/)?(www\.)?linkedin\.com\/in\/[A-Za-z0-9._%-=?!]+$/,
+        other: /^(https?:\/\/)?[A-Za-z0-9._%-]+\.[A-Za-z]{2,6}\b([-a-zA-Z0-9()@:%_\+.~#?&//==?!]*)$/
     };
 
     // validation functions
