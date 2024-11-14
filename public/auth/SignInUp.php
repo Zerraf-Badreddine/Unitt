@@ -19,14 +19,15 @@
                     <form action="#" class="sign-in-form">
                         <h2 class="title">Login</h2>
                         <div class="input-field">
-                            <input type="text" placeholder="" required>
+                            <input type="text" placeholder="">
                             <label><i class="fa-solid fa-envelope"></i> email</label>
                         </div>
                         <div class="input-field forget">
-                            <input type="password" placeholder="" required>
+                            <input type="password" placeholder="">
                             <label><i class="fa-solid fa-lock"></i> passowrd</label>
-                            <div><a href="forgetPassword.html">forget password?</a></div>
+                            <div><a href="forgetPassword/forgetPassword.php">forget password?</a></div>
                         </div>
+                        <div class="invalid-in">Invalid password or email</div>
                         <input type="submit" value="Login" id="open" class="btn solid" />
                     </form>
                     <form action="#" class="sign-up-form">
@@ -34,27 +35,39 @@
                         <br>
                         <h2 class="title">Sign Up</h2>
                         <div class="name">
-                            <div class="input-field">
-                                <input type="text" placeholder="" required>
-                                <label><i class="fa-solid fa-user"></i> first name</label>
+                            <div class="checking">
+                                <div class="input-field">
+                                    <input type="text" placeholder="">
+                                    <label><i class="fa-solid fa-user"></i> first name</label>
+                                </div>
+                                <p>invalid name</p>
                             </div>
-                            <div class="input-field">
-                                <input type="text" placeholder="" required>
-                                <label><i class="fa-solid fa-user"></i> last name</label>
+                            <div class="checking">
+                                <div class="input-field">
+                                    <input type="text" placeholder="">
+                                    <label><i class="fa-solid fa-user"></i> last name</label>
+                                </div>
+                                <p>invalid name</p>
                             </div>
                         </div>
-                        <div class="input-field educational-email">
-                            <input type="email" placeholder="" required>
-                            <label><i class="fa-solid fa-envelope"></i> email</label>
-                            <div>Don't have educational email? <span>Contact Us</span></div>
+                        <div class="checking">
+                            <div class="input-field educational-email">
+                                <input type="email" placeholder="">
+                                <label><i class="fa-solid fa-envelope"></i> email</label>
+                                <div>Don't have educational email? <span>Contact Us</span></div>
+                            </div>
+                            <p>invalid email</p>
                         </div>
                         <div class="input-field">
                             <input type="text" placeholder="" required>
                             <label><i class="fa-solid fa-lock"></i> University name</label>
                         </div>
-                        <div class="input-field">
-                            <input type="password" placeholder="" required>
-                            <label><i class="fa-solid fa-lock"></i> password</label>
+                        <div class="checking">
+                            <div class="input-field">
+                                <input type="password" placeholder="">
+                                <label><i class="fa-solid fa-lock"></i> password</label>
+                            </div>
+                            <p>invalid password</p>
                         </div>
                         <div class="user-type">
                             <div class="input-field">
@@ -77,7 +90,7 @@
                         <h3>Don't have account</h3>
                         <p>join us to Unitt, a pawerful education platform</p>
                         <button class="btn transparent" id="sign-up-btn">
-                            Sing Up
+                            Sign Up
                         </button>
                     </div>
                     <img src="../assets/img/loginPic.png" class="image" alt="" />
