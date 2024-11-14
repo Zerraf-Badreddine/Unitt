@@ -25,7 +25,7 @@
                         <div class="input-field forget">
                             <input type="password" placeholder="" required>
                             <label><i class="fa-solid fa-lock"></i> passowrd</label>
-                            <div><a href="forgetPassword.html">forget password?</a></div>
+                            <div><a href="forgetPassword/forgetPassword.php">forget password?</a></div>
                         </div>
                         <input type="submit" value="Login" id="open" class="btn solid" />
                     </form>

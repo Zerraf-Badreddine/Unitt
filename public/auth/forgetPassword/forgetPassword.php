@@ -19,7 +19,7 @@
                 <label><i class="fa-solid fa-envelope"></i> email</label>
             </div>
             <input type="submit" value="send Link" class="btn solid" />
-            <a href="LoginPage.html">
+            <a href="../SignInUp.php">
                 <p id="back">back to login page</p>
             </a>
         </div>

@@ -40,11 +40,6 @@ p {
   color: unset;
 }
 
-html,
-body {
-  height: 100%;
-}
-
 ::-webkit-scrollbar {
   width: 4px;
   height: 4px;
