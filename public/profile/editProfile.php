@@ -28,64 +28,92 @@
             </div>
             <div class="form">
                 <div class="name">
-                    <input type="text" id="FName" value="previous first name" placeholder="" />
-                    <input type="text" id="LName" value="previous last name" placeholder="" />
+                    <div>
+                        <div class="checking">
+                            <div class="input-field">
+                                <input type="text" id="FName" value="previous first name" placeholder="" />
+                                <label>First Name</label>
+                            </div>
+                            <p class="error-message">Invalid first name</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="checking">
+                            <div class="input-field">
+                                <input type="text" id="LName" value="previous last name" placeholder="" />
+                                <label>Last Name</label>
+                            </div>
+                            <p class="error-message">Invalid last name</p>
+                        </div>
+                    </div>
                 </div>
                 <textarea name="bio" id="bio" maxlength="400">previous bio</textarea>
                 <div class="char-counter">400 characters remaining</div>
+
                 <div class="title">Links:</div>
                 <div class="links">
-                    <div>
-                        <input type="url" name="facebook" placeholder="" />
-                        <label>
-                            <i class="fa-brands fa-facebook"></i>
-                            <span>facebook</span>
-                        </label>
+                    <div class="checking">
+                        <div class="input-field">
+                            <input type="url" name="facebook" placeholder="" />
+                            <label><i class="fa-brands fa-facebook"></i><span>facebook</span></label>
+                        </div>
+                        <p class="error-message">Invalid Facebook URL</p>
                     </div>
-                    <div>
-                        <input type="url" name="instagram" placeholder="" />
-                        <label>
-                            <i class="fa-brands fa-instagram"></i>
-                            <span>instagram</span>
-                        </label>
+                    <div class="checking">
+                        <div class="input-field">
+                            <input type="url" name="instagram" placeholder="" />
+                            <label><i class="fa-brands fa-instagram"></i><span>instagram</span></label>
+                        </div>
+                        <p class="error-message">Invalid Instagram URL</p>
                     </div>
-                    <div>
-                        <input type="url" name="Github" placeholder="" />
-                        <label><i class="fa-brands fa-github"></i> <span>Github</span></label>
+                    <div class="checking">
+                        <div class="input-field">
+                            <input type="url" name="Github" placeholder="" />
+                            <label><i class="fa-brands fa-github"></i><span>Github</span></label>
+                        </div>
+                        <p class="error-message">Invalid Github URL</p>
                     </div>
-                    <div>
-                        <input type="url" name="LinkedIn" placeholder="" />
-                        <label><i class="fa-brands fa-linkedin"></i> <span>LinkedIn</span>
-                        </label>
+                    <div class="checking">
+                        <div class="input-field">
+                            <input type="url" name="LinkedIn" placeholder="" />
+                            <label><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></label>
+                        </div>
+                        <p class="error-message">Invalid LinkedIn URL</p>
                     </div>
-                    <div>
-                        <input type="url" name="Other" placeholder="" />
-                        <label><i class="fa-solid fa-link"></i> <span>Other</span></label>
-                    </div>
-                    <div>
-                        <input type="url" name="Other" placeholder="" />
-                        <label><i class="fa-solid fa-link"></i> <span>Other</span></label>
+                    <div class="checking">
+                        <div class="input-field">
+                            <input type="url" name="Other" placeholder="" />
+                            <label><i class="fa-solid fa-link"></i><span>Other</span></label>
+                        </div>
+                        <p class="error-message">Invalid URL</p>
                     </div>
                 </div>
+
                 <div class="title">Contact:</div>
                 <div class="contact">
-                    <div>
-                        <input type="email" name="email" placeholder="" />
-                        <label><i class="fa-solid fa-phone"></i> <span>Email</span></label>
+                    <div class="checking">
+                        <div class="input-field">
+                            <input type="email" name="email" placeholder="" />
+                            <label><i class="fa-solid fa-envelope"></i><span>Email</span></label>
+                        </div>
+                        <p class="error-message">Invalid email address</p>
                     </div>
-                    <div>
-                        <input type="number" name="phoneNumber" placeholder="" />
-                        <label><i class="fa-regular fa-envelope"></i><span> Phone Number</span></label>
+                    <div class="checking">
+                        <div class="input-field">
+                            <input type="number" name="phoneNumber" placeholder="" />
+                            <label><i class="fa-solid fa-phone"></i><span>Phone Number</span></label>
+                        </div>
+                        <p class="error-message">Invalid phone number</p>
                     </div>
                 </div>
-                <div class="btns">
-                    <a href="profile.php"> <input type="button" value="cancel" /></a>
+
+                <div class="buttons">
+                    <a href="profile.php"><input type="button" value="cancel" /></a>
                     <input type="submit" name="save" value="Save" />
                 </div>
             </div>
         </form>
     </div>
-
     <script defer src="../assets/js/editProfile.js"></script>
     <script defer src="../assets/js/customTextArea.js"></script>
 </body>
