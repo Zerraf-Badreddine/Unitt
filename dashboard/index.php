@@ -15,7 +15,7 @@
   <i class="fa-solid fa-triangle-exclamation"></i>
     <span> invalid username or password</span>
   </div>
-  <form class="login-form" method="post">
+  <form class="login-form" method="post" action="main">
     <div class="txt title">Login</div>
     <div class="inputs">
       <div class="user-div">
