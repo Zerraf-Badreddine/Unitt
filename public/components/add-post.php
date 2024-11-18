@@ -3,30 +3,25 @@
     <div class="add-post-container">
         <form action="/submit-post" method="POST" enctype="multipart/form-data">
             <div class="form-group">
-                <label for="postTitle">Post Title</label>
-                <input type="text" id="postTitle" name="title" placeholder="Enter post title" required>
-            </div>
-            <div class="choose-filter">
-                <div class="filters">
-                    <p class="filter">add tag<i class="fa-solid fa-plus"></i></p>
-                </div>
-            </div>
-            <div class="form-group">
-                <label for="postText">Post Content</label>
-                <textarea id="postText" name="content" placeholder="What's on your mind?" required></textarea>
-            </div>
-            <!-- this part of the project requires javascript to work -->
-            <div class="form-group">
-                <label for="postImage" class="custom-file-upload">add media</label>
-                <input type="file" id="postImage" class="file-input">
+                <input type="text" id="postTitle" name="title" placeholder="Post Title" required>
             </div>
 
-            <!--
-            <div class="form-group">
-                <label for="videoLink">Link an external recource:</label>
-                <input type="text" id="videoLink" name="video_link" placeholder="Enter video URL">
+            <div class="button-group">
+                <button type="button" onclick="toggleInput('text')" id="textButton" class="active">Text</button>
+                <button type="button" onclick="toggleInput('link')" id="linkButton">Link</button>
+                <button type="button" onclick="toggleInput('media')" id="mediaButton">Media</button>
             </div>
-            -->
+
+            <div class="form-group" id="textContentGroup">
+                <textarea id="postText" name="content" placeholder="Post Content" required></textarea>
+            </div>
+            <div class="form-group" id="linkContentGroup" style="display: none;">
+                <input type="url" id="postLink" name="link" placeholder="Add a Link URL">
+            </div>
+            <div class="form-group" id="mediaContentGroup" style="display: none;">
+                <input type="file" id="postImage" name="media" class="file-input" accept="image/*,video/*">
+            </div>
+
             <button type="submit" class="submit-btn">Post</button>
         </form>
     </div>

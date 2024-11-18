@@ -5,7 +5,7 @@
         </div>
         <div class="searchbar-posts">
             <div class="search-filter">
-                <input type="text" placeholder="Search posts..." class="search-bar">
+                <input type="text" placeholder="Search posts..." id="searchBar" class="search-bar">
             </div>
         </div>
     </div>

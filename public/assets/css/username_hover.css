@@ -1,0 +1,59 @@
+.user-card {
+    display: none !important;
+    position: absolute;
+    background-color: var(--color-light-dark);
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--box-shadow);
+    padding: 10px;
+    width: 250px;
+    z-index: 10;
+    color: var(--color-white);
+    display: flex;
+    align-items: center;
+}
+
+.username {
+    color: var(--color-blue);
+    cursor: pointer;
+    font-weight: 600;
+    transition: color 0.3s;
+    width: fit-content;
+}
+
+.username:hover {
+    color: var(--color-second);
+}
+
+.profile-picture {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--color-second);
+    margin-right: 10px;
+}
+
+.user-details {
+    flex: 1;
+}
+
+.user-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.user-school {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-white);
+}
+
+.user-bio {
+    font-size: 12px;
+    color: var(--secondary-text);
+    margin-top: 5px;
+}
+
+.user-card.visible {
+    display: flex !important;
+}

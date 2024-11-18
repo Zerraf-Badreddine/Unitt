@@ -1,4 +1,3 @@
-
 .comments-section {
     background-color: var(--color-light-dark);
     color: var(--color-white);
@@ -100,6 +99,51 @@
 
 .add-reply-btn:hover,
 .reply-btn:hover {
+    background-color: var(--hover-gray);
+    color: var(--color-second);
+}
+
+.comment-textarea-container {
+    margin-top: 20px;
+    padding: 10px 0;
+    width: 100%;
+}
+
+.comment-textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--color-light-dark);
+    border: 1px solid var(--color-gray-alt);
+    border-radius: var(--card-border-radius);
+    color: var(--color-white);
+    font-size: 14px;
+    resize: none;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.comment-textarea:focus {
+    background-color: var(--color-background);
+    border-color: var(--color-blue);
+    outline: none;
+}
+
+.comment-textarea::placeholder {
+    color: var(--secondary-text);
+}
+
+.post-comment-btn {
+    background-color: var(--color-second);
+    color: var(--color-white);
+    border: none;
+    padding: 5px 10px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: .2s;
+    margin-top: 10px;
+}
+
+.post-comment-btn:hover {
     background-color: var(--hover-gray);
     color: var(--color-second);
 }
