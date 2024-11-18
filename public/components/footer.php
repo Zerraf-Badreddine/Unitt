@@ -3,23 +3,23 @@
         <div class="footer-col">
             <h4>company</h4>
             <ul>
-                <li><a href="../About_us/about_us.php">about us</a></li>
-                <li><a href="../Privacy_policy/privacy_policy.php">privacy policy</a></li>
-                <li><a href="../../dashboard/index.php">visit website</a></li>
+                <li><a href="/Unitt/public/About_us/about_us.php">about us</a></li>
+                <li><a href="/Unitt/public/Privacy_policy/privacy_policy.php">privacy policy</a></li>
+                <li><a href="/Unitt/public/index.php">visit website</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>get help</h4>
             <ul>
                 <li><a href="#">FAQ</a></li>
-                <li><a href="../Contact_Us/contact.php">Contact Us</a></li>
+                <li><a href="/Unitt/public/Contact_Us/contact.php">Contact Us</a></li>
             </ul>
         </div>
         <div class="footer-col">
             <h4>Services</h4>
             <ul>
-                <li><a href="../homepage/homepage.php">Feed</a></li>
-                <li><a href="../UniHub/unihub.php">Unihub</a></li>
+                <li><a href="/Unitt/public/homepage/homepage.php">Feed</a></li>
+                <li><a href="/Unitt/public/UniHub/unihub.php">Unihub</a></li>
 
             </ul>
         </div>
@@ -34,3 +34,5 @@
         </div>
     </div>
 </footer>
+
+<script src="https://kit.fontawesome.com/ad3152a4ce.js" crossorigin="anonymous"></script>

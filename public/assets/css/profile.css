@@ -77,6 +77,10 @@ ul li i,
     margin-right: 5px;
 }
 
+.ul-style li {
+    margin-left: 40px;
+}
+
 .ul-style li,
 .Uni-name {
     font-size: 16px;

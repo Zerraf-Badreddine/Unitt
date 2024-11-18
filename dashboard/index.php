@@ -12,8 +12,8 @@
 
 <body>
   <div class="txt alert danger">
-    invalid username or password
-    <i class="fa-solid fa-triangle-exclamation"></i>
+  <i class="fa-solid fa-triangle-exclamation"></i>
+    <span> invalid username or password</span>
   </div>
   <form class="login-form" method="post">
     <div class="txt title">Login</div>
@@ -33,7 +33,6 @@
         <button class="button submit" type="submit">login</button>
         <button class="button reset" type="reset">reset</button>
       </div>
-      <a class="txt forgot">Forgot login information?</a>
     </div>
   </form>
   <script src="assets/js/login.js"></script>

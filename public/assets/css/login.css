@@ -71,7 +71,7 @@ form.sign-in-form {
     max-width: 380px;
     width: 100%;
     height: 55px;
-    margin: 10px 0;
+    margin-top: 10px;
     position: relative;
     display: flex;
     flex-direction: column;
@@ -362,9 +362,18 @@ label {
     }
 
     .container.sign-up-mode:before {
-        transform: translate(-50%, 100%);
+        transform: translate(-50%, 103%);
         bottom: 32%;
         right: initial;
+    }
+
+    .sign-up-form {
+        transform: translateY(-60px);
+    }
+
+    .checking p {
+        margin-top: 3px;
+        font-size: 13px;
     }
 
     .container.sign-up-mode .left-panel .image,
@@ -518,4 +527,25 @@ div a:hover {
 .forget div:hover {
     text-decoration: underline;
     color: var(--color-second);
+}
+
+.invalid-in {
+    color: var(--color-danger);
+    display: none;
+}
+
+.checking {
+    display: flex;
+    flex-direction: column;
+    color: var(--color-danger);
+    width: 100%;
+    max-width: 380px;
+    align-items: center;
+}
+
+.checking p {
+    transform: translate(10px, -1px);
+    align-self: flex-start;
+    display: none;
+    font-size: 13px;
 }

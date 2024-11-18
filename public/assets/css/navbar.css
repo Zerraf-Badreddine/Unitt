@@ -1,6 +1,8 @@
 .header {
   background-color: var(--color-background);
   position: fixed;
+  top: 0;
+  left: 0;
   width: 100%;
   z-index: 1000;
   color: var(--color-white);
@@ -38,10 +40,10 @@
   position: relative;
 }
 
-.nav-item a:hover
-{
+.nav-item a:hover {
   color: var(--color-second);
 }
+
 .nav-link {
   position: relative;
   font-size: 1rem;
@@ -77,6 +79,7 @@
   .nav-item {
     margin-left: 3rem;
   }
+
   .nav-link {
     font-size: 0.9rem;
   }
