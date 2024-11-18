@@ -12,7 +12,7 @@
     <link rel="stylesheet" href="../assets/css/posts-general-homepage.css">
     <link rel="stylesheet" href="../assets/css/sidebar-styles.css">
     <link rel="stylesheet" href="../assets/css/notifications-styles.css">
-    <link rel="stylesheet" href="../assets/css/edit_post.css">
+    <link rel="stylesheet" href="../assets/css/add-post-styles.css">
 
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
 </head>
@@ -38,6 +38,7 @@
         <?php include '../components/uni-noti-resp.php'; ?>
     </div>
     <script src="../assets/js/edit_post.js"></script>
+    <script src="../assets/js/input_val_post.js"></script>
 </body>
 
 

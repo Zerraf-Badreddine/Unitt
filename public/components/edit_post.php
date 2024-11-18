@@ -1,5 +1,5 @@
 <div class="create-post">
-    <h1>Create Post</h1>
+    <h1>Edit Post</h1>
     <br>
     <div class="add-post-container">
         <form id="postForm" action="/submit-post" method="POST" enctype="multipart/form-data" novalidate>
@@ -29,7 +29,7 @@
                 <button type="button" onclick="toggleInput('media')" id="mediaButton">Media</button>
             </div>
 
-            <button type="submit" class="submit-btn">Post</button>
+            <button type="submit" class="submit-btn">Apply edits</button>
         </form>
     </div>
 </div>
