@@ -1,0 +1,77 @@
+.create-post {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: var(--color-light-dark);
+    border-radius: var(--card-border-radius);
+    color: var(--color-white);
+    box-shadow: 0 2rem 3rem var(--color-dark-dark);
+}
+
+.add-post-container h1 {
+    text-align: center;
+    color: var(--color-second);
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    color: var(--secondary-text);
+}
+
+.form-group input[type="text"],
+.form-group textarea,
+.form-group input[type="url"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-gray-alt);
+    border-radius: 0.5rem;
+    color: var(--color-white);
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+.button-group {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 10px;
+    background-color: var(--color-background);
+    color: var(--color-white);
+    font-weight: bold;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: border-bottom 0.3s;
+    text-align: center;
+}
+
+.button-group button.active {
+    border-bottom: 3px solid var(--color-second);
+}
+
+.button-group button:hover {
+    border-bottom: 3px solid var(--color-gray-alt);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-second);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: var(--hover-gray);
+    color: var(--color-white);
+}

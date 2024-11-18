@@ -1,9 +1,17 @@
 <div class="post" data-post-id="1">
     <div class="post-content text-post">
+        <div class="cont-usr-menu">
+            <?php include 'username_hover.php' ?>
+            <div class="menu-wrapper">
+                <button class="three-dots-btn">•••</button>
+                <div class="menu-popup">
+                    <button class="menu-item">Report</a></button>
+                </div>
+            </div>
+        </div>
         <a href="../homepage/text-post-ex.php">
             <div class="post-header">
                 <h2>Text post title</h2>
-                <?php include 'username_hover.php' ?>
             </div>
         </a>
         <div class="filters">

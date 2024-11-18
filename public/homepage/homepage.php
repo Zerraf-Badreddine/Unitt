@@ -11,9 +11,10 @@
     <link rel="stylesheet" href="../assets/css/sidebar-styles.css">
     <link rel="stylesheet" href="../assets/css/notifications-styles.css">
     <link rel="stylesheet" href="../assets/css/notification_popup.css">
-    <link rel="stylesheet" href="../assets/css/post-styles.css">
     <link rel="stylesheet" href="../assets/css/uni-noti-resp.css">
     <link rel="stylesheet" href="../assets/css/navbar.css">
+    <link rel="stylesheet" href="../assets/css/post-styles.css">
+    <link rel="stylesheet" href="../assets/css/user_post.css">
 
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
 
@@ -52,4 +53,6 @@
 <script src="../assets/js/homeSearch.js"></script>
 <script src="../assets/js/username_hover.js"></script>
 <script src="../assets/js/notification_popup.js"></script>
+<script src="../assets/js/user_post.js"></script>
+
 </html>

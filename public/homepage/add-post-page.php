@@ -19,7 +19,24 @@
 <title>Add Post</title>
 
 <body>
-    <?php include '../components/add-post.php'; ?>
+
+    <div class="container">
+        <div class="header-section">
+            <?php include '../components/navbar.php'; ?>
+        </div>
+        <div class="univerces-bar sidebar">
+            <?php include '../components/sidebar.php'; ?>
+        </div>
+        <div class="posts-section">
+            <div class="feed-container">
+                <?php include '../components/add-post.php'; ?>
+            </div>
+        </div>
+        <div class="notifications-bar notifications-sidebar">
+            <?php include '../components/notifications.php'; ?>
+        </div>
+        <?php include '../components/uni-noti-resp.php'; ?>
+    </div>
     <script src="../assets/js/create_post.js"></script>
 </body>
 
