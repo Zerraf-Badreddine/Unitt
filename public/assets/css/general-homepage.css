@@ -2,10 +2,6 @@
     --hover-gray: #333333;
 }
 
-.header {
-    background-color: var(--color-light-dark) !important;
-}
-
 .post-footer {
     display: flex;
     justify-content: flex-start;

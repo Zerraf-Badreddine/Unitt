@@ -75,3 +75,36 @@
     background-color: var(--hover-gray);
     color: var(--color-white);
 }
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-gray-alt); 
+    border-radius: 0.5rem;
+    color: var(--color-white);
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.form-group input.valid,
+.form-group textarea.valid {
+    border-color: green;
+}
+
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: red;
+}
+
+.error-message {
+    color: red;
+    font-size: 0.875em;
+    margin-top: 0.25em;
+    display: none;
+}
+
+.form-group.error .error-message {
+    display: block;
+}

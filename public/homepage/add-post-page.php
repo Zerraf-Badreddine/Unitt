@@ -38,6 +38,7 @@
         <?php include '../components/uni-noti-resp.php'; ?>
     </div>
     <script src="../assets/js/create_post.js"></script>
+    <script src="../assets/js/input_val_post.js"></script>
 </body>
 
 

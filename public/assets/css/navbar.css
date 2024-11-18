@@ -1,7 +1,7 @@
 .header {
   background-color: var(--color-background);
   position: fixed;
-  top: 0;
+  top: 0 !important; 
   left: 0;
   width: 100%;
   z-index: 1000;
