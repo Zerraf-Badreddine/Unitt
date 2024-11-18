@@ -50,3 +50,14 @@
 .menu-item:hover {
     background-color: var(--hover-gray);
 }
+
+.feed-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    row-gap: 15px !important;
+}
+
+.post {
+    width: 95% !important;
+}
