@@ -5,18 +5,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Contact Us</title>
+    <link rel="stylesheet" href="../assets/css/generalStyle.css" />
     <link rel="stylesheet" href="../assets/css/contact.css">
     <link rel="stylesheet" href="../assets/css/footer.css" />
     <link rel="stylesheet" href="../assets/css/navbar.css" />
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
     </style>
-        <link rel="stylesheet" href="../../public/assets/css/navbar.css" />
-        <link rel="stylesheet" href="../assets/css/generalStyle.css" />
+    <link rel="stylesheet" href="../../public/assets/css/navbar.css" />
+    <script src="https://kit.fontawesome.com/ad3152a4ce.js" crossorigin="anonymous"></script>
 </head>
 
 <body>
-<?php include '../components/navbar.php'; ?>
+    <?php include '../components/navbar.php'; ?>
     <div class="contact-container">
         <div class="contact-info">
             <div class="Werehere">
@@ -28,24 +29,51 @@
             <img src="../assets/img/undraw_mailbox_re_dvds 1.svg" alt="Contact Icon" class="contact-image">
         </div>
         <div class="contact-form">
-            <form>
+            <form novalidate>
                 <div class="name-fields">
-                    <input type="text" placeholder="First Name" class="input-field" required>
-                    <input type="text" placeholder="Last Name" class="input-field" required>
+                    <input type="text" placeholder="First Name" class="input-field">
+                    <input type="text" placeholder="Last Name" class="input-field">
                 </div>
-                <input type="tel" placeholder="Phone Number" class="input-field" required>
-                <input type="email" placeholder="Email" class="input-field" required>
+                <input type="tel" placeholder="Phone Number" class="input-field">
+                <input type="email" placeholder="Email" class="input-field">
                 <div class="textarea-container">
-                    <textarea 
-                        placeholder="Write your concern here" 
-                        class="input-field textarea-field" 
-                        required 
-                        maxlength="300" 
+                    <textarea placeholder="Write your concern here" class="input-field textarea-field" maxlength="250"
                         oninput="updateCounter()"></textarea>
-                    <span class="char-counter">300 characters remaining</span>
+                    <span class="char-counter">250 characters remaining</span>
                 </div>
                 <button type="submit" class="submit-btn">Send your Email</button>
             </form>
+        </div>
+    </div>
+    <div class="first-name-error">
+        <i class="error fa-solid fa-triangle-exclamation"></i>
+        <p>First Name is Required</p>
+    </div>
+    <div class="last-name-error">
+        <i class="error fa-solid fa-triangle-exclamation"></i>
+        <p>Last Name is Required</p>
+    </div>
+    <div class="phone-error">
+        <i class="error fa-solid fa-triangle-exclamation"></i>
+        <p>Phone Number is Required</p>
+    </div>
+    <div class="email-error">
+        <i class="error fa-solid fa-triangle-exclamation"></i>
+        <p>Email is Required</p>
+    </div>
+    <div class="textarea-error">
+        <i class="error fa-solid fa-triangle-exclamation"></i>
+        <p>At least 50 char</p>
+    </div>
+    <div id="background-blur-container" class="background-blur"></div>
+    <div class="email-succeed">
+        <div class="exit-container">
+            <i class="close-popup fa-solid fa-xmark"></i>
+        </div>
+        <div class="email-container">
+            <i class="email-check-icon fa-solid fa-envelope-circle-check"></i>
+            <p id="email-black-text">Your email was sent.</p>
+            <p id="email-white-text">you have succesfully sent us an email, we will get in touch as soon as possible!</p>
         </div>
     </div>
     <div class="another_way">
@@ -57,7 +85,7 @@
         </div>
     </div>
     <?php include '../components/footer.php'; ?>
-    <script src="script.js"></script>
+    <script src="../assets/js/contact.js"></script>
 </body>
 
 </html>

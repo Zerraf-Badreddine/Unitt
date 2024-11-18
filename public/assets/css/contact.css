@@ -10,12 +10,13 @@ body {
   color: #fff;
   align-content: center;
   flex-direction: column;
+  transition: all 0.3s ease;
 }
 
 .contact-container {
   display: flex;
   flex-direction: row;
-  justify-content: space-around; 
+  justify-content: space-around;
   align-items: center;
   width: 70%;
   height: auto;
@@ -26,6 +27,7 @@ body {
   border-radius: 40px;
   box-shadow: 0px 5px 10px #3a3a3a;
   transition: 0.3 ease;
+  margin-top: 120px;
 }
 
 .contact-info {
@@ -92,7 +94,7 @@ form {
 .name-fields {
   display: flex;
   flex-direction: row;
-  max-width: calc(50% - 5px); 
+  max-width: calc(50% - 5px);
   gap: 10px;
 }
 
@@ -107,55 +109,53 @@ form {
   color: #fff;
   /*max-width: calc(100% - 22px);*/
   max-width: 90%;
-  flex :1;
+  flex: 1;
 }
 
 .textarea-container {
-  display: flex;           
-  flex-direction: column;   
-  align-items: space-between;    
-  margin-bottom: 10px;       
+  display: flex;
+  flex-direction: column;
+  align-items: space-between;
+  margin-bottom: 10px;
   height: 100%;
 }
 
 .textarea-field {
-  min-height: 150px;    
-  resize: none;           
-  width: 100%;            
+  min-height: 150px;
+  resize: none;
+  width: 100%;
   font-family: "Poppins", sans-serif;
-  padding: 15px;           
+  padding: 15px;
 }
 
 .char-counter {
-  color: #b3b3b3;        
-  font-size: 10px;       
-  margin-top: 5px;          
+  color: #b3b3b3;
+  font-size: 10px;
+  margin-top: 5px;
   text-align: right;
   margin-right: 50px;
-  
 }
 
-
 textarea::-webkit-scrollbar {
-  width: 10px; 
+  width: 10px;
 }
 
 textarea::-webkit-scrollbar-thumb {
   background-color: #3a3a3a;
-  border-radius: 5px; 
+  border-radius: 5px;
 }
 
 textarea::-webkit-scrollbar-thumb:hover {
-  background-color: #3a3a3a; 
+  background-color: #3a3a3a;
 }
 
 textarea::-webkit-scrollbar-track {
-  background-color: #3a3a3a; 
+  background-color: #3a3a3a;
 }
 
 textarea {
-  scrollbar-width: thin; 
-  scrollbar-color: #716aa4 #3a3a3a; 
+  scrollbar-width: thin;
+  scrollbar-color: #716aa4 #3a3a3a;
 }
 
 .submit-btn {
@@ -194,44 +194,159 @@ textarea {
 .another_way div a img {
   width: 80%;
 }
-@media (max-width: 993px) {
 
+.last-name-error,
+.email-error,
+.phone-error,
+.textarea-error,
+.first-name-error {
+  background-color: #a03a3a;
+  color: white;
+  font-size: 12px;
+  margin-left: 10px;
+  width: fit-content;
+  padding: 10px;
+  border-radius: 10px;
+  position: absolute;
+  left: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-shadow: 10px;
+  display: none;
+}
+.first-name-error {
+  top: 100px;
+}
+.last-name-error {
+  top: 150px;
+}
+.phone-error {
+  top: 200px;
+}
+.email-error {
+  top: 250px;
+}
+.textarea-error {
+  top: 300px;
+}
+.show-error {
+  display: flex;
+}
+
+.email-succeed {
+  width: 293px;
+  height: 303px;
+  border-radius: 20px;
+  background: rgba(140, 140, 140, 0.68);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  justify-content: center;
+  align-items: center;
+  display: none;
+  z-index: 120;
+}
+.exit-container {
+  position: absolute;
+  right: 12px;
+  top: 4px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.email-container {
+  display: flex;
+  width: 244px;
+  flex-direction: column;
+  align-items: center;
+  gap: 21px;
+}
+.email-container i {
+  font-size: 41px;
+  color: #7a5cfb; /* The blue secondary color used on the page */
+}
+#email-black-text {
+  color: rgba(0, 0, 0, 0.70);
+text-align: center;
+font-family: Poppins;
+font-size: 19px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+}
+#email-white-text {
+  color: var(--Grays-White, #FFF);
+text-align: center;
+font-family: Poppins;
+font-size: 12px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+width: 163px;
+}
+
+.email-popup-show {
+  display: flex;
+}
+.background-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  display: none;
+}
+.background-blur-show {
+  display: block;
+}
+
+/* Media Queries */
+
+@media (max-width: 1200px) {
+  .contact-container {
+    width: 80%;
+  }
+}
+@media (max-width: 993px) {
   form {
     gap: 10px;
   }
   .name-fields {
     flex-direction: column;
-    max-width: 100%; 
+    max-width: 100%;
     gap: 10px;
   }
 
   .input-field {
-    max-width: 90%; 
-    font-size: 14px; 
-    padding: 15px; 
+    max-width: 90%;
+    font-size: 14px;
+    padding: 15px;
   }
 
   .textarea-field {
-    min-height: 100px;    
-    font-size: 14px;      
-}
+    min-height: 100px;
+    font-size: 14px;
+  }
 
-.char-counter {
-  text-align: right;
-  margin-right: 35px;
-  font-size: 10px;       
-}
-  
+  .char-counter {
+    text-align: right;
+    margin-right: 35px;
+    font-size: 10px;
+  }
+
   .contact-image {
-    max-width: 100px; 
+    max-width: 100px;
   }
 }
 
-
 @media (max-width: 768px) {
   .contact-info .line1,
-    .contact-info .line2
-  {
+  .contact-info .line2 {
     font-size: 55px;
   }
   .line2 .span_excla {
@@ -253,13 +368,13 @@ textarea {
   }
 
   .input-field {
-    max-width: 100%; 
-    width: 100%; 
+    max-width: 100%;
+    width: 100%;
     min-width: 100%;
-    text-align: left; 
+    text-align: left;
     padding-right: 60px;
-    padding-left: 30px; 
-    box-sizing: border-box; 
+    padding-left: 30px;
+    box-sizing: border-box;
   }
 
   .char-counter {
