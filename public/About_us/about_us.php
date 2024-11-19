@@ -241,7 +241,7 @@
 
     
     <script defer src="https://unpkg.com/scrollreveal"></script>
-    <script src="js/animations.js"></script>
-    <script src="js/script.js"></script>
+    <script src="/Unitt/public/assets/js/about_us.js"></script>
+    <script src="/Unitt/public/assets/js/about_us_animations.js"></script>
   </body>
 </html>

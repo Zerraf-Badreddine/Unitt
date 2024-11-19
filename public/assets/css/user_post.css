@@ -1,0 +1,63 @@
+.cont-usr-menu {
+    display: flex;
+    justify-content: space-between;
+}
+
+.three-dots-btn {
+    background: none;
+    border: none;
+    color: var(--color-white);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    margin-left: 8px;
+    transition: color 0.2s;
+}
+
+.three-dots-btn:hover {
+    color: var(--color-blue);
+}
+
+.menu-wrapper {
+    position: relative;
+}
+
+.menu-popup {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 120%;
+    background-color: var(--color-light-dark);
+    border-radius: 5px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    padding: 5px;
+    z-index: 100;
+}
+
+.menu-item {
+    display: block;
+    background: none;
+    border: none;
+    color: var(--color-white);
+    padding: 8px 12px;
+    text-align: left;
+    font-size: 14px;
+    width: 100%;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+    background-color: var(--hover-gray);
+}
+
+.feed-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    row-gap: 15px !important;
+}
+
+.post {
+    width: 95% !important;
+}

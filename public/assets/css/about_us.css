@@ -35,7 +35,8 @@ body {
   height: 621px;
   /* Add the box shadow */
   box-shadow: 0 10px 25px rgba(47, 36, 72, 0.6); /* Adjust the shadow values as needed */
-  padding-top: 100px;
+  padding-top: 200px;
+  padding-bottom: 500px;
 }
 
 .wrapper {
@@ -83,8 +84,25 @@ line-height: normal;
   font-weight: 700;
   line-height: 1;
   width: fit-content;
+  animation: 
+  typing 1.6s steps(300, end),
+  blink-caret .75s step-end infinite;
+  overflow: hidden; /* Ensures the content is not revealed until the animation */
+  border-right: .15em solid orange; /* The typwriter cursor */
+  white-space: nowrap; /* Keeps the content on a single line */
+  margin: 0 auto; /* Gives that scrolling effect as the typing happens */
+
+}
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
 }
 
+/* The typewriter cursor effect */
+@keyframes blink-caret {
+  from, to { border-color: transparent }
+  50% { border-color: orange; }
+}
 .wrapper .left .description p {
   color: #fff;
   text-align: center;
@@ -223,6 +241,7 @@ line-height: normal;
   align-items: flex-start;
   padding: 80px 40px;
   gap: 188px;
+  padding-bottom: 100px;
 }
 
 /* Mission Section */

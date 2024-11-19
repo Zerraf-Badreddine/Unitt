@@ -1,60 +1,78 @@
-.container {
-    overflow-y: hidden;
-}
-.create-post h1{
-    margin-top: 20px;
-    color: var(--color-white);
-    margin-bottom: 5px;
-}
-
-.add-post-container {
-    width: 50vw;
-    background: var(--color-light-dark);
+.create-post {
+    max-width: 500px;
+    margin: 0 auto;
     padding: 20px;
-    border-radius: 20px;
-    box-shadow: var(--box-shadow);
+    background-color: var(--color-light-dark);
+    border-radius: var(--card-border-radius);
     color: var(--color-white);
+    box-shadow: 0 2rem 3rem var(--color-dark-dark);
 }
 
-.filters {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-}
-
-.filter {
-    background-color: var(--hover-gray);
-    color: var(--color-white);
-    padding: 5px 10px;
-    font-size: 14px;
-    border-radius: 5px;
-    height: 30px;
-    display: flex;
-    gap: 7px;
-}
-
-.filter:hover {
-    background-color: var(--color-second);
-}
-
-.filter i{
-    position: relative;
-    top: 2px;
-}
-
-.container h2 {
-    margin-bottom: 20px;
-    color: var(--color-white);
-}
-
-.form-group {
-    margin-bottom: 15px;
+.add-post-container h1 {
+    text-align: center;
+    color: var(--color-second);
 }
 
 .form-group label {
     display: block;
-    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--secondary-text);
+}
+
+.form-group input[type="text"],
+.form-group textarea,
+.form-group input[type="url"],
+.form-group input[type="file"] {
+    width: 100%;
+    padding: 10px;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-gray-alt);
+    border-radius: 0.5rem;
+    color: var(--color-white);
+}
+
+.form-group textarea {
+    resize: none;
+}
+
+.button-group {
+    display: flex;
+    margin-bottom: 15px;
+}
+
+.button-group button {
+    flex: 1;
+    padding: 10px;
+    background-color: var(--color-background);
+    color: var(--color-white);
+    font-weight: bold;
+    border: none;
+    border-bottom: 3px solid transparent;
+    cursor: pointer;
+    transition: border-bottom 0.3s;
+    text-align: center;
+}
+
+.button-group button.active {
+    border-bottom: 3px solid var(--color-second);
+}
+
+.button-group button:hover {
+    border-bottom: 3px solid var(--color-gray-alt);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-second);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: var(--hover-gray);
     color: var(--color-white);
 }
 
@@ -62,58 +80,31 @@
 .form-group textarea {
     width: 100%;
     padding: 10px;
-    background-color: var(--color-gray-alt);
-    border: 1px solid var(--color-dark-dark);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-gray-alt); 
+    border-radius: 0.5rem;
     color: var(--color-white);
-    border-radius: 8px;
-    resize: vertical;
+    outline: none;
+    transition: border-color 0.3s;
 }
 
-.form-group input {
-    padding: 10px;
-    color: var(--color-white);
+.form-group input.valid,
+.form-group textarea.valid {
+    border-color: green;
 }
 
-.form-group textarea {
-    height: 100px;
-    resize: none;
+.form-group input.invalid,
+.form-group textarea.invalid {
+    border-color: red;
 }
 
-.file-input {
-    display: none;
+.error-message {
+    color: red;
+    font-size: 0.875em;
+    margin-top: 0.25em;
+    display: none; 
 }
 
-.custom-file-upload {
-    display: inline-block;
-    padding: 10px 15px;
-    border-radius: 8px;
-    background-color: var(--color-second);
-    color: var(--color-white);
-    cursor: pointer;
-    transition: background-color 0.3s;
-    width: 110px;
-}
-
-.custom-file-upload:hover {
-    background-color: var(--hover-gray);
-    color: var(--color-second);
-}
-
-
-.submit-btn {
-    width: 100%;
-    padding: 12px;
-    background-color: var(--color-second);
-    border: none;
-    color: var(--color-white);
-    font-size: 16px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.2s;
-    text-align: center;
-}
-
-.submit-btn:hover {
-    background-color: var(--hover-gray);
-    color: var(--color-second);
+.form-group.error .error-message {
+    display: block;
 }

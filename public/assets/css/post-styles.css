@@ -1,3 +1,7 @@
+.search-home{
+    width: 93%;
+}
+
 .create-post {
     display: flex;
     margin-bottom: 10px;
@@ -6,7 +10,7 @@
 .create-post-btn {
     background-color: var(--color-second);
     color: var(--color-white);
-    padding: 10px 15px;
+    padding: 10px;
     text-decoration: none;
     border-radius: 5px;
     font-weight: normal;
@@ -27,14 +31,9 @@
     justify-content: space-between;
 }
 
-.search-home{
-    margin-left: 20px;
-    width: 100%;
-}
-
 .search-bar {
     flex: 1;
-    padding: 0.8rem 1rem;
+    padding: 0.8rem;
     border-radius: 0.5rem;
     border: none;
     font-size: 0.9rem;
@@ -53,7 +52,6 @@
     padding: 15px;
     border-radius: 8px;
     transition: .2s;
-    margin: 20px;
 }
 
 .post a {
@@ -88,7 +86,7 @@
 .filter {
     background-color: var(--hover-gray);
     color: var(--color-white);
-    padding: 5px 10px;
+    padding: 5px;
     font-size: 14px;
     border-radius: 5px;
     height: 30px;
@@ -160,7 +158,7 @@
 .filter-btn {
     background-color: var(--hover-gray);
     color: var(--color-white);
-    padding: 5px 10px;
+    padding: 5px;
     font-size: 14px;
     border-radius: 5px;
     height: 30px;
@@ -180,9 +178,6 @@
 }
 
 .feed-container {
-    width: 95%;
-    max-width: unset;
-    flex-grow: 1;
+    width: 100%;
     align-self: stretch;
-    transition: all 0.3s ease;
 }
