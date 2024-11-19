@@ -1,5 +1,5 @@
 <div class="username" onmouseover="showCard(event)" onmouseout="hideCard()">
-    <a href="../profile/Profile.php">John Doe</a>
+    <a href="/unitt/public/profile/Profile.php">John Doe</a>
 </div>
 
 <div id="user-card" class="user-card">

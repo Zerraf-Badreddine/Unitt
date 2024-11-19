@@ -18,7 +18,7 @@
             <p class="filter">tag</p>
         </div>
         <img src="/unitt/public/assets/img/image.png" alt="User uploaded image">
-        <a href="../homepage/pic-post-ex.php">
+        <a href="/unitt/public/homepage/pic-post-ex.php">
             <p class="post-desc">This is an image post.</p>
         </a>
     </div>
