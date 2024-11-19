@@ -2,38 +2,6 @@
   background-color: var(--color-second);
 }
 
-/* remove calendar icon for all browsers */
-input[type="date"]::-webkit-inner-spin-button,
-input[type="date"]::-webkit-calendar-picker-indicator {
-  display: none;
-  -webkit-appearance: none;
-}
-
-input[type="date"] {
-  -moz-appearance: textfield;
-}
-/* remove calendar icon for all browsers */
-
-input[type="date"] {
-  padding: 5px 10px;
-  text-align: center;
-  background-color: var(--color-light-dark);
-  border: none;
-  border-radius: 5px;
-  color: var(--secondary-text);
-  cursor: pointer;
-  margin-bottom: 10px;
-  box-shadow: var(--box-shadow);
-}
-
-input[type="date"]:hover {
-  box-shadow: none;
-}
-
-input[type="date"]:focus {
-  outline: none;
-}
-
 .numbers {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -150,6 +118,11 @@ input[type="date"]:focus {
   margin-top: 1rem;
 }
 
+.recent-operations .container
+{
+  max-height: 1rem;
+}
+
 .recent-operations table {
   background-color: var(--color-light-dark);
   width: 100%;
@@ -178,6 +151,21 @@ input[type="date"]:focus {
   height: 2.8rem;
   border-bottom: 1px solid var(--color-light-dark);
   color: var(--secondary-text);
+  padding: 0.5rem;
+}
+
+.recent-operations table tbody
+{
+  overflow-y: hidden;
+  max-height: 10em;
+  display: block;  
+}
+
+.recent-operations table thead,
+.recent-operations table tbody tr {
+  display: table;
+  width: 100%; 
+  table-layout: fixed;
 }
 
 .recent-operations table tbody td-child {
@@ -245,6 +233,9 @@ input[type="date"]:focus {
   margin: 0;
   padding-left: 0;
   padding-right: 0;
+  max-height: 25rem;
+  overflow-y: scroll;
+  scrollbar-width: none;
 }
 
 .reminder .content .remind {
@@ -253,10 +244,8 @@ input[type="date"]:focus {
   flex-direction: column;
   padding: 0.8rem;
   border-radius: 0.4rem;
-}
-
-.reminder .content .remind {
   border-left: solid 0.8rem;
+  position: relative;
 }
 
 .reminder .content .remind span {
@@ -305,6 +294,39 @@ input[type="date"]:focus {
 
 .reminder .content .fa-solid {
   cursor: pointer;
+}
+
+.option-menu {
+  display: none;
+  position: absolute;
+  top: 2.8rem;
+  right: 0.5rem;
+  flex-direction: column;
+  gap: 0.2rem;
+  align-items: start;
+  background-color: var(--color-light-dark);
+  padding: 0.2rem 1rem 0.2rem 0;
+  border-radius: 0.4rem;
+  z-index: 9999;
+}
+
+.option-menu .option {
+  padding: 0.2rem 0.5rem;
+  font-size: 1rem;
+  color: var(--secondary-text);
+  cursor: pointer;
+}
+
+.option-menu .option.edit:hover {
+  color: var(--color-blue);
+}
+
+.option-menu .option.delete:hover {
+  color: var(--color-danger);
+}
+
+.option-menu.show {
+  display: flex;
 }
 
 @media (max-width: 1178px) {

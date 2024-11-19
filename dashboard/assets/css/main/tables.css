@@ -3,6 +3,7 @@
   overflow-y: auto;
   margin-top: 1.5rem;
   border-radius: 1rem;
+  scrollbar-width: none;
 }
 
 table {
@@ -122,8 +123,9 @@ table tbody tr:hover {
   transition: 0.2s;
 }
 
-.filter-btn:focus {
-  background-color: var(--color-blue-hover);
+.filter-btn.active {
+  background-color: var(--color-blue);
+  color: var(--color-white);
 }
 
 /* remove calendar icon for all browsers */

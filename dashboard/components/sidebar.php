@@ -47,13 +47,13 @@
     </ul>
 
     <div class="footer">
-        <a class="logout" href="#">
+        <a class="logout" href="../index.php">
             <i class="fas fa-sign-out-alt"></i>
             <span>Logout</span>
         </a>
     </div>
 
-    <button class="toggle-btn">
+    <button class="toggle-btn" id="toggle-sidebar">
         <i class="fas fa-chevron-left"></i>
     </button>
 </nav>

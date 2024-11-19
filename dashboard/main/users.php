@@ -25,6 +25,7 @@
                 <div class="search-filter">
                     <input type="text" placeholder="Search users..." class="search-bar">
                     <div class="filters">
+                        <button class="btn filter-btn active">All</button>
                         <button class="btn filter-btn">Students</button>
                         <button class="btn filter-btn">Teachers</button>
                     </div>
@@ -50,10 +51,11 @@
                             <tr>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -63,7 +65,34 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role student">Student</div>
+                                    <div class="role">student</div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn notification">Notify</button>
+                                        <button class="btn ban">Ban</button>
+                                        <button class="btn delete">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <div class="info">
+                                            <div class="info-name">
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Kerai Yacine</a>
+                                            </div>
+                                            <div class="email">
+                                                <i class="fas fa-envelope"></i>
+                                                <a href="mailto:ycine.kerai@ensia.edu.dz">send mail</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="role">teacher</div>
                                 </td>
                                 <td>
                                     <div class="actions">
@@ -82,6 +111,7 @@
                 <div class="search-filter">
                     <input type="text" placeholder="Search banned users..." class="search-bar">
                     <div class="filters">
+                        <button class="btn filter-btn active">All</button>
                         <button class="btn filter-btn">Students</button>
                         <button class="btn filter-btn">Teachers</button>
                     </div>
@@ -108,10 +138,11 @@
                             <tr>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Belbakhouche Akram Khaled</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -121,11 +152,11 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <div class="role student">Student</div>
+                                    <div class="role">student</div>
                                 </td>
                                 <td>
                                     <div class="notes">
-                                        spams unethical posts
+                                        Spams unethical posts
                                     </div>
                                 </td>
                                 <td>
@@ -134,7 +165,36 @@
                                     </div>
                                 </td>
                             </tr>
-
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <div class="info">
+                                            <div class="info-name">
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Kerai Yacine</a>
+                                            </div>
+                                            <div class="email">
+                                                <i class="fas fa-envelope"></i>
+                                                <a href="mailto:ycine.kerai@ensia.edu.dz">send mail</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="role">student</div>
+                                </td>
+                                <td>
+                                    <div class="notes">
+                                        Spams unethical posts
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn ban">Unban</button>
+                                    </div>
+                                </td>
+                            </tr>
                         </tbody>
                     </table>
                 </div>
@@ -142,6 +202,7 @@
         </main>
     </div>
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/filter.js"></script>
 </body>
 
 </html>

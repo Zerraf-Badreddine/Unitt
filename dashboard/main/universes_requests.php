@@ -26,6 +26,7 @@
             <div class="search-filter">
                 <input type="text" placeholder="Search users..." class="search-bar">
                 <div class="filters">
+                    <button class="btn filter-btn active">All</button>
                     <button class="btn filter-btn">Students</button>
                     <button class="btn filter-btn">Teachers</button>
                     <input type="date">
@@ -62,10 +63,11 @@
                         <tr>
                             <td>
                                 <div class="user-info">
-                                    <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                    <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                     <div class="info">
                                         <div class="info-name">
-                                            <span class="name">Akram Khaled Belbakhouche</span>
+                                            <a target="_blank" href="../../public/profile/Profile.php"
+                                                class="name">Akram Khaled Belbakhouche</a>
                                         </div>
                                         <div class="email">
                                             <i class="fas fa-envelope"></i>
@@ -115,6 +117,7 @@
             <div class="search-filter">
                 <input type="text" placeholder="Search users..." class="search-bar">
                 <div class="filters">
+                    <button class="btn filter-btn active">All</button>
                     <button class="btn filter-btn">Students</button>
                     <button class="btn filter-btn">Teachers</button>
                     <input type="date">
@@ -152,10 +155,11 @@
                         <tr>
                             <td>
                                 <div class="user-info">
-                                    <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                    <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                     <div class="info">
                                         <div class="info-name">
-                                            <span class="name">Akram Khaled Belbakhouche</span>
+                                            <a target="_blank" href="../../public/profile/Profile.php"
+                                                class="name">Akram Khaled Belbakhouche</a>
                                         </div>
                                         <div class="email">
                                             <i class="fas fa-envelope"></i>
@@ -198,7 +202,8 @@
 
     </main>
 </div>
-
+<script src="../assets/js/sidebar.js"></script>
+<script src="../assets/js/filter.js"></script>
 </body>
 
 </html>

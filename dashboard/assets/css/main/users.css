@@ -12,7 +12,6 @@
   gap: 0.5rem;
 }
 
-
 .users-list .actions .btn.notification {
   background-color: var(--color-blue);
 }
@@ -36,7 +35,6 @@
   margin-top: 1rem;
 }
 
-
 .search-bar {
   flex: 1;
   padding: 0.8rem 1rem;
@@ -47,9 +45,8 @@
   color: var(--color-white);
 }
 
-.search-bar:focus
-{
-    outline: solid 2px var(--color-blue);
+.search-bar:focus {
+  outline: solid 2px var(--color-blue);
 }
 
 .filters {
@@ -70,8 +67,9 @@
   transition: 0.2s;
 }
 
-.filter-btn:focus {
-  background-color: var(--color-blue-hover);
+.filter-btn.active {
+  background-color: var(--color-blue);
+  color: var(--color-white);
 }
 
 .banned-users-list {
@@ -163,12 +161,10 @@
   gap: 0.3rem;
 }
 
-
 .banned-users-list .role {
   font-size: 0.8rem;
   font-weight: 600;
 }
-
 
 .banned-users-list .notes {
   font-size: 0.8rem;
@@ -216,10 +212,6 @@
   outline: solid 2px var(--color-blue);
   background-color: transparent;
   transition: 0.2s;
-}
-
-.filter-btn:focus {
-  background-color: var(--color-blue-hover);
 }
 
 
@@ -284,21 +276,17 @@
   .sidebar .toggle-btn {
     left: 3px;
   }
-  .search-filter
-  {
+  .search-filter {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .search-filter .search-bar
-  {
+  .search-filter .search-bar {
     width: 100%;
-  }
-  
-  .search-filter .filters
-  {
-    width: 100%;
-    margin-left: 2px; /*outline of the searcg bar*/
   }
 
+  .search-filter .filters {
+    width: 100%;
+    margin-left: 2px; /*outline of the search bar*/
+  }
 }

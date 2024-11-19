@@ -62,10 +62,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -76,10 +77,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -89,7 +91,8 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <a class="report-link" href="#">
+                                    <a class="report-link" target="_blank"
+                                        href="../../public/homepage/text-post-ex.php">
                                         <i class="fa-solid fa-eye"></i>
                                         <span>see</span>
                                     </a>
@@ -178,10 +181,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -192,10 +196,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -205,7 +210,8 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <a class="report-link" href="#">
+                                    <a class="report-link" target="_blank"
+                                        href="../../public/homepage/text-post-ex.php">
                                         <i class="fa-solid fa-eye"></i>
                                         <span>see</span>
                                     </a>
@@ -230,10 +236,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -244,10 +251,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -257,7 +265,8 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <a class="report-link" href="#">
+                                    <a class="report-link" target="_blank"
+                                        href="../../public/homepage/text-post-ex.php">
                                         <i class="fa-solid fa-eye"></i>
                                         <span>see</span>
                                     </a>
@@ -282,10 +291,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -296,10 +306,11 @@
                                 </td>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -309,7 +320,8 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <a class="report-link" href="#">
+                                    <a class="report-link" target="_blank"
+                                        href="../../public/homepage/text-post-ex.php">
                                         <i class="fa-solid fa-eye"></i>
                                         <span>see</span>
                                     </a>
@@ -337,6 +349,7 @@
                 <div class="search-filter">
                     <input type="text" placeholder="Search reports..." class="search-bar">
                     <div class="filters">
+                        <button class="btn filter-btn active">All</button>
                         <button class="btn filter-btn">Students</button>
                         <button class="btn filter-btn">Teachers</button>
                     </div>
@@ -374,10 +387,11 @@
                             <tr>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User  Image">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
-                                                <span class="name">Akram Khaled Belbakhouche</span>
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
                                             </div>
                                             <div class="email">
                                                 <i class="fas fa-envelope"></i>
@@ -392,7 +406,7 @@
                                 <td>
                                     <span class="reports-recieved">10</span>
                                 </td>
-                                
+
                                 <td>
                                     <div class="date-time"><span>10/24/2024 23:02</span></d>
                                 </td>
@@ -413,7 +427,26 @@
         </main>
     </div>
 
-    <!-- <script src="../assets/js/sidebar.js"></script> -->
+    <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/filter.js"></script>
+
+    <script>
+        const actionsBtns = document.querySelectorAll('.actions .action');
+        const overlay = document.querySelector('.overlay');
+        const actionsPopup = document.querySelector('.actions-list-popup');
+
+        actionsBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                overlay.style.display = 'block';
+                actionsPopup.style.display = 'block';
+            });
+        });
+
+        document.querySelector('.actions-list-popup i').addEventListener('click', () => {
+            overlay.style.display = 'none';
+            actionsPopup.style.display = 'none';
+        });
+    </script>
 </body>
 
 </html>

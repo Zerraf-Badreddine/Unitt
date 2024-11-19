@@ -1,5 +1,8 @@
 const sidebar = document.getElementById("sidebar");
 const content = document.querySelector(".content");
+const toggleButton = document.getElementById("toggle-sidebar");
+
+toggleButton.addEventListener("click", toggleSidebar);
 
 function toggleSidebar() {
   sidebar.classList.toggle("minimized");

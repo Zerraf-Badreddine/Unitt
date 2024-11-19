@@ -26,6 +26,7 @@
                 <div class="search-filter">
                     <input type="text" placeholder="Search users..." class="search-bar">
                     <div class="filters">
+                        <button class="btn filter-btn active">All</button>
                         <button class="btn filter-btn">Students</button>
                         <button class="btn filter-btn">Teachers</button>
                         <input type="date">
@@ -110,6 +111,7 @@
                 <div class="search-filter">
                     <input type="text" placeholder="Search users..." class="search-bar">
                     <div class="filters">
+                        <button class="btn filter-btn active">All</button>
                         <button class="btn filter-btn">Students</button>
                         <button class="btn filter-btn">Teachers</button>
                         <input type="date">
@@ -189,6 +191,9 @@
 
         </main>
     </div>
+
+    <script src="../assets/js/sidebar.js"></script>
+    <script src="../assets/js/filter.js"></script>
 
 </body>
 

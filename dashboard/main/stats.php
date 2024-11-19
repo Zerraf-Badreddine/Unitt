@@ -21,10 +21,9 @@
                     <span>Statistics</span>
                 </h1>
             </header>
-            <input type="date">
             <section class="numbers">
                 <div class="card-number">
-                    <svg  fill="#716AA4" class="card-icon" xmlns="http://www.w3.org/2000/svg"
+                    <svg fill="#716AA4" class="card-icon" xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 640 512"><!--!Font Awesome Free 6.6.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                         <path
                             d="M192 96a48 48 0 1 0 0-96 48 48 0 1 0 0 96zm-8 384l0-128 16 0 0 128c0 17.7 14.3 32 32 32s32-14.3 32-32l0-288 56 0 64 0 16 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-16 0 0-64 192 0 0 192-192 0 0-32-64 0 0 48c0 26.5 21.5 48 48 48l224 0c26.5 0 48-21.5 48-48l0-224c0-26.5-21.5-48-48-48L368 0c-26.5 0-48 21.5-48 48l0 80-76.9 0-65.9 0c-33.7 0-64.9 17.7-82.3 46.6l-58.3 97c-9.1 15.1-4.2 34.8 10.9 43.9s34.8 4.2 43.9-10.9L120 256.9 120 480c0 17.7 14.3 32 32 32s32-14.3 32-32z" />
@@ -117,48 +116,51 @@
                     </section>
 
                     <section class="recent-operations">
-                        <table>
-                            <thead>
-                                <th>
-                                    <h3>
-                                        <i class="fas fa-history"></i>
-                                        <span>Recent</span>
-                                    </h3>
-                                </th>
-                                <tr>
-                                    <th>Operation</th>
-                                    <th>Status</th>
-                                    <th>Admin</th>
-                                    <th>Note</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>UniVerse contribution</td>
-                                    <td class="accepted">Accepted</td>
-                                    <td>Akram</td>
-                                    <td>Compilant with terms</td>
-                                    <td><a href="#">Details</a></td>
-                                </tr>
-                                <tr>
-                                    <td>User Registration</td>
-                                    <td class="rejected">Rejected</td>
-                                    <td>Badro</td>
-                                    <td>Unvalid Email</td>
-                                    <td><a href="#">Details</a></td>
-                                </tr>
-                                <tr>
-                                    <td>Report</td>
-                                    <td class="pending">Pending</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td><a href="#">Details</a></td>
-                                </tr>
+                            <table>
+                                <thead>
+                                    <th>
+                                        <h3>
+                                            <i class="fas fa-history"></i>
+                                            <span>Recent</span>
+                                        </h3>
+                                    </th>
+                                    <tr>
+                                        <th>Operation</th>
+                                        <th>Status</th>
+                                        <th>Admin</th>
+                                        <th>Note</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-op">
+                                    <tr>
+                                        <td>UniVerse contribution</td>
+                                        <td class="accepted">Accepted</td>
+                                        <td>Akram</td>
+                                        <td>Compilant with terms</td>
+                                    </tr>
+                                    <tr>
+                                        <td>UniVerse contribution</td>
+                                        <td class="accepted">Accepted</td>
+                                        <td>Akram</td>
+                                        <td>Compilant with terms</td>
+                                    </tr>
 
-                            </tbody>
-                        </table>
-                        <a href="#">Show All</a>
+                                    <tr>
+                                        <td>User Registration</td>
+                                        <td class="rejected">Rejected</td>
+                                        <td>Badro</td>
+                                        <td>Unvalid Email</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Report</td>
+                                        <td class="pending">Pending</td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
 
+                                </tbody>
+                            </table>
+                            <a id="show-all-btn" href="#">Show All</a>
                     </section>
                 </div>
 
@@ -170,58 +172,12 @@
                                 <h3>Remiders</h3>
                             </div>
                             <div class="icons">
-                                <i class="fa-solid fa-sort-down"></i>
-                                <i class="fa-solid fa-plus"></i>
+                                <i class="fa-solid fa-sort-up" id="sort-icon" data-sort="asc"></i>
+                                <i class="fa-solid fa-plus" id="add-reminder"></i>
                             </div>
                         </div>
-                        <div class="content">
-                            <div class="remind success">
-                                <div class="reminder-info">
-                                    <div class="right">
-                                        <i class="fa-regular fa-circle-check"></i>
-                                        <p class="text">This is a reminder</p>
-                                    </div>
-                                    <i class="fa-solid fa-ellipsis-vertical"></i>
-                                </div>
-                                <span class="duration">08:00 am | 02-11-2024</span>
-                                <span>Admin:<span class="admin"> Yassine</span></span>
-                            </div>
+                        <div class="content reminders-container">
 
-                            <div class="remind danger">
-                                <div class="reminder-info">
-                                    <div class="right">
-                                        <i class="fa-regular fa-circle-xmark"></i>
-                                        <p class="text">This is a reminder</p>
-                                    </div>
-                                    <i class="fa-solid fa-ellipsis-vertical"></i>
-                                </div>
-                                <span class="duration">08:00 am | 02-11-2024</span>
-                                <span>Admin:<span class="admin"> Badro</span></span>
-                            </div>
-
-                            <div class="remind warning">
-                                <div class="reminder-info">
-                                    <div class="right">
-                                        <i class="fa-regular fa-clock"></i>
-                                        <p class="text">This is a reminder</p>
-                                    </div>
-                                    <i class="fa-solid fa-ellipsis-vertical"></i>
-                                </div>
-                                <span class="duration">08:00 am | 02-11-2024</span>
-                                <span>Admin:<span class="admin"> Ibrahim</span></span>
-                            </div>
-
-                            <div class="remind success">
-                                <div class="reminder-info">
-                                    <div class="right">
-                                        <i class="fa-regular fa-clock"></i>
-                                        <p class="text">This is a reminder</p>
-                                    </div>
-                                    <i class="fa-solid fa-ellipsis-vertical"></i>
-                                </div>
-                                <span class="duration">08:00 am | 02-11-2024</span>
-                                <span>Admin:<span class="admin"> Akram</span></span>
-                            </div>
                         </div>
 
                     </section>
@@ -230,7 +186,8 @@
         </main>
     </div>
 
-    <!-- <script src="../assets/js/sidebar.js"></script> -->
+    <script src="../assets/js/main/stats.js"></script>
+    <script src="../assets/js/sidebar.js"></script>
 </body>
 
 </html>
