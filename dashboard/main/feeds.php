@@ -8,7 +8,13 @@
     <link rel="stylesheet" href="../assets/css/main/feeds.css">
     <link rel="stylesheet" href="../assets/css/main/main.css">
     <link rel="stylesheet" href="../assets/css/components/sidebar.css">
-    <link rel="stylesheet" href="../../assets/css/post-styles.css">
+    <link rel="stylesheet" href="../../public/assets/css/post-styles.css">
+    <!-- <link rel="stylesheet" href="../assets/css/generalStyle.css"> -->
+
+    <link rel="stylesheet" href="../../public/assets/css/general-homepage.css">
+    <link rel="stylesheet" href="../../public/assets/css/username_hover.css">
+    <link rel="stylesheet" href="../../public/assets/css/post-styles.css">
+
 
 </head>
 
@@ -23,13 +29,20 @@
                 </h1>
             </header>
             <section class="feed-container">
-            <?php include("../../public/components/post-link-home.php"); ?>
-            <?php include("../../public/components/post-pic-home.php"); ?>
-            <?php include("../../public/components/post-text-home.php"); ?>
+                <div class="posts-section">
+                    <div class="feed-container">
+                        <?php include '../../public/components/post-text-home.php'; ?>
+                        <?php include '../../public/components/post-pic-home.php'; ?>
+                        <?php include '../../public/components/post-link-home.php'; ?>
+                    </div>
+                </div>
             </section>
         </main>
     </div>
 
+    <script src="../../public/assets/js/username_hover"></script>
+    <script src="../../public/assets/js/voting"></script>
+    <script src="../assets/js/sidebar.js"></script>
 </body>
 
 </html>
