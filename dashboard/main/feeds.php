@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="../../public/assets/css/general-homepage.css">
     <link rel="stylesheet" href="../../public/assets/css/username_hover.css">
     <link rel="stylesheet" href="../../public/assets/css/post-styles.css">
+    <link rel="stylesheet" href="../../public/assets/css/user_post.css">
 
 
 </head>
@@ -40,9 +41,10 @@
         </main>
     </div>
 
-    <script src="../../public/assets/js/username_hover"></script>
-    <script src="../../public/assets/js/voting"></script>
+    <script src="../../public/assets/js/username_hover.js"></script>
+    <script src="../../public/assets/js/voting.js"></script>
     <script src="../assets/js/sidebar.js"></script>
+    <script src="../../public/assets/js/user_post.js"></script>
 </body>
 
 </html>

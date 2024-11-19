@@ -31,6 +31,6 @@
     </div>
     </a>
     <div class="post-footer">
-        <?php include '../components/voting.php'; ?>
+        <?php include 'voting.php'; ?>
     </div>
 </div>

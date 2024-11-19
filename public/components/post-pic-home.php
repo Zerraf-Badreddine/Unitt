@@ -17,7 +17,7 @@
         <div class="filters">
             <p class="filter">tag</p>
         </div>
-        <img src="../assets/img/image.png" alt="User uploaded image">
+        <img src="/unitt/public/assets/img/image.png" alt="User uploaded image">
         <a href="../homepage/pic-post-ex.php">
             <p class="post-desc">This is an image post.</p>
         </a>
@@ -25,6 +25,6 @@
     </a>
 
     <div class="post-footer">
-        <?php include '../components/voting.php'; ?>
+        <?php include 'voting.php'; ?>
     </div>
 </div>
