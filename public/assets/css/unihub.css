@@ -33,6 +33,7 @@ main{
     width: 100%; /* Full viewport width */
     z-index: -1;
     overflow-y: scroll;
+    position: relative;
 
 }
 main::-webkit-scrollbar {

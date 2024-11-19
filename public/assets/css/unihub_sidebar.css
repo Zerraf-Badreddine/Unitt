@@ -1,3 +1,11 @@
+
+.my-button:hover {
+  background-color: white;
+  opacity: 0.4;
+  color: var(--accent-clr);
+  transform: scale(1.05);
+  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+}
 #sidebar{
     max-height: 100vh !important;
     width: 250px;
@@ -96,7 +104,9 @@
     rotate: 180deg;
   }
   #sidebar .sub-menu a{
-    padding-left: 2em;
+    padding-left: 1.5em;
+    border: 2px solid rgba(72, 61, 139, 0.1);
+    font-size: 14px;
   }
   #toggle-btn{
     margin-left: auto;
@@ -111,7 +121,9 @@
     }
   }
   #toggle-btn:hover{
-    background-color: var(--hover-clr);
+    transform: scale(1.1);
+    background-color: black;
+    opacity: 0.6;
   }
 
 
