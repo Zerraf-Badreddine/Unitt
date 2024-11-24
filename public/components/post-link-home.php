@@ -11,7 +11,7 @@
         </div>
         <a href="../homepage/text-post-ex.php">
             <div class="post-header">
-                <h2>Text post title</h2>
+                <h2>Link post title</h2>
             </div>
         </a>
         <div class="filters">

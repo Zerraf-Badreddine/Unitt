@@ -9,16 +9,14 @@
                 </div>
             </div>
         </div>
-        <a href="../homepage/text-post-ex.php">
+        <a href="/unitt/public/homepage/text-post-ex.php">
             <div class="post-header">
                 <h2>Text post title</h2>
             </div>
-        </a>
-        <div class="filters">
-            <p class="filter">tag</p>
-            <p class="filter">tag</p>
-        </div>
-        <a href="/unitt/public/homepage/text-post-ex.php">
+            <div class="filters">
+                <p class="filter">tag</p>
+                <p class="filter">tag</p>
+            </div>
             <p class="post-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste molestiae tempore nobis
                 harum
                 necessitatibus ab vel. Voluptatibus numquam nesciunt consequuntur! Numquam ducimus libero

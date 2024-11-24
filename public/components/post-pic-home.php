@@ -9,16 +9,14 @@
                 </div>
             </div>
         </div>
-        <a href="../homepage/text-post-ex.php">
-            <div class="post-header">
-                <h2>Text post title</h2>
-            </div>
-        </a>
-        <div class="filters">
-            <p class="filter">tag</p>
-        </div>
-        <img src="/unitt/public/assets/img/image.png" alt="User uploaded image">
         <a href="/unitt/public/homepage/pic-post-ex.php">
+            <div class="post-header">
+                <h2>Pic post title</h2>
+            </div>
+            <div class="filters">
+                <p class="filter">tag</p>
+            </div>
+            <img src="/unitt/public/assets/img/image.png" alt="User uploaded image">
             <p class="post-desc">This is an image post.</p>
         </a>
     </div>
