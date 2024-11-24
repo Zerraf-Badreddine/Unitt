@@ -10,7 +10,7 @@
     color: var(--color-white);
 }
 
-.notifications-sidebar a{
+.notifications-sidebar a {
     text-decoration: none;
     color: var(--color-white);
 }
@@ -97,7 +97,7 @@
 
     .notification-item {
         flex-direction: column;
-        align-items: flex-start;
+        padding: auto;
     }
 
     .notification-item i {
@@ -121,5 +121,10 @@
 
     .notifications-bar.notifications-sidebar {
         display: none;
+    }
+
+    .mark-all-read {
+        background-color: transparent;
+        padding: 0px;
     }
 }
