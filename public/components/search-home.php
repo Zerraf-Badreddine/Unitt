@@ -17,13 +17,11 @@
                 <button class="filter-btn" data-filter="top">Top</button>
                 <button class="filter-btn" data-filter="controversial">Relevant</button>
             </div>
-            <div class="small-menu">
-                <select>
-                    <option value="week">New</option>
-                    <option value="month">Top</option>
-                    <option value="year">Relevant</option>
-                </select>
-            </div>
+            <select class="small-menu">
+                <option value="week">New</option>
+                <option value="month">Top</option>
+                <option value="year">Relevant</option>
+            </select>
         </div>
         <div class="time-filters">
             <select id="time-filter">

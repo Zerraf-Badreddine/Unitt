@@ -29,12 +29,12 @@
     }
 }
 
-.small-menu select{
+.small-menu{
     display: none;
 }
 
 @media screen and (max-width: 320px) {
-    .small-menu select{
+    .small-menu{
         display: block;
         padding: 5px;
         border-radius: 4px;
