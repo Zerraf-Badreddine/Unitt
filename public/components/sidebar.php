@@ -3,16 +3,16 @@
         <h2>Pinned UniVerses</h2>
         <div class="pinned-universes">
             <a href="#" class="universe-link">
-                <img src="assets/img/ensia-logo.png" alt="ENSIA">
+                <img src="../assets/img/ensia-logo.png" alt="ENSIA">
             </a>
             <a href="#" class="universe-link">
-                <img src="assets/img/esi-logo.png" alt="ESI">
+                <img src="../assets/img/esi-logo.png" alt="ESI">
             </a>
             <a href="#" class="universe-link">
-                <img src="assets/img/estin-logo.png" alt="ESTIN">
+                <img src="../assets/img/estin-logo.png" alt="ESTIN">
             </a>
             <a href="#" class="universe-link">
-                <img src="assets/img/esi-sba-logo.png" alt="ESI-SBA">
+                <img src="../assets/img/esi-sba-logo.png" alt="ESI-SBA">
             </a>
             <div class="hide">
                 <i class="fa-solid fa-thumbtack"></i>
