@@ -25,7 +25,7 @@
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                 referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
         </div>
-        <a href="/unitt/public/homepage/link-post-ex.php">
+        <a href="unitt/public/homepage/link-post-ex.php">
             <p class="post-desc">This is a link to an external site</p>
         </a>
     </div>

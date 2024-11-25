@@ -5,7 +5,7 @@
             <div class="menu-wrapper">
                 <button class="three-dots-btn">•••</button>
                 <div class="menu-popup">
-                    <button class="menu-item"><a href="/unitt/public/homepage/edit_post_page.php">Edit</a></button>
+                    <button class="menu-item"><a href="unitt/public/homepage/edit_post_page.php">Edit</a></button>
                     <button class="menu-item">Delete</button>
                 </div>
             </div>
@@ -19,7 +19,7 @@
             <p class="filter">tag</p>
             <p class="filter">tag</p>
         </div>
-        <a href="/unitt/public/homepage/text-post-ex.php">
+        <a href="unitt/public/homepage/text-post-ex.php">
             <p class="post-desc">Lorem ipsum dolor sit amet consectetur adipisicing elit. Iste molestiae tempore nobis
                 harum
                 necessitatibus ab vel. Voluptatibus numquam nesciunt consequuntur! Numquam ducimus libero

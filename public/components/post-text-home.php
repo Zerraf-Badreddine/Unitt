@@ -9,7 +9,7 @@
                 </div>
             </div>
         </div>
-        <a href="/unitt/public/homepage/text-post-ex.php">
+        <a href="unitt/public/homepage/text-post-ex.php">
             <div class="post-header">
                 <h2>Text post title</h2>
             </div>
