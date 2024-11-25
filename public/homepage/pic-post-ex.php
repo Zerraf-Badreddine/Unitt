@@ -3,16 +3,16 @@
 
 <head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../assets/css/general-homepage.css">
-    <link rel="stylesheet" href="../assets/css/generalStyle.css">
-    <link rel="stylesheet" href="../assets/css/homepage.css">
-    <link rel="stylesheet" href="../assets/css/indv-post-styles.css">
-    <link rel="stylesheet" href="../assets/css/uni-noti-resp.css">
-    <link rel="stylesheet" href="../assets/css/sidebar-styles.css">
-    <link rel="stylesheet" href="../assets/css/notifications-styles.css">
-    <link rel="stylesheet" href="../assets/css/comments.css">
-    <link rel="stylesheet" href="../assets/css/navbar.css">
-    <link rel="stylesheet" href="../assets/css/username_hover.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/general-homepage.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/generalStyle.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/homepage.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/indv-post-styles.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/uni-noti-resp.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/sidebar-styles.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/notifications-styles.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/comments.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/navbar.css">
+    <link rel="stylesheet" href="/unitt/public/assets/css/username_hover.css">
 
 
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
@@ -26,22 +26,22 @@
 <body>
     <div class="container">
         <div class="header-section">
-            <?php include '../components/navbar.php'; ?>
+            <?php include '/unitt/public/components/navbar.php'; ?>
         </div>
         <div class="univerces-bar sidebar">
-            <?php include '../components/sidebar.php'; ?>
+            <?php include '/unitt/public/components/sidebar.php'; ?>
         </div>
         <div class="posts-section">
             <div class="feed-container">
-                <?php include '../components/post-pic.php'; ?>
+                <?php include '/unitt/public/components/post-pic.php'; ?>
             </div>
         </div>
         <div class="notifications-bar notifications-sidebar">
-            <?php include '../components/notifications.php'; ?>
+            <?php include '/unitt/public/components/notifications.php'; ?>
         </div>
-        <?php include '../components/uni-noti-resp.php'; ?>
+        <?php include '/unitt/public/components/uni-noti-resp.php'; ?>
     </div>
 </body>
-<script src="../assets/js/voting.js"></script>
-<script src="../assets/js/username_hover.js"></script>
+<script src="/unitt/public/assets/js/voting.js"></script>
+<script src="/unitt/public/assets/js/username_hover.js"></script>
 </html>

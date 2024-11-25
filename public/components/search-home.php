@@ -1,7 +1,7 @@
 <div class="search-home">
     <div class="create-search">
         <div class="create-post">
-            <a href="add-post-page.php" class="create-post-btn">Create Post <i class="fa-solid fa-plus"></i> </a>
+            <a href="/unitt/public/homepage/add-post-page.php" class="create-post-btn">Create Post <i class="fa-solid fa-plus"></i> </a>
         </div>
         <div class="searchbar-posts">
             <div class="search-filter">
