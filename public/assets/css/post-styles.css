@@ -1,4 +1,4 @@
-.search-home{
+.search-home {
     width: 93%;
 }
 
@@ -180,4 +180,23 @@
 .feed-container {
     width: 100%;
     align-self: stretch;
+}
+
+.small-menu {
+    display: none;
+}
+
+@media screen and (max-width: 320px) {
+    .small-menu {
+        display: block;
+        padding: 5px;
+        border-radius: 4px;
+        border: none;
+        background-color: var(--hover-gray);
+        color: var(--color-white);
+    }
+
+    .regular-menu {
+        display: none;
+    }
 }
