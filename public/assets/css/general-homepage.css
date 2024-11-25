@@ -62,19 +62,3 @@
 .regular-menu {
     display: flex;
 }
-
-.small-menu {
-    display: none;
-}
-
-@media screen and (max-width: 480px) {
-    .regular-menu {
-        display: none;
-    }
-    .small-menu {
-        display: block;
-        padding: 5px;
-        background-color: var(--hover-gray);
-        color: var(--color-white);
-    }
-}

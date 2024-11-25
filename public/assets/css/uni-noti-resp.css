@@ -28,3 +28,26 @@
         display: flex;
     }
 }
+
+.small-menu {
+    display: none;
+}
+
+@media screen and (max-width: 800px) {
+    .uni-noti-side {
+        display: flex;
+    }
+}
+
+@media screen and (max-width: 320px) {
+    .regular-menu {
+        display: none;
+    }
+
+    .small-menu {
+        display: block;
+        padding: 5px;
+        background-color: var(--hover-gray);
+        color: var(--color-white);
+    }
+}
