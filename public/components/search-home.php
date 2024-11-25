@@ -1,7 +1,8 @@
 <div class="search-home">
     <div class="create-search">
         <div class="create-post">
-            <a href="../homepage/add-post-page.php" class="create-post-btn">Create Post <i class="fa-solid fa-plus"></i> </a>
+            <a href="../homepage/add-post-page.php" class="create-post-btn">Create Post <i class="fa-solid fa-plus"></i>
+            </a>
         </div>
         <div class="searchbar-posts">
             <div class="search-filter">
@@ -10,16 +11,20 @@
         </div>
     </div>
     <div class="filter-posts">
-        <div class="filter-options regular-menu">
-            <button class="filter-btn" data-filter="new">New</button>
-            <button class="filter-btn" data-filter="top">Top</button>
-            <button class="filter-btn" data-filter="controversial">Relevant</button>
+        <div class="filter-options">
+            <div class="regular-menu">
+                <button class="filter-btn" data-filter="new">New</button>
+                <button class="filter-btn" data-filter="top">Top</button>
+                <button class="filter-btn" data-filter="controversial">Relevant</button>
+            </div>
+            <div class="small-menu">
+                <select>
+                    <option value="week">New</option>
+                    <option value="month">Top</option>
+                    <option value="year">Relevant</option>
+                </select>
+            </div>
         </div>
-        <select class="small-menu" id="filter-options">
-            <option value="week">New</option>
-            <option value="month">Top</option>
-            <option value="year">Relevant</option>
-        </select>
         <div class="time-filters">
             <select id="time-filter">
                 <option value="all">All Time</option>

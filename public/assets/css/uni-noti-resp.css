@@ -23,14 +23,14 @@
     color: var(--color-second);
 }
 
-.small-menu {
-    display: none;
-}
-
 @media screen and (max-width: 800px) {
     .uni-noti-side {
         display: flex;
     }
+}
+
+.small-menu {
+    display: none;
 }
 
 @media screen and (max-width: 320px) {
