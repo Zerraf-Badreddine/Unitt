@@ -3,16 +3,16 @@
         <h2>Pinned UniVerses</h2>
         <div class="pinned-universes">
             <a href="#" class="universe-link">
-                <img src="public/assets/img/ensia-logo.png" alt="ENSIA">
+                <img src="assets/img/ensia-logo.png" alt="ENSIA">
             </a>
             <a href="#" class="universe-link">
-                <img src="public/assets/img/esi-logo.png" alt="ESI">
+                <img src="assets/img/esi-logo.png" alt="ESI">
             </a>
             <a href="#" class="universe-link">
-                <img src="public/assets/img/estin-logo.png" alt="ESTIN">
+                <img src="assets/img/estin-logo.png" alt="ESTIN">
             </a>
             <a href="#" class="universe-link">
-                <img src="public/assets/img/esi-sba-logo.png" alt="ESI-SBA">
+                <img src="assets/img/esi-sba-logo.png" alt="ESI-SBA">
             </a>
             <div class="hide">
                 <i class="fa-solid fa-thumbtack"></i>
@@ -27,7 +27,7 @@
             <li><a href="#">USTHB-MI</a></li>
             <li><a href="#">NHSM</a></li>
             <li><a href="#">ENSSA</a></li>
-            <a href="public/UniHub/unihub.php" class="explore-button">Explore More</a>
+            <a href="UniHub/unihub.php" class="explore-button">Explore More</a>
         </ul>
         <div class="hide">
             <i class="fa-solid fa-plus"></i>
