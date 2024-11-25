@@ -9,7 +9,7 @@
                 </div>
             </div>
         </div>
-        <a href="../homepage/text-post-ex.php">
+        <a href="../homepage/link-post-ex.php">
             <div class="post-header">
                 <h2>Link post title</h2>
             </div>
