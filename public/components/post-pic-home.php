@@ -9,14 +9,14 @@
                 </div>
             </div>
         </div>
-        <a href="unitt/public/homepage/pic-post-ex.php">
+        <a href="public/homepage/pic-post-ex.php">
             <div class="post-header">
                 <h2>Pic post title</h2>
             </div>
             <div class="filters">
                 <p class="filter">tag</p>
             </div>
-            <img src="unitt/public/assets/img/image.png" alt="User uploaded image">
+            <img src="public/assets/img/image.png" alt="User uploaded image">
             <p class="post-desc">This is an image post.</p>
         </a>
     </div>
