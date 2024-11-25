@@ -63,7 +63,7 @@
     display: flex;
 }
 
-.small-menu select {
+.small-menu {
     display: none;
 }
 
@@ -71,7 +71,7 @@
     .regular-menu {
         display: none;
     }
-    .small-menu select {
+    .small-menu {
         display: block;
         padding: 5px;
         background-color: var(--hover-gray);
