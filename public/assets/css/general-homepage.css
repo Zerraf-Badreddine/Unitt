@@ -59,12 +59,12 @@
     font-size: 16px;
 }
 
-.small-menu {
+.small-menu select{
     display: none;
 }
 
 @media screen and (max-width: 320px) {
-    .small-menu {
+    .small-menu select{
         display: block;
         padding: 5px;
         border-radius: 4px;
