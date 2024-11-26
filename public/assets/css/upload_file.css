@@ -23,27 +23,22 @@
   --color-warning: #f7d060;
 }
 
-body {
-  font-family: "Poppins", sans-serif;
-  font-size: 1rem;
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--color-white);
-  background-color: var(--color-background);
-  overflow-x: hidden;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: 100vh;
-}
 
-.form-container {
+.file-form-container {
   width: 480px;
   height: 537px;
   border-radius: 54px;
   background: #b6b6b6;
   position: relative;
-  display: block;
+  display: none;
+  position: absolute !important;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3000;
+}
+.show-inline-block {
+  display: inline-block;
 }
 
 .header {
@@ -190,7 +185,7 @@ body {
   line-height: normal;
 }
 
-.button {
+.last-button {
   display: flex;
   justify-content: center;
   align-items: center;

@@ -67,7 +67,14 @@ document.addEventListener("DOMContentLoaded", function () {
     universityDropdown.previousElementSibling.style.display = "none";
     yearDropdown.previousElementSibling.style.display = "none";
   });
+  const secondButton2 = document.querySelector("#laststep");
+secondButton2.addEventListener("click", function () {
+  const form_popup = document.querySelector("form-container");
+  form_popup.style.display = "none";
 });
+  
+});
+
 
 document.querySelector('.my-button').addEventListener('click', function () {
   const popup = document.querySelector('.form-container');
@@ -78,10 +85,29 @@ document.querySelector('.my-button').addEventListener('click', function () {
 document.querySelector('.exit').addEventListener('click', function () {
   console.log('exit clicked');
   const popup = document.querySelector('.form-container');
+  const file_popup = document.querySelector('.file-form-container')
   const blur = document.querySelector('.background-blur');
   popup.classList.remove('show-upload-form-popup'); // Hides the popup
+  file_popup.classList.remove('show-inline-block');
   blur.classList.remove('background-blur-show'); // Hides the blur
 
 });
 
-z
+// const secondButton2 = document.querySelector('#laststep');
+// secondButton2.addEventListener('click', function () {
+//   console.log("Button clicked!");
+//   const file_popup = document.querySelector('.file-form-container');
+//   const form_container = document.querySelector('.form-container');
+//   file_popup.classList.toggle('file-form-container-show');
+//   form_container.classList.toggle('show-upload-form-popup');
+// });
+
+// const element = document.querySelector("#laststep.next-button");
+// console.log(element);
+// const file_popup = document.querySelector(".file-form-container");
+// const form_container = document.querySelector(".form-container");
+// element.addEventListener("click", () => {
+//   console.log("Button clicked!");
+//   file_popup.classList.toggle("show-flex");
+//   form_container.style.display = "none";
+// });

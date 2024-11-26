@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -92,14 +89,19 @@
         <p>Worksheet</p>
       </div>
     </div>
+
+    
     <div class="button">
       <a class="next-button">Next</a>
     </div>
-    <div class="button">
-      <a href="/Unitt/public/UniHub/upload_form/upload_file_section/upload_file.php" class="next-button">Next</a>
+    <div class="button laststep-button">
+      <a id="laststep" class="next-button">Next</a>
+      <!-- href="/Unitt/public/UniHub/upload_form/upload_file_section/upload_file.php" -->
     </div>
   </div>
   <script src="/Unitt/public/assets/js/upload_options.js"></script>
 </body>
 
 </html>
+
+
