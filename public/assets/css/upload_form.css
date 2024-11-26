@@ -35,7 +35,7 @@
   top: 100px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 3000;
+  z-index: 3100;
 }
 .show-upload-form-popup {
   display: inline-block;

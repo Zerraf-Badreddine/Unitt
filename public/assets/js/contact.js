@@ -33,18 +33,17 @@ function validateForm() {
   // Validate each field
   if (!firstName.value.trim()) {
     document.querySelector(".first-name-error").classList.add("show-error");
-    isValid = false;
+    isValid = false; 
   }
   if (!lastName.value.trim()) {
     document.querySelector(".last-name-error").classList.add("show-error");
     isValid = false;
   }
-  if (!phoneNumber.value.trim()) {
+  if (!phoneNumber.value.trim() || !/^\d{10}$/.test(phoneNumber.value)) {
     document.querySelector(".phone-error").classList.add("show-error");
     isValid = false;
   }
   if (!email.value.trim() || !/\S+@\S+\.\S+/.test(email.value)) {
-    // Basic email validation
     document.querySelector(".email-error").classList.add("show-error");
     isValid = false;
   }
@@ -84,3 +83,5 @@ function closePopup() {
 document.querySelector(".close-popup").addEventListener("click", () => {
   closePopup();
 });
+
+

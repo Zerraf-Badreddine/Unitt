@@ -55,8 +55,10 @@ function selectUniversity(universityName) {
 
 
 document.querySelector('.my-button').addEventListener('click', function () {
-  const popup = document.querySelector('.form-container');
+  const form_popup = document.querySelector('.form-container');
+  const file_popup = document.querySelector('.file-form-container');
   const blur = document.querySelector('.background-blur');
-  popup.classList.toggle('show-upload-form-popup');
+  form_popup.classList.toggle('show-upload-form-popup');
+  file_popup.classList.toggle('show-inline-block');
   blur.classList.toggle('background-blur-show');
 ;})
