@@ -1,9 +1,10 @@
 .form-container {
     width: 480px;
-    height: 537px;
+    height: 525px;
     border-radius: 54px;
     background-color: var(--color-gray-dark);
     position: relative;
+    padding-top: 10px;
 }
 
 .upload-header {
@@ -13,6 +14,7 @@
     align-items: center;
     margin: 0 auto;
     z-index: 1200;
+    padding: 0 5px;
 }
 
 .upload-header-title-holder {
@@ -40,7 +42,8 @@
 }
 
 .form-main {
-    height: 450px;
+    width: 100%;
+    height: 80%;
     padding-top: 50px;
     align-self: stretch;
     border-radius: 54px;
@@ -75,7 +78,7 @@
     justify-content: center;
     align-items: center;
     position: relative;
-    bottom: -360px;
+    bottom: -350px;
 }
 
 .next-button {
@@ -160,10 +163,10 @@
 
 .uploading-files {
     display: flex;
-    width: 409px;
+    width: 85%;
     flex-direction: column;
     align-items: center;
-    gap: 15px;
+    gap: 5px;
     margin: 0 auto;
     margin-top: 30px;
 }
@@ -258,14 +261,19 @@
 
 @media (max-width: 650px) {
     .form-container {
-        width: 289px;
-        height: 420px;
+        width: 320px;
+        height: 470px;
+    }
+
+    .form-main {
+        padding-top: 15px;
     }
 
     .form-container .upload-header {
         width: 248px;
         gap: 29px;
-        padding-right: 3px;
+        padding: 0;
+        margin: 0px 30px;
     }
 
     .upload-header .upload-header-title-holder p {
@@ -276,29 +284,19 @@
         font-size: 28px;
     }
 
-    .form-main {
+    /* .form-main {
         width: 289px;
         height: 313px;
-    }
+    } */
 
     .form-main .form-main-text-container p {
         font-size: 18px;
     }
 
     .file-uploader-container {
-        width: 165px;
-        height: 90px;
+        width: 200px;
         padding: 17px 21px;
-        border-style: solid;
-        border-width: 1.9px;
-        border-image-source: url("../img/upload_background_mobile.png");
-        border-image-slice: 1;
         /* Adjust based on your image */
-    }
-
-    .uploading-files {
-        width: 227px;
-        gap: 9px;
     }
 
     .uploading-files-row-container {
@@ -311,7 +309,7 @@
     }
 
     .filename-progress {
-        width: 168px;
+        width: 210px;
         gap: 5px;
     }
 
@@ -320,7 +318,7 @@
     }
 
     .empty-progress {
-        width: 165px;
+        width: 210px;
         height: 8px;
     }
 
@@ -330,12 +328,15 @@
     }
 
     .button {
-        bottom: -260px;
+        bottom: -320px;
+    }
+
+    .upload-header .header-title-holder p {
+        font-size: 26px;
     }
 }
 
 .input-field {
-    max-width: 380px;
     width: 100%;
     height: 55px;
     margin: 10px 0;
