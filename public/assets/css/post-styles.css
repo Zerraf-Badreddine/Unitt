@@ -180,4 +180,6 @@
 .feed-container {
     width: 100%;
     align-self: stretch;
+    align-items: center;
 }
+

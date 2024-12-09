@@ -23,7 +23,7 @@
 
 .post-image {
     background-color: var(--color-gray-alt);
-    width: 50vw;
+    width: 100%;
     height: 400px;
     object-fit: contain;
     border-radius: 8px;
@@ -37,7 +37,7 @@
 
 .video-container {
     position: relative;
-    width: 50vw;
+    width: 100%;
     padding-bottom: 56.25%;
     height: 0;
     overflow: hidden;
@@ -52,3 +52,8 @@
     border: none;
 }
 
+@media screen and (max-width: 800px) {
+    .post-container {
+        width: 80vw;
+    }
+}

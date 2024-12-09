@@ -27,7 +27,7 @@
             <li><a href="#">USTHB-MI</a></li>
             <li><a href="#">NHSM</a></li>
             <li><a href="#">ENSSA</a></li>
-            <a href="UniHub/unihub.php" class="explore-button">Explore More</a>
+            <a href="../UniHub/unihub.php" class="explore-button">Explore More</a>
         </ul>
         <div class="hide">
             <i class="fa-solid fa-plus"></i>

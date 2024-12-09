@@ -44,4 +44,7 @@
 </body>
 <script src="../assets/js/voting.js"></script>
 <script src="../assets/js/username_hover.js"></script>
+<script src="../assets/js/notification_popup.js"></script>
+<script src="../assets/js/user_post.js"></script>
+<script src="../assets/js/comments.js"></script>
 </html>
