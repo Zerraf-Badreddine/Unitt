@@ -62,3 +62,7 @@
 .regular-menu {
     display: flex;
 }
+
+.regular-menu .filter-btn{
+    margin: 2px;
+}
