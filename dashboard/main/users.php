@@ -48,6 +48,60 @@
                             </tr>
                         </thead>
                         <tbody>
+                        <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <div class="info">
+                                            <div class="info-name">
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
+                                            </div>
+                                            <div class="email">
+                                                <i class="fas fa-envelope"></i>
+                                                <a href="mailto:akram.khaled.belbakhouche@ensia.edu.dz">send mail</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="role">student</div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn notification">Notify</button>
+                                        <button class="btn ban">Ban</button>
+                                        <button class="btn delete">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <div class="info">
+                                            <div class="info-name">
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Akram Khaled Belbakhouche</a>
+                                            </div>
+                                            <div class="email">
+                                                <i class="fas fa-envelope"></i>
+                                                <a href="mailto:akram.khaled.belbakhouche@ensia.edu.dz">send mail</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="role">student</div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn notification">Notify</button>
+                                        <button class="btn ban">Ban</button>
+                                        <button class="btn delete">Delete</button>
+                                    </div>
+                                </td>
+                            </tr>
                             <tr>
                                 <td>
                                     <div class="user-info">
@@ -195,6 +249,99 @@
                                     </div>
                                 </td>
                             </tr>
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <div class="info">
+                                            <div class="info-name">
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Kerai Yacine</a>
+                                            </div>
+                                            <div class="email">
+                                                <i class="fas fa-envelope"></i>
+                                                <a href="mailto:ycine.kerai@ensia.edu.dz">send mail</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="role">student</div>
+                                </td>
+                                <td>
+                                    <div class="notes">
+                                        Spams unethical posts
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn ban">Unban</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <div class="info">
+                                            <div class="info-name">
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Kerai Yacine</a>
+                                            </div>
+                                            <div class="email">
+                                                <i class="fas fa-envelope"></i>
+                                                <a href="mailto:ycine.kerai@ensia.edu.dz">send mail</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="role">student</div>
+                                </td>
+                                <td>
+                                    <div class="notes">
+                                        Spams unethical posts
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn ban">Unban</button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    <div class="user-info">
+                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <div class="info">
+                                            <div class="info-name">
+                                                <a target="_blank" href="../../public/profile/Profile.php"
+                                                    class="name">Kerai Yacine</a>
+                                            </div>
+                                            <div class="email">
+                                                <i class="fas fa-envelope"></i>
+                                                <a href="mailto:ycine.kerai@ensia.edu.dz">send mail</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="role">student</div>
+                                </td>
+                                <td>
+                                    <div class="notes">
+                                        Spams unethical posts
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="actions">
+                                        <button class="btn ban">Unban</button>
+                                    </div>
+                                </td>
+                            </tr>
+
                         </tbody>
                     </table>
                 </div>

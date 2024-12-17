@@ -358,7 +358,7 @@
                     <table>
                         <thead>
                             <tr>
-                                <th colspan="7">
+                                <th colspan="4">
                                     <h3>
                                         <i class="fa-solid fa-triangle-exclamation"></i>
                                         <span>Users Reports Stats</span>
@@ -379,7 +379,6 @@
                                         <i class="fa-solid fa-sort-down"></i>
                                     </button>
                                 </th>
-                                <th>Date Time</th>
                                 <th>Action</th>
                             </tr>
                         </thead>
@@ -405,10 +404,6 @@
                                 </td>
                                 <td>
                                     <span class="reports-recieved">10</span>
-                                </td>
-
-                                <td>
-                                    <div class="date-time"><span>10/24/2024 23:02</span></d>
                                 </td>
 
                                 <td>

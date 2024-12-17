@@ -131,7 +131,7 @@
                             <th colspan="8">
                                 <h3>
                                     <i class="fa-solid fa-folder-plus"></i>
-                                    <span>Contribute Requests</span>
+                                    <span>Handeled Requests</span>
                                 </h3>
                             </th>
                         </tr>

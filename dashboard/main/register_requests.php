@@ -125,7 +125,7 @@
                                 <th colspan="9">
                                     <h3>
                                         <i class="fa-solid fa-clock-rotate-left"></i>
-                                        <span>Register Requests History</span>
+                                        <span>Handeled Register Requests</span>
                                     </h3>
                                 </th>
                             </tr>

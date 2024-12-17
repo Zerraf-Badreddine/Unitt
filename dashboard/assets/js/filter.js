@@ -1,5 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {
-  // filter users based on role
+const filterBtns = document.querySelectorAll(".")  
+  
   function filterUsers(section, role) {
     const tableRows = section.querySelectorAll("tbody tr");
     tableRows.forEach((row) => {
@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
         row.style.display = "none";
       }
     });
-  }
 
   // search users
   function searchUsers(section, query) {
