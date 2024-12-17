@@ -107,6 +107,7 @@
     padding-left: 1.5em;
     border: 2px solid rgba(72, 61, 139, 0.1);
     font-size: 14px;
+    cursor: pointer;
   }
   #toggle-btn{
     margin-left: auto;
@@ -190,5 +191,15 @@
       }
     }
   } 
+
+  .visible {
+    display: flex;
+  }
+  .hide {
+    display: none;
+  }
+  .selected-button {
+    background-color: #8C8C8C;
+  }
   
   

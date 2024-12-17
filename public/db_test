@@ -1,0 +1,425 @@
+Table posts {
+  id integer [primary key]
+  user_id integer
+  title varchar
+  text_content varchar
+  vote_count integer 
+  upload_date timestamp
+  update_at timestamp
+}
+
+Ref: posts.user_id > users.id
+
+Table post_images {
+  post_id integer
+  image_id integer
+}
+
+Ref: post_images.post_id > posts.id
+Ref: post_images.image_id > images.id
+
+Table post_links {
+  post_id integer
+  link_id integer
+}
+
+Ref: post_links.post_id > posts.id
+Ref: post_links.link_id > links.id
+
+Table images {
+  id integer [primary key]
+  image varchar
+}
+
+Table links {
+  id integer [primary key]
+  link varchar
+}
+
+Table comments {
+  id integer [primary key]
+  post_id integer
+  user_id integer
+  body varchar
+  vote_count integer
+  upload_date timestamp
+  update_date timestamp
+}
+
+Ref: comments.post_id > posts.id
+Ref: comments.user_id > users.id
+
+Table replies {
+  id integer [primary key]
+  comment_id integer
+  user_id integer
+  body varchar
+  vote_count integer
+  upload_date timestamp
+  update_date timestamp
+}
+
+Ref: replies.comment_id > comments.id
+Ref: replies.user_id > users.id
+
+Table votes {
+  id integer [primary key]
+  user_id integer
+  vote_content_type enum('post', 'comment', 'reply')
+  vote_content_post integer
+  vote_value integer
+}
+
+Ref: votes.user_id > users.id
+Ref: votes.vote_content_post > posts.id
+Ref: votes.vote_content_post > comments.id
+Ref: votes.vote_content_post > replies.id
+
+Table users {
+  id integer [primary key]
+  f_name varchar
+  l_name varchar
+  username varchar
+  register_email varchar
+  contact_email varchar
+  password varchar
+  phoneNumber varchar
+  isBanned boolean
+  isDeleted boolean
+  profilePic varchar
+  // libraryID integer
+  ID_university integer
+  // ID_link integer
+  role varchar
+}
+
+Ref: users.ID_university > university.ID_university
+// Ref: users.ID_link > profile_links.ID_link
+
+Table modules_content {
+  MCID integer [primary key]
+  type varchar
+  MCName varchar
+  MCPDF varchar
+  MID integer
+}
+ref: modules_content.MID > modules.MID
+
+Table modules {
+  MID integer [primary key]
+  Mname varchar
+  library_id integer
+}
+
+ref : modules.library_id > library.LibraryID
+
+Table library {
+  LibraryID integer [primary key]
+  user_id integer
+}
+ref: library.user_id > users.id
+
+
+
+Table profile_links {
+  ID_link integer [primary key]
+  LinkType varchar
+  fb_link varchar
+  ig_link varchar
+  gh_link varchar
+  li_link varchar
+  other_link varchar
+  user_id integer
+}
+ref : profile_links.user_id > users.id
+
+Table notifications
+{
+  ID_notification integer [primary key]
+  notification_title varchar
+  notification_content varchar
+  notification_type varchar
+  user_id varchar
+}
+ref : notifications.user_id > users.id
+
+
+Table admins
+{
+  ID_admin integer [primary key]
+  privilege integer
+}
+
+ref:admins.ID_admin > users.id
+
+Table recent_operations
+{
+  ID_recent integer [primary key]
+  op_status varchar
+  op_admin integer
+  op_date datetime
+}
+
+ref: recent_operations.ID_recent > users.id
+
+Table reminders
+{
+  ID_reminder integer [primary key]
+  rem_content varchar
+  rem_date datetime
+  rem_admin integer
+  rem_status bool
+}
+
+ref: reminders.rem_admin > users.id
+
+Table banned_users {
+  ID_user integer
+  notes varchar
+}
+
+Ref: banned_users.ID_user > users.id
+
+Table reports {
+  ID_report integer [primary key]
+  violation_type varchar
+  ID_reporter integer
+  ID_violater integer
+  ID_report_type integer
+  report_date datetime
+  is_report_handled boolean
+}
+
+Ref: reports.ID_reporter > users.id
+Ref: reports.ID_violater > users.id
+Ref: reports.ID_report_type > report_types.ID_report_type
+
+Table report_types {
+  ID_report_type integer [primary key]
+  ID_post integer
+  ID_comment integer
+}
+
+Ref:report_types.ID_post > posts.id
+Ref:report_types.ID_comment > comments.id
+
+Table handled_reports {
+  ID_report integer
+  ID_admin integer
+  handling_report_date datetime
+  report_action varchar
+}
+
+Ref: handled_reports.ID_report > reports.ID_report
+Ref: handled_reports.ID_admin > users.id
+
+Table users_reports_stats {
+  ID_user integer
+  reports_made_num integer
+  reports_received_num integer
+}
+
+Ref: users_reports_stats.ID_user > users.id
+
+// Table universe_requests {
+//   ID_univ_req integer [primary key]
+//   ID_user integer
+//   ID_university integer
+//   year integer
+//   semester varchar
+//   module varchar
+//   date datetime
+//   is_univ_req_handled boolean
+// }
+
+// Ref: universe_requests.ID_user > users.id
+// Ref: universe_requests.ID_university > university.ID_university
+
+Table handled_universities_requests {
+  ID_univ_req integer
+  ID_admin integer
+  univ_req_action varchar
+}
+
+Ref: handled_universities_requests.ID_univ_req > contributions.ID_univ_req
+Ref: handled_universities_requests.ID_admin > users.id
+
+Table university {
+  ID_university integer [primary key]
+  univ_name varchar
+}
+
+Table register_requests {
+  ID_reg_req integer [primary key]
+  f_name varchar
+  l_name varchar
+  user_email varchar
+  user_role varchar
+  user_university integer
+  concern varchar
+  is_reg_req_handled boolean
+}
+
+Table handled_register_request {
+  ID_reg_req integer
+  ID_admin integer
+  reg_req_action varchar
+}
+
+Ref: handled_register_request.ID_reg_req > register_requests.ID_reg_req
+Ref: handled_register_request.ID_admin > users.id
+
+Ref: register_requests.user_university > university.ID_university
+
+Ref: "modules_content"."MCName" < "comments"."user_id"
+
+Table contact_messages {
+  message_id integer pk
+  user_id integer                 
+  first_name varchar
+  last_name varchar
+  phone_number varchar
+  email varchar
+  message text
+  submission_date timestamp
+}
+
+Ref: contact_messages.user_id > users.id
+
+Table year {
+  ID_year integer pk
+  university_id integer
+  year_name varchar
+}
+
+Ref: year.university_id > university.ID_university
+
+
+Table modules_uh {
+  ID_module integer pk
+  module_name varchar
+  university_id integer
+  year_id integer
+}
+
+Ref: modules_uh.university_id > university.ID_university
+Ref: modules_uh.year_id > year.ID_year
+
+
+Table content {
+  id integer pk
+  module_id integer
+  content_type enum('Lecture', 'Exam', 'Midterm', 'Test', 'Worksheet')
+  title varchar
+  file_path varchar
+  upload_date timestamp
+  description varchar
+  university_id integer
+}
+
+Ref: content.module_id > modules_uh.ID_module
+Ref: content.university_id > university.ID_university
+Table contributions {
+  ID_univ_req integer pk
+  user_id integer 
+  university_id integer 
+  year_id integer 
+  module_id integer 
+  content_type enum('Lecture', 'Exam', 'Midterm', 'Test', 'Worksheet')
+  file_link varchar
+  description text
+  submission_date timestamp
+  is_handled bool  // e.g., Pending, Approved, Rejected
+}
+Ref: contributions.user_id > users.id
+Ref: contributions.university_id > university.ID_university
+Ref: contributions.year_id > year.ID_year
+Ref: contributions.module_id > modules_uh.ID_module
+
+// Table Lectures {
+//   lecture_id integer [pk]
+//   user_id integer
+//   university_id integer
+//   year_id integer
+//   module_id integer
+//   file_link varchar
+//   description text
+//   submission_date timestamp [default: "current_timestamp"]
+//   status varchar // e.g., Pending, Approved, Rejected
+// }
+
+// Ref: Lectures.user_id > users.id
+// Ref: Lectures.university_id > university.ID_university
+// Ref: Lectures.year_id > year.ID_year
+// Ref: Lectures.module_id > modules_uh.ID_module
+
+
+// Table Exams {
+//   exam_id integer [pk]
+//   user_id integer
+//   university_id integer
+//   year_id integer
+//   module_id integer
+//   file_link varchar
+//   description text
+//   submission_date timestamp [default: "current_timestamp"]
+//   status varchar // e.g., Pending, Approved, Rejected
+// }
+
+// Ref: Exams.user_id > users.id
+// Ref: Exams.university_id > university.ID_university
+// Ref: Exams.year_id > year.ID_year
+// Ref: Exams.module_id > modules_uh.ID_module
+
+// Table Midterms {
+//   midterm_id integer [pk]
+//   user_id integer
+//   university_id integer
+//   year_id integer
+//   module_id integer
+//   file_link varchar
+//   description text
+//   submission_date timestamp [default: "current_timestamp"]
+//   status varchar // e.g., Pending, Approved, Rejected
+// }
+
+// Ref: Midterms.user_id > users.id
+// Ref: Midterms.university_id > university.ID_university
+// Ref: Midterms.year_id > year.ID_year
+// Ref: Midterms.module_id > modules_uh.ID_module
+
+// Table Tests {
+//   test_id integer [pk]
+//   user_id integer
+//   university_id integer
+//   year_id integer
+//   module_id integer
+//   file_link varchar
+//   description text
+//   submission_date timestamp [default: "current_timestamp"]
+//   status varchar // e.g., Pending, Approved, Rejected
+// }
+
+// Ref: Tests.user_id > users.id
+// Ref: Tests.university_id > university.ID_university
+// Ref: Tests.year_id > year.ID_year
+// Ref: Tests.module_id > modules_uh.ID_module
+
+// Table Worksheets {
+//   worksheet_id integer [pk]
+//   user_id integer
+//   university_id integer
+//   year_id integer
+//   module_id integer
+//   file_link varchar
+//   description text
+//   submission_date timestamp [default: "current_timestamp"]
+//   status varchar // e.g., Pending, Approved, Rejected
+// }
+
+// Ref: Worksheets.user_id > users.id
+// Ref: Worksheets.university_id > university.ID_university
+// Ref: Worksheets.year_id > year.ID_year
+// Ref: Worksheets.module_id > modules_uh.ID_module
+
+Ref: "contributions"."ID_univ_req" < "contributions"."user_id"

@@ -72,7 +72,14 @@
          </div>
      </div>
 
+<<<<<<< Updated upstream
      <div class="last-button">
          <a href="#" class="next-button">Done</a>
      </div>
  </div>
+=======
+    <div class="last-button">
+      <a href="#" id="next-button-id" class="next-button">Done</a>
+    </div>
+  </div>
+>>>>>>> Stashed changes

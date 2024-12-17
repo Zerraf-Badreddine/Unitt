@@ -19,7 +19,7 @@
   <?php include './components/unihub_sidebar.php'; ?>
   <main>
     <div class="content-wrapper">
-      <section class="lectures-section">
+      <section id="lectures-section-id" class="lectures-section">
         <h2>Lectures</h2>
         <div class="scroll-container">
           <div class="card">
@@ -34,10 +34,40 @@
               <p>Lecture 2</p>
             </div>
           </div>
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Lecture 3</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Lecture 4</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Lecture 5</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Lecture 6</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Lecture 7</p>
+            </div>
+          </div>
           <!-- Additional lecture cards here -->
         </div>
       </section>
-      <section class="Exams-section">
+      <section id="exams-section-id" class="exams-section">
         <h2>Exams</h2>
         <div class="scroll-container">
           <div class="card">
@@ -55,7 +85,7 @@
           <!-- Additional lecture cards here -->
         </div>
       </section>
-      <section class="Midterms-section">
+      <section id="midterms-section-id" class="midterms-section">
         <h2>Midterms</h2>
         <div class="scroll-container">
           <div class="card">
@@ -73,7 +103,7 @@
           <!-- Additional lecture cards here -->
         </div>
       </section>
-      <section class="Midterms-section">
+      <section id="tests-section-id" class="tests-section">
         <h2>Tests</h2>
         <div class="scroll-container">
           <div class="card">
@@ -92,6 +122,30 @@
             <img src="module2.jpg" alt="Module 2" />
             <div class="text-holder">
               <p>Test 3</p>
+            </div>
+          </div>
+          <!-- Additional lecture cards here -->
+        </div>
+      </section>
+      <section id="worksheets-section-id" class="Worksheets-section">
+        <h2>Worksheets</h2>
+        <div class="scroll-container">
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Worksheet 1</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Worksheet 2</p>
+            </div>
+          </div>
+          <div class="card">
+            <img src="module2.jpg" alt="Module 2" />
+            <div class="text-holder">
+              <p>Worksheet 3</p>
             </div>
           </div>
           <!-- Additional lecture cards here -->
