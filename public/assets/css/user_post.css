@@ -54,5 +54,7 @@
 .feed-container {
     display: flex !important;
     flex-direction: column !important;
+    align-self: center;
+    width: 95%;
     row-gap: 15px !important;
 }
