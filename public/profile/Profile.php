@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="../assets/css/username_hover.css">
     <link rel="stylesheet" href="../assets/css/general-homepage.css">
     <link rel="stylesheet" href="../assets/css/user_post.css">
+    <link rel="stylesheet" href="../assets/css/footer.css">
+
 
     <script defer src="https://kit.fontawesome.com/9d55e2c040.js" crossorigin="anonymous"></script>
 </head>
@@ -65,6 +67,8 @@
             </div>
         </div>
     </div>
+
+    <?php include '../components/footer.php'?>
 </body>
 <script src="../assets/js/username_hover.js"></script>
 <script src="../assets/js/user_post.js"></script>

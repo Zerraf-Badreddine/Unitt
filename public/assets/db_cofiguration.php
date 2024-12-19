@@ -1,21 +1,28 @@
 <?php
+$servername = "35.234.125.76"; // Database IP address
+$username = "root"; // Database username
+$password = "yacinekerairajlwza3im"; // Database password
+$dbname = "unitt_db"; // Replace with your database name (optional)
 
-function getDbConnection() {
-    $host = "sql103.infinityfree.com"; // Use localhost for XAMPP
-    $db_name = "if0_37843338_unitt"; // Your local database name
-    $username = "if0_37843338"; // Default XAMPP username
-    $password = "yacinekerairajl"; // Default XAMPP password is empty
+// Create connection
+$conn = new mysqli($servername, $username, $password, $dbname, 3306); // 3306 is the default MySQL port
 
-    $conn = new mysqli($host, $username, $password, $db_name);
-
-    if ($conn->connect_error) {
-        die("Connection failed: " . $conn->connect_error);
-    }
-
-    echo "Connection successful!"; // Add this to indicate success
-    return $conn;
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+} else {
+    echo "Connected successfully to the MySQL database!";
 }
 
-// Call the function and test it
-getDbConnection();
+$sql = "INSERT INTO example_table (id, name) 
+        VALUES ('123', 'mozejhfkezjgh')";
+
+// Execute the query
+if ($conn->query($sql) === TRUE) {
+    echo "New record inserted successfully";
+} else {
+    echo "Error: " . $sql . "<br>" . $conn->error;
+}
+// Close connection
+$conn->close();
 ?>
