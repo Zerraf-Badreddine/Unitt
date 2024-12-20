@@ -34,18 +34,45 @@
                     <input type="text" placeholder="First Name" class="input-field">
                     <input type="text" placeholder="Last Name" class="input-field">
                 </div>
+                <div class="names-error">
+                <i class="error fa-solid fa-triangle-exclamation"></i>
+                <p>Please First Name and Last Name</p>
+                </div>
+                <div class="first-name-error">
+                <i class="error fa-solid fa-triangle-exclamation"></i>
+                <p>Fill First Name Correctly</p>
+                </div>
+
+                <div class="last-name-error">
+                <i class="error fa-solid fa-triangle-exclamation"></i>
+                <p>Fill Last Name Correctly</p>
+                </div>
+
                 <input type="tel" placeholder="Phone Number" class="input-field">
+                <div class="phone-number-error">
+                <i class="error fa-solid fa-triangle-exclamation"></i>
+                <p>Fill Phone Number Correctly</p>
+                </div>
                 <input type="email" placeholder="Email" class="input-field">
+                <div class="email-error">
+                <i class="error fa-solid fa-triangle-exclamation"></i>
+                <p>Fill Email Correctly</p>
+                </div>
+
                 <div class="textarea-container">
                     <textarea placeholder="Write your concern here" class="input-field textarea-field" maxlength="250"
                         oninput="updateCounter()"></textarea>
                     <span class="char-counter">250 characters remaining</span>
                 </div>
+                <div class="textarea-error">
+                <i class="error fa-solid fa-triangle-exclamation"></i>
+                <p>Please write at least 50 characters</p>
+                </div>
                 <button type="submit" class="submit-btn">Send your Email</button>
             </form>
         </div>
     </div>
-    <div class="first-name-error">
+    <!-- <div class="first-name-error">
         <i class="error fa-solid fa-triangle-exclamation"></i>
         <p>First Name is Required</p>
     </div>
@@ -64,7 +91,7 @@
     <div class="textarea-error">
         <i class="error fa-solid fa-triangle-exclamation"></i>
         <p>At least 50 char</p>
-    </div>
+    </div> -->
     <div id="background-blur-container" class="background-blur"></div>
     <div class="email-succeed">
         <div class="exit-container">
