@@ -549,3 +549,33 @@ div a:hover {
     display: none;
     font-size: 13px;
 }
+
+.dropdown {
+    margin: auto;
+    margin-top: 3px;
+}
+
+.dropdown-list {
+    position: absolute;
+    top: 57px;
+    width: 100%;
+    max-height: 150px;
+    overflow-y: auto;
+    background: var(--color-background);
+    box-shadow: var(--box-shadow);
+    border-radius: 10px;
+    display: none;
+    /* Hidden initially */
+    z-index: 1000;
+}
+
+.dropdown-list p {
+    padding: 10px;
+    cursor: pointer;
+    color: var(--color-white);
+}
+
+.dropdown-list p:hover {
+    background: var(--color-second);
+    border-radius: 10px;
+}

@@ -33,6 +33,7 @@ document.addEventListener("DOMContentLoaded", function () {
       errorDiv.style.display = "block";
     } else {
       errorDiv.style.display = "none";
+      signInForm.submit();
     }
   });
 
@@ -96,5 +97,39 @@ document.addEventListener("DOMContentLoaded", function () {
       userTypeError.style.display = "block";
       isValid = false;
     }
+    if (isValid) {
+      signUpForm.submit();
+    }
   });
 });
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  const universInput = document.querySelector(".dropdown input");
+  const universList = document.querySelector(".dropdown-list");
+  universInput.addEventListener('focus', () => {
+    universList.style.display = "block";
+  })
+
+  universInput.addEventListener('blur', () => {
+    setTimeout(() => {
+      universList.style.display = "none";
+    }, 200);
+  })
+
+  universList.addEventListener('click', (e) => {
+    if (e.target.tagName === "P") {
+      universInput.value = e.target.textContent.trim(); // Assign text content
+      universList.style.display = "none";
+    }
+  });
+
+  universInput.addEventListener("input", () => {
+    const filter = universInput.value.toLowerCase();
+    [...universList.children].forEach((option) => {
+      option.style.display = option.textContent.toLowerCase().includes(filter)
+        ? "block"
+        : "none";
+    });
+  });
+})
