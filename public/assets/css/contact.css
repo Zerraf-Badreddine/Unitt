@@ -185,6 +185,8 @@ textarea {
 .submit-btn:active {
   background-color: #50408d;
   transition: background-color 0.3s ease;
+  transition: scale 0.3s ease;
+  scale: 0.95;
 }
 
 .another_way {
@@ -198,6 +200,9 @@ textarea {
   width: 80%;
 }
 
+.first-name-error {
+  display: inline;
+}
  .last-name-error,
 .email-error,
 .phone-number-error,
@@ -258,7 +263,7 @@ textarea {
 }
  */
 
-.email-succeed {
+.email-succeed,.email-fails {
   width: 293px;
   height: 303px;
   border-radius: 20px;
@@ -290,6 +295,9 @@ textarea {
 .email-container i {
   font-size: 41px;
   color: #7a5cfb; /* The blue secondary color used on the page */
+}
+.triangle {
+  color: #972222 !important;
 }
 #email-black-text {
   color: rgba(0, 0, 0, 0.70);

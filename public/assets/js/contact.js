@@ -13,10 +13,6 @@ function updateCounter() {
 
 document.addEventListener("DOMContentLoaded", updateCounter);
 
-// form validation
-
-// Function to check if all fields are filled and valid
-
 // Function to validate each field individually
 function validateField(field, errorSelector, validationFn) {
   const errorElement = document.querySelector(errorSelector);
@@ -51,12 +47,13 @@ document.querySelector('input[type="email"]').addEventListener("input", (e) => {
 });
 document.querySelector(".textarea-field").addEventListener("input", (e) => {
   validateField(e.target, ".textarea-error", validations.message);
-  updateCounter(); // Update the character counter live
+  updateCounter();
 });
 
-// Form submission validation (final check for all fields)
-document.querySelector("form").addEventListener("submit", function (event) {
-  event.preventDefault(); // Prevent actual form submission
+// Form submission with AJAX
+document.getElementById('formpost').addEventListener("submit", async function(event) {
+  event.preventDefault();
+  
   const firstName = document.querySelector(".name-fields input:nth-child(1)");
   const lastName = document.querySelector(".name-fields input:nth-child(2)");
   const phoneNumber = document.querySelector('input[type="tel"]');
@@ -87,16 +84,51 @@ document.querySelector("form").addEventListener("submit", function (event) {
     isValid = false;
   }
 
-  // Show popup if all fields are valid
-  if (isValid) {
-    showPopup();
+  if (!isValid) {
+    return;
   }
-});
 
-// Event listener for form submission
-document.querySelector("form").addEventListener("submit", function (event) {
-  event.preventDefault(); // Prevent actual form submission
-  validateForm(); // Run validation and show popup if valid
+  // Create FormData object
+  const formData = new FormData();
+  formData.append('first_name', firstName.value.trim());
+  formData.append('last_name', lastName.value.trim());
+  formData.append('phone_number', phoneNumber.value.trim());
+  formData.append('sender_email', email.value.trim());
+  formData.append('sender_message', message.value.trim());
+
+// In your form submit event listener, modify the try-catch block like this:
+try {
+  const response = await fetch('../../private/send_email.php', {
+    method: 'POST',
+    body: formData
+  });
+
+  const result = await response.text(); // Get the raw response text
+  console.log('Server response:', result); // Log the raw response
+  
+  try {
+      const jsonResult = JSON.parse(result); // Try to parse as JSON
+      console.log('Parsed JSON:', jsonResult);
+      
+      if (jsonResult.success) {
+          this.reset();
+          updateCounter();
+          document.querySelectorAll(".error-message").forEach((error) => {
+              error.classList.remove("show-error");
+          });
+          showPopup();
+      } else {
+          console.log('Server reported failure:', jsonResult.message);
+          showPopupFail();
+      }
+  } catch (jsonError) {
+      console.log('Failed to parse JSON response:', result);
+      showPopupFail();
+  }
+} catch (error) {
+  console.error('Fetch Error:', error);
+  showPopupFail();
+}
 });
 
 // Function to show the popup and add background blur
@@ -118,7 +150,12 @@ function showPopup() {
   updateCounter();
 }
 
-
+function showPopupFail() {
+  const popup = document.querySelector(".email-fails");
+  const blurBackground = document.querySelector(".background-blur");
+  popup.classList.add("email-popup-show");
+  blurBackground.classList.add("background-blur-show");
+}
 
 function closePopup() {
   const popup = document.querySelector(".email-succeed");
@@ -127,9 +164,19 @@ function closePopup() {
   blurBackground.classList.remove("background-blur-show");
   console.log("Popup closed");
 }
-// document.querySelector('.close-popup').addEventListener('click', closePopup()); // doesnt work
+
+function closePopupFail() {
+  const popup = document.querySelector(".email-fails");
+  const blurBackground = document.querySelector(".background-blur");
+  popup.classList.remove("email-popup-show");
+  blurBackground.classList.remove("background-blur-show");
+  console.log("Popup closed");
+}
+
 document.querySelector(".close-popup").addEventListener("click", () => {
   closePopup();
 });
 
-
+document.querySelector(".close-fail-popup").addEventListener("click", () => {
+  closePopupFail();
+});
