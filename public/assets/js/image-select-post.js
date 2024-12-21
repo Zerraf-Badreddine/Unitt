@@ -45,7 +45,7 @@ function handleMultipleFiles(files) {
         "video/webm",
       ].includes(file.type)
     ) {
-      errorMessage += `${file.name} is not a supported format. `;
+      errorMessage += `${file.name} is not a supported file. `;
     } else {
       validFiles.push(file);
     }

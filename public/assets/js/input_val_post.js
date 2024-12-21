@@ -17,17 +17,39 @@ document
     const linkContentGroup = document.getElementById("linkContentGroup");
     const mediaContentGroup = document.getElementById("mediaContentGroup");
 
-    if (textContentGroup.style.display === "block") {
-      const textContent = document.getElementById("postText");
+    if (
+      textContentGroup.style.display === "block" &&
+      document.getElementById("postText").value.trim() === ""
+    ) {
       const textError = document.getElementById("textError");
-      clearError(textContent, textError);
+      setError(
+        document.getElementById("postText"),
+        textError,
+        "Post content is required."
+      );
+      isValid = false;
+    } else if (textContentGroup.style.display === "block") {
+      clearError(
+        document.getElementById("postText"),
+        document.getElementById("textError")
+      );
     }
 
-    if (linkContentGroup.style.display === "block") {
+    if (
+      linkContentGroup.style.display === "block" &&
+      document.getElementById("postLink").value.trim() === ""
+    ) {
+      const linkError = document.getElementById("linkError");
+      setError(
+        document.getElementById("postLink"),
+        linkError,
+        "Post content is required."
+      );
+      isValid = false;
+    } else if (linkContentGroup.style.display === "block") {
       const linkContent = document.getElementById("postLink");
       const linkError = document.getElementById("linkError");
-
-      if (linkContent.value.trim() !== "" && !isValidURL(linkContent.value)) {
+      if (!isValidURL(linkContent.value)) {
         setError(linkContent, linkError, "The provided URL is not valid.");
         isValid = false;
       } else {
@@ -35,11 +57,27 @@ document
       }
     }
 
-    if (mediaContentGroup.style.display === "block") {
-      const mediaContent = document.getElementById("postImage");
+    if (
+      mediaContentGroup.style.display === "block" &&
+      !document.getElementById("file").files.length
+    ) {
       const mediaError = document.getElementById("mediaError");
-      if (mediaContent.files.length === 0) {
-        setError(mediaContent, mediaError, "Please upload an image or video.");
+      setError(
+        document.getElementById("file"),
+        mediaError,
+        "Post content is required"
+      );
+      isValid = false;
+    } else if (mediaContentGroup.style.display === "block") {
+      const mediaContent = document.getElementById("file");
+      const mediaError = document.getElementById("mediaError");
+
+      if (!isValidMedia(mediaContent.files[0])) {
+        setError(
+          mediaContent,
+          mediaError,
+          "Please upload a valid image or video under 2MB."
+        );
         isValid = false;
       } else {
         clearError(mediaContent, mediaError);
@@ -51,45 +89,34 @@ document
     }
   });
 
-function toggleInput(type) {
-  document.getElementById("textContentGroup").style.display = "none";
-  document.getElementById("linkContentGroup").style.display = "none";
-  document.getElementById("mediaContentGroup").style.display = "none";
-  document.getElementById("textButton").classList.remove("active");
-  document.getElementById("linkButton").classList.remove("active");
-  document.getElementById("mediaButton").classList.remove("active");
-
-  if (type === "text") {
-    document.getElementById("textContentGroup").style.display = "block";
-    document.getElementById("textButton").classList.add("active");
-  } else if (type === "link") {
-    document.getElementById("linkContentGroup").style.display = "block";
-    document.getElementById("linkButton").classList.add("active");
-  } else if (type === "media") {
-    document.getElementById("mediaContentGroup").style.display = "block";
-    document.getElementById("mediaButton").classList.add("active");
-  }
-}
-
-function setError(input, errorElement, message) {
-  input.classList.add("invalid");
-  input.classList.remove("valid");
-  errorElement.textContent = message;
-  errorElement.style.display = "block";
-}
-
-function clearError(input, errorElement) {
-  input.classList.remove("invalid");
-  input.classList.add("valid");
-  errorElement.textContent = "";
-  errorElement.style.display = "none";
-}
-
-function isValidURL(string) {
+function isValidURL(url) {
   try {
-    new URL(string);
+    new URL(url);
     return true;
-  } catch (_) {
+  } catch (e) {
     return false;
   }
+}
+
+function isValidMedia(file) {
+  if (!file) return false;
+
+  const validTypes = [
+    "image/jpeg",
+    "image/png",
+    "image/gif",
+    "video/mp4",
+    "video/webm",
+    "video/ogg",
+  ];
+
+  if (!validTypes.includes(file.type)) {
+    return false;
+  }
+
+  if (file.size > 2 * 1024 * 1024) {
+    return false;
+  }
+
+  return true;
 }

@@ -121,21 +121,35 @@
   justify-content: center;
   align-items: center;
   flex-direction: column;
+  transition: border-color 0.3s;
 }
+
+.img-area.valid {
+  border-color: green;
+}
+
+.img-area.invalid {
+  border-color: red;
+}
+
 .img-area .icon {
   font-size: 100px;
 }
+
 .img-area h3 {
   font-size: 20px;
   font-weight: 500;
   margin-bottom: 6px;
 }
+
 .img-area p {
   color: #999;
 }
+
 .img-area p span {
   font-weight: 600;
 }
+
 .img-area img {
   position: absolute;
   top: 0;
@@ -146,6 +160,7 @@
   object-position: center;
   z-index: 100;
 }
+
 .img-area::before {
   content: attr(data-img);
   position: absolute;
@@ -165,9 +180,11 @@
   transition: all 0.3s ease;
   z-index: 200;
 }
+
 .img-area.active:hover::before {
   opacity: 1;
 }
+
 .select-image {
   width: 100%;
   padding: 12px;
@@ -177,6 +194,7 @@
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
+
 .select-image:hover {
   background-color: var(--hover-gray);
   color: var(--color-white);
