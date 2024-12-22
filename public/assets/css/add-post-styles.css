@@ -199,3 +199,32 @@
   background-color: var(--hover-gray);
   color: var(--color-white);
 }
+
+.tags-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tag-element {
+  padding: 2px 5px;
+  background-color: var(--color-second);
+  color: var(--color-white);
+  border-radius: 5px;
+  font-size: small;
+  cursor: pointer;
+}
+
+.tag-suggestion {
+  padding: 2px 5px;
+  background-color: var(--color-light-dark);
+  color: var(--color-white);
+  border-radius: 5px;
+  font-size: small;
+  cursor: pointer;
+}
+
+#tagSearch {
+  resize: none;
+}
