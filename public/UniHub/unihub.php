@@ -8,9 +8,10 @@
   <link rel="stylesheet" href="../assets/css/unihub_sidebar.css" />
   <link rel="stylesheet" href="../assets/css/unihub.css" />
   <link rel="stylesheet" href="../assets/css/generalStyle.css"/>
-  <link rel="stylesheet" href="/Unitt/public/assets/css/upload_file.css" />
+  <link rel="stylesheet" href="../assets/css/upload_file.css" />
+  <link rel="stylesheet" href="./universities_list_popup/schools.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check" />
-  <script type="text/javascript" src="/Unitt/public/assets/js/unihub_dashboard_sidebar.js" defer></script>
+  <script type="text/javascript" src="../assets/js/unihub_dashboard_sidebar.js" defer></script>
   <script type="text/javascript" src="../assets/js/upload_options.js" defer></script>
   <script defer src="https://kit.fontawesome.com/ad3152a4ce.js" crossorigin="anonymous"></script>
 </head>
@@ -18,6 +19,8 @@
 <body>
   <?php include './components/unihub_sidebar.php'; ?>
   <main>
+  <p id="first-warning">Please select a university to start </p>
+    <?php include './universities_list_popup/schools.php'; ?>
     <div class="content-wrapper">
       <section id="lectures-section-id" class="lectures-section">
         <h2>Lectures</h2>
@@ -155,8 +158,6 @@
       <!-- Repeat the structure for worksheets, exams, and tests -->
     </div>
     <div id="background-blur-container" class="background-blur"></div>
-    <?php include './upload_form/options_section/fill_info1.php'; ?>
-    <?php include './upload_form/upload_file_section/upload_file.php'; ?>
   </main>
 </body>
 </html>

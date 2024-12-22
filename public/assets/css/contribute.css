@@ -1,0 +1,217 @@
+/* Additional CSS for the contribute page */
+.upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-width: 100%;
+    margin: 20px auto;
+    padding: 30px;
+    background: rgba(53, 51, 91, 0.2);
+    border-radius: 10px;
+  }
+  
+  .upload-form select,
+  .upload-form input[type="text"],
+  .upload-form textarea {
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    font-family: Poppins, sans-serif;
+    border: none;
+  }
+  
+  .upload-form select option {
+    background: #181a1e;
+    color: #fff;
+    border: none;
+  }
+  
+  .upload-form input[type="file"] {
+    color: #fff;
+    padding: 10px 0;
+    border: none;
+  }
+  
+  .upload-form button {
+    background: #6a5af9; /* Same as the "Choose File" button */
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: Poppins, sans-serif;
+    font-size: 14px;
+    text-align: center;
+    transition: background 0.3s;
+  }
+  
+  .upload-form button:hover {
+    background: #5143c7; /* Hover effect to match */
+  }
+  
+  
+  /* Responsive adjustments */
+  @media (max-width: 600px) {
+    .upload-form {
+      padding: 15px;
+      margin: 10px;
+    }
+  }
+  .container-frame-contribution {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-around;
+    background: var(--color-background);
+    color: white;
+    max-width: 70%;
+    height: 621px;
+    /* Add the box shadow */
+    box-shadow: 0 10px 25px rgba(25, 24, 29, 0.6); /* Adjust the shadow values as needed */
+    padding-top: 200px;
+    padding-bottom: 500px;  
+}
+.helper-text {
+    font-size: 0.9rem;
+    color: #666;
+    margin: -45px 0 12px 0;
+}
+
+.contact-link {
+    color: var(--color-second);
+    text-decoration: none;
+}
+
+.contact-link:hover {
+    text-decoration: underline;
+}
+main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.upload-succeed,.upload-fails {
+  width: 293px;
+  height: 303px;
+  border-radius: 20px;
+  background: rgba(140, 140, 140, 0.68);
+  position: absolute;
+  top: 1100px;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  justify-content: center;
+  align-items: center;
+  display: none;
+  z-index: 120;
+}
+.exit-container {
+  position: absolute;
+  right: 12px;
+  top: 4px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.upload-container {
+  display: flex;
+  width: 244px;
+  flex-direction: column;
+  align-items: center;
+  gap: 21px;
+}
+.upload-container i {
+  font-size: 41px;
+  color: #7a5cfb; /* The blue secondary color used on the page */
+}
+.triangle {
+  color: #972222 !important;
+}
+#upload-black-text {
+  color: rgba(0, 0, 0, 0.70);
+text-align: center;
+font-family: Poppins;
+font-size: 19px;
+font-style: normal;
+font-weight: 700;
+line-height: normal;
+}
+#upload-white-text {
+  color: var(--Grays-White, #FFF);
+text-align: center;
+font-family: Poppins;
+font-size: 12px;
+font-style: normal;
+font-weight: 400;
+line-height: normal;
+width: 163px;
+}
+
+.upload-popup-show {
+  display: flex;
+}
+
+.background-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  z-index: 100;
+  display: none;
+}
+.background-blur-show {
+  display: block;
+}
+
+.upload-form select option:hover {
+  background: var(--color-second); /* Change background color */
+  color: #fff; /* Change text color */
+}
+
+.file-input-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+select:focus > option:checked { 
+  background: var(--color-second) !important;
+}
+#file-input {
+  display: none; /* Hide the default file input */
+}
+
+
+.custom-file-label {
+  background: #6a5af9;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-family: Poppins, sans-serif;
+  font-size: 14px;
+  text-align: center;
+  transition: background 0.3s;
+}
+
+.custom-file-label:hover {
+  background: #5143c7;
+}
+
+.file-name {
+  color: #fff;
+  font-family: Poppins, sans-serif;
+  font-size: 14px;
+}
+
+.uploadButton {
+  max-width: 60%;
+}

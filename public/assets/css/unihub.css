@@ -22,18 +22,27 @@ html{
 body{
   min-height: 100vh;
   min-height: 100dvh;
-  background-color: var(--base-clr);
+  background-color: #181a1e;
   color: var(--text-clr);
   display: grid;
   grid-template-columns: auto 1fr;
   position: relative;
   z-index: -2;
 }
+#first-warning {
+font-size: 1.5rem;
+font-weight: bold;
+}
 main{
     width: 100%; /* Full viewport width */
     z-index: -1;
     overflow-y: scroll;
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1.5rem;
 
 }
 main::-webkit-scrollbar {
@@ -77,7 +86,7 @@ main::-webkit-scrollbar {
 
 .my-button {
   border-radius: 27px;
-  background: linear-gradient(270deg, #3C496B 0%, #483F7F 89.9%);
+  background: var(--color-second);
   color: white;              /* White text */
   padding: 15px;             /* Reduced padding for better centering */
   display: flex;             /* Flexbox for centering */
@@ -99,7 +108,7 @@ main::-webkit-scrollbar {
   text-wrap: wrap;
 }
 .my-button:hover {
-  background: linear-gradient(270deg, #3C496B 0%, #231f37 89.9%);
+  background-color: #33498d;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
@@ -118,7 +127,7 @@ align-items: center;
   width: 100%;
   padding: 20px;
   padding-bottom: 200px;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: center;
   align-items: top;

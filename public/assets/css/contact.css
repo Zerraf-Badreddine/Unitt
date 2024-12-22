@@ -23,13 +23,24 @@ body {
   margin: 85px auto;
   padding: 10px;
   gap: 20px;
-  background-color: rgba(51, 51, 51, 0.55);
-  backdrop-filter: blur(10px);
+
+  /* Enhanced Glassy Acrylic Effect */
+  background: rgba(255, 255, 255, 0.08); /* Lower opacity for more transparency */
+  backdrop-filter: blur(30px) saturate(180%); /* Moderate blur and saturation */
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  
+  /* Subtle Inner Glow */
+  border: 0.5px solid rgba(255, 255, 255, 0); /* Slight white border for definition */
   border-radius: 20px;
-  box-shadow: 1px 4px 30px rgba(58, 58, 58, 0.6);
-  transition: 0.3 ease;
+
+  /* Shadow for Depth */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); /* Softer and more subtle shadow */
+  
+  transition: all 0.3s ease;
   margin-top: 100px;
 }
+
+
 
 .contact-info {
   flex: 1;
@@ -106,12 +117,37 @@ form {
   border: none;
   outline: none;
   font-size: 16px;
-  background-color: #222;
-  color: #fff;
-  /*max-width: calc(100% - 22px);*/
+
+  /* Darker Background */
+  background: rgba(34, 34, 34, 0.55); /* Darker frosted effect */
+  backdrop-filter: blur(10px); /* Slightly stronger blur for clarity */
+  -webkit-backdrop-filter: blur(10px);
+
+  /* Text and Placeholder Colors */
+  color: #ddd; /* Softer white text for a darker theme */
+  caret-color: #ddd; /* Match caret color */
+  ::placeholder {
+    color: rgba(200, 200, 200, 0.6); /* Lighter placeholder for contrast */
+  }
+
+  /* Size and Layout */
   max-width: 90%;
   flex: 1;
+
+  /* Subtle Border and Glow */
+  border: 0px solid rgba(255, 255, 255, 0.1); /* Softer border for less brightness */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* Deeper shadow for a darker vibe */
+  transition: all 0.3s ease-in-out;
+
+  /* Interactive Focus Effect */
+  &:focus {
+    background: rgba(34, 34, 34, 0.9); /* Darker background on focus */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Slightly brighter border */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7); /* Enhanced shadow for depth */
+  }
 }
+
+
 
 .textarea-container {
   display: flex;
