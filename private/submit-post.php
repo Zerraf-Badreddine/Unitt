@@ -1,12 +1,15 @@
 <?php
-
 include 'db_connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title = trim($_POST['title'] ?? '');
     $content = trim($_POST['content'] ?? '');
     $link = trim($_POST['link'] ?? '');
+    $tags = isset($_POST['tags']) ? explode(',', $_POST['tags']) : [];
+    $tags = array_map('trim', $tags);
     $uploadTime = date('Y-m-d H:i:s');
+
+    $tags = array_filter($tags, fn($tag) => !empty (trim($tag)));
 
     $errors = [];
 
@@ -55,6 +58,30 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $stmt->bind_param("si", $fileContent, $postId);
                 $stmt->execute();
             }
+
+            if (is_array($tags) && !empty($tags)) {
+                foreach ($tags as $tagName) {
+                    $stmt = $conn->prepare("SELECT ID FROM TAG WHERE Name = ?");
+                    $stmt->bind_param("s", $tagName);
+                    $stmt->execute();
+                    $result = $stmt->get_result();
+
+                    if ($result->num_rows === 0) {
+                        $stmt = $conn->prepare("INSERT INTO TAG (Name) VALUES (?)");
+                        $stmt->bind_param("s", $tagName);
+                        $stmt->execute();
+                        $tagId = $stmt->insert_id;
+                    } else {
+                        $row = $result->fetch_assoc();
+                        $tagId = $row['ID'];
+                    }
+
+                    $stmt = $conn->prepare("INSERT INTO POST_TAG (PostID, TagID) VALUES (?, ?)");
+                    $stmt->bind_param("ii", $postId, $tagId);
+                    $stmt->execute();
+                }
+            }
+
 
             $conn->commit();
 

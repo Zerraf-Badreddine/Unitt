@@ -1,14 +1,12 @@
+<h1 style="color: white">Create Post</h1>
 <div class="create-post">
-    <h1>Create Post</h1>
-    <br>
     <div class="add-post-container">
-        <form id="postForm" action="../../private/submit-post.php" method="POST" enctype="multipart/form-data" novalidate>
+        <form id="postForm" action="../../private/submit-post.php" method="POST" enctype="multipart/form-data"
+            novalidate>
             <div class="form-group">
                 <input type="text" id="postTitle" name="title" placeholder="Post Title">
                 <small class="error-message" id="titleError"></small>
             </div>
-            <br>
-
             <div class="form-group" id="textContentGroup">
                 <textarea id="postText" name="content" placeholder="Post Content" required></textarea>
                 <small class="error-message" id="textError"></small>
@@ -28,8 +26,14 @@
                 </div>
             </div>
 
+            <div class="form-group">
+                <div class="tags-container">
+                    <input type="text" id="tagSearch" placeholder="Search tags..." oninput="filterTags()">
+                    <div id="suggestionsContainer"></div>
+                    <input type="hidden" id="tagsInput" name="tags">
+                </div>
+            </div>
     </div>
-    <br>
 
     <div class="button-group">
         <button type="button" onclick="toggleInput('text')" id="textButton" class="active">Text</button>
@@ -39,5 +43,4 @@
 
     <button type="submit" class="submit-btn">Post</button>
     </form>
-</div>
 </div>
