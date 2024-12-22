@@ -3,10 +3,10 @@ require '../assets/db_cofiguration.php';
 session_start();
 
 //redirect the user to the homepage if it is already login
-// if(isset($_SESSION['USERID'])){
-//     header("Location: ../homepage/homepage.php");
-//     exit;
-// }
+if(isset($_SESSION['USERID'])){
+    header("Location: ../homepage/homepage.php");
+    exit;
+}
 
 ob_start();
 function isValidUser()
