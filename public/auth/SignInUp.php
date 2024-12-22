@@ -1,4 +1,13 @@
 <?php 
+require '../assets/db_cofiguration.php';
+session_start();
+
+//redirect the user to the homepage if it is already login
+// if(isset($_SESSION['USERID'])){
+//     header("Location: ../homepage/homepage.php");
+//     exit;
+// }
+
 ob_start();
 function isValidUser()
 {
@@ -35,13 +44,78 @@ function isValidUser()
     if (!preg_match("/.{8,}/", $Password)) {
         return false;
     }
-    
-    
+
     return true; 
 }
 }
 }
 
+// validate login form
+if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
+    $stmtUser = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
+    $stmtUser->bind_param("s", $_POST["loginEmail"]);
+    $stmtUser->execute();
+    $resultUser = $stmtUser->get_result();
+    if($resultUser->num_rows == 1){
+        $row = $resultUser->fetch_assoc();
+        if (password_verify($_POST["loginPassword"], $row["PASSWORD"])) {                                                                
+        $_SESSION["USERID"] = $row["USERID"];
+        $_SESSION["FNAME"] = $row["FNAME"];
+        $_SESSION["LNAME"] = $row["LNAME"];
+        $_SESSION["REGISTER_EMAIL"] = $row["REGISTER_EMAIL"];
+        $_SESSION["USER_ROLE"] = $row["USER_ROLE"];
+        header("Location: ../homepage/homepage.php");
+        exit;
+        }
+    }
+}
+
+// validate sign up form
+if(isValidUser() && $conn){
+    $FName = $_POST["FName"];
+    $LName = $_POST["LName"];
+    $email = $_POST["email"];
+    $University = $_POST["University"];
+    $Password = password_hash($_POST["Password"], PASSWORD_DEFAULT); // Hash the password
+    $userType = strtolower($_POST["userType"]);
+
+    // Get the university ID
+    $stmtUni = $conn->prepare("SELECT UNIVERSITY_ID FROM UNIVERSITY WHERE UNIVERSITY_NAME = ?");
+    $stmtUni->bind_param("s", $University);
+    $stmtUni->execute();
+    $resultUni = $stmtUni->get_result();
+    $row = $resultUni->fetch_assoc();
+    $universID = $row["UNIVERSITY_ID"];
+    
+    // Fetch the current maximum USERID and increment it
+    $stmtMax = $conn->prepare("SELECT MAX(USERID) AS max_id FROM USER");
+    $stmtMax->execute();
+    $resultMax = $stmtMax->get_result();
+
+    $newUserId = 1; // Default ID if the table is empty
+    if ($resultMax->num_rows > 0) {
+    $rowMax = $resultMax->fetch_assoc();
+    $newUserId = $rowMax["max_id"] + 1;
+    } 
+
+    // Insert the new user into the USER table using prepare and bind to avoid sql injection
+    $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE) 
+    VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("isssiss", $newUserId, $FName, $LName, $email, $universID, $Password, $userType);
+
+    //store the user information in the session variable
+    $_SESSION["USERID"] = $newUserId;
+    $_SESSION["FNAME"] = $FName;
+    $_SESSION["LNAME"] = $LName;
+    $_SESSION["REGISTER_EMAIL"] = $email;
+    $_SESSION["USER_ROLE"] = $userType;
+    //redirect the user to the homepage
+    if ($stmt->execute()) {
+        header("Location: ../homepage/homepage.php");
+        exit;
+    } 
+    ob_end_flush();
+}
 
 ?>
 
@@ -60,18 +134,17 @@ function isValidUser()
 <body>
 
     <body>
-        <?php require '../assets/db_cofiguration.php';?>
         <div class="container">
             <div class="forms-container">
                 <div class="signin-signup">
                     <form action="" class="sign-in-form" method="POST">
                         <h2 class=" title">Login</h2>
                         <div class="input-field">
-                            <input type="text" placeholder="" name="email">
+                            <input type="text" placeholder="" name="loginEmail">
                             <label><i class="fa-solid fa-envelope"></i> email</label>
                         </div>
                         <div class="input-field forget">
-                            <input type="password" placeholder="" name="Password">
+                            <input type="password" placeholder="" name="loginPassword">
                             <label><i class="fa-solid fa-lock"></i> passowrd</label>
                             <div><a href="forgetPassword/forgetPassword.php">forget password?</a></div>
                         </div>
@@ -135,47 +208,6 @@ function isValidUser()
                         <input type="submit" value="Sign Up" id="open" class="btn solid" />
                     </form>
                 </div>
-                <?php  
-                    if(isValidUser() && $conn){
-                        $FName = $_POST["FName"];
-                        $LName = $_POST["LName"];
-                        $email = $_POST["email"];
-                        $University = $_POST["University"];
-                        $Password = password_hash($_POST["Password"], PASSWORD_DEFAULT); // Hash the password
-                        $userType = strtolower($_POST["userType"]);
-
-                        // Get the university ID
-                        $stmtUni = $conn->prepare("SELECT UNIVERSITY_ID FROM UNIVERSITY WHERE UNIVERSITY_NAME = ?");
-                        $stmtUni->bind_param("s", $University);
-                        $stmtUni->execute();
-                        $resultUni = $stmtUni->get_result();
-                        $row = $resultUni->fetch_assoc();
-                        $universID = $row["UNIVERSITY_ID"];
-                        
-                        // Fetch the current maximum USERID and increment it
-                        $stmtMax = $conn->prepare("SELECT MAX(USERID) AS max_id FROM USER");
-                        $stmtMax->execute();
-                        $resultMax = $stmtMax->get_result();
-
-                        $newUserId = 1; // Default ID if the table is empty
-                        if ($resultMax->num_rows > 0) {
-                        $rowMax = $resultMax->fetch_assoc();
-                        $newUserId = $rowMax["max_id"] + 1;
-                        } 
-
-                        // Insert the new user into the USER table using prepare and bind to avoid sql injection
-                        $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE) 
-                        VALUES (?, ?, ?, ?, ?, ?, ?)");
-                        $stmt->bind_param("isssiss", $newUserId, $FName, $LName, $email, $universID, $Password, $userType);
-
-
-                        if ($stmt->execute()) {
-                            header("Location: ../homepage/homepage.php");
-                            exit;
-                        } 
-                        ob_end_flush();
-                    }
-                ?>
             </div>
 
             <div class="panels-container">
