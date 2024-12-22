@@ -1,7 +1,14 @@
 <?php
 include 'db_connection.php';
+session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (!isset($_SESSION['USERID'])) {
+        echo "You must be logged in to create a post.";
+        exit;
+    }
+
+    $userId = $_SESSION['userid'];
     $title = trim($_POST['title'] ?? '');
     $content = trim($_POST['content'] ?? '');
     $link = trim($_POST['link'] ?? '');
@@ -42,8 +49,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $conn->begin_transaction();
 
         try {
-            $stmt = $conn->prepare("INSERT INTO POST (Title, TextContent, UploadTime) VALUES (?, ?, ?)");
-            $stmt->bind_param("sss", $title, $content, $uploadTime);
+            $stmt = $conn->prepare("INSERT INTO POST (Title, TextContent, UploadTime, UserID) VALUES (?, ?, ?, ?)");
+            $stmt->bind_param("sssi", $title, $content, $uploadTime, $userId);
             $stmt->execute();
             $postId = $stmt->insert_id;
 
@@ -81,7 +88,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $stmt->execute();
                 }
             }
-
 
             $conn->commit();
 

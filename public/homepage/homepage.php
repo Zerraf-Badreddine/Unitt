@@ -39,9 +39,7 @@
         <div class="posts-section">
             <div class="feed-container" style="width: 100%;">
                 <?php include '../components/search-home.php'; ?>
-                <?php include '../components/post-text-home.php'; ?>
-                <?php include '../components/post-pic-home.php'; ?>
-                <?php include '../components/post-link-home.php'; ?>
+                <?php include '../../private/show-posts.php'; ?>
             </div>
         </div>
         <div class="notifications-bar notifications-sidebar">
