@@ -13,15 +13,15 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   prevBtn.addEventListener("click", (event) => {
-    event.preventDefault(); // Prevent default anchor click behavior
-    event.stopPropagation(); // Stop the event from bubbling up
+    event.preventDefault();
+    event.stopPropagation();
     currentIndex = (currentIndex - 1 + images.length) % images.length;
     updateCarousel();
   });
 
   nextBtn.addEventListener("click", (event) => {
-    event.preventDefault(); // Prevent default anchor click behavior
-    event.stopPropagation(); // Stop the event from bubbling up
+    event.preventDefault();
+    event.stopPropagation();
     currentIndex = (currentIndex + 1) % images.length;
     updateCarousel();
   });

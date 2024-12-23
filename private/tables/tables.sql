@@ -11,9 +11,6 @@ CREATE TABLE
         FOREIGN KEY (Owner) REFERENCES USER (USERID) ON DELETE CASCADE
     );
 
---making the post owner nullable temporarly while the others are finish working on the user's backend
-ALTER TABLE POST MODIFY COLUMN Owner INT NULL;
-
 CREATE TABLE
     POST_COMMENT (
         ID INT PRIMARY KEY AUTO_INCREMENT,
@@ -39,7 +36,7 @@ CREATE TABLE
 CREATE TABLE
     POST_IMAGE (
         ID INT PRIMARY KEY AUTO_INCREMENT,
-        File BLOB NOT NULL,
+        File MEDIUMBLOB NOT NULL,
         PostID INT NOT NULL,
         FOREIGN KEY (PostID) REFERENCES POST (ID) ON DELETE CASCADE
     );
@@ -67,7 +64,6 @@ CREATE TABLE
         FOREIGN KEY (TagID) REFERENCES TAG (ID) ON DELETE CASCADE
     );
 
---will use join statements later due to complications with foreign keys for the VotedOnID
 CREATE TABLE
     VOTE (
         ID INT PRIMARY KEY AUTO_INCREMENT,

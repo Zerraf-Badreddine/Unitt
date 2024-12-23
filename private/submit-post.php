@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $userId = $_SESSION['userid'];
+    $userId = $_SESSION['USERID'];
     $title = trim($_POST['title'] ?? '');
     $content = trim($_POST['content'] ?? '');
     $link = trim($_POST['link'] ?? '');
@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $conn->begin_transaction();
 
         try {
-            $stmt = $conn->prepare("INSERT INTO POST (Title, TextContent, UploadTime, UserID) VALUES (?, ?, ?, ?)");
+            $stmt = $conn->prepare("INSERT INTO POST (Title, TextContent, UploadTime, Owner) VALUES (?, ?, ?, ?)");
             $stmt->bind_param("sssi", $title, $content, $uploadTime, $userId);
             $stmt->execute();
             $postId = $stmt->insert_id;
