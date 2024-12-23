@@ -14,6 +14,9 @@
             <li class="nav-item">
                 <a href="/Unitt/public/About_us/about_us.php" class="nav-link">About Us</a>
             </li>
+            <li class="nav-item">
+                <a href="../profile/Profile.php"><img src="https://placehold.co/50x50" alt=""></a>
+            </li>
         </ul>
         <div class="bars">
             <span class="bar"></span>

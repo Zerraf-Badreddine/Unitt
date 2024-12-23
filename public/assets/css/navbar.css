@@ -40,6 +40,14 @@
   position: relative;
 }
 
+.nav-item img
+{
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+}
+
+
 .nav-item a:hover {
   color: var(--color-second);
 }
@@ -50,6 +58,7 @@
   font-weight: 700;
   transition: color 0.3s;
 }
+
 
 .nav-link::after {
   content: "";
