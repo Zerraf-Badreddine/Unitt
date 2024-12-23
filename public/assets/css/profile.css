@@ -1,7 +1,8 @@
 .container {
     display: grid;
     grid-template-columns: 2fr 4fr;
-    margin-top: 80px;
+    margin: 80px 0 0 0 !important;
+    max-width: 100% !important;
 }
 
 .profile-info {

@@ -13,75 +13,159 @@ function updateCounter() {
 
 document.addEventListener("DOMContentLoaded", updateCounter);
 
-// form validation
+// Function to validate each field individually
+function validateField(field, errorSelector, validationFn) {
+  const errorElement = document.querySelector(errorSelector);
+  if (validationFn(field.value.trim())) {
+    errorElement.classList.remove("show-error");
+  } else {
+    errorElement.classList.add("show-error");
+  }
+}
 
-// Function to check if all fields are filled and valid
-function validateForm() {
+// Define validation functions for individual fields
+const validations = {
+  firstName: (value) => value.length > 0,
+  lastName: (value) => value.length > 0,
+  phoneNumber: (value) => /^(05|06|07)\d{8}$/.test(value),
+  upload: (value) => /\S+@\S+\.\S+/.test(value),
+  message: (value) => value.length >= 50,
+};
+
+// Event listeners for live validation
+document.querySelector(".name-fields input:nth-child(1)").addEventListener("input", (e) => {
+  validateField(e.target, ".first-name-error", validations.firstName);
+});
+document.querySelector(".name-fields input:nth-child(2)").addEventListener("input", (e) => {
+  validateField(e.target, ".last-name-error", validations.lastName);
+});
+document.querySelector('input[type="tel"]').addEventListener("input", (e) => {
+  validateField(e.target, ".phone-number-error", validations.phoneNumber);
+});
+document.querySelector('input[type="upload"]').addEventListener("input", (e) => {
+  validateField(e.target, ".upload-error", validations.upload);
+});
+document.querySelector(".textarea-field").addEventListener("input", (e) => {
+  validateField(e.target, ".textarea-error", validations.message);
+  updateCounter();
+});
+
+// Form submission with AJAX
+document.getElementById('formpost').addEventListener("submit", async function(event) {
+  event.preventDefault();
+  
   const firstName = document.querySelector(".name-fields input:nth-child(1)");
   const lastName = document.querySelector(".name-fields input:nth-child(2)");
   const phoneNumber = document.querySelector('input[type="tel"]');
-  const email = document.querySelector('input[type="email"]');
+  const upload = document.querySelector('input[type="upload"]');
   const message = document.querySelector(".textarea-field");
 
   let isValid = true;
 
-  // Remove previous error messages
-  document
-    .querySelectorAll(".show-error")
-    .forEach((error) => error.classList.remove("show-error"));
-
-  // Validate each field
-  if (!firstName.value.trim()) {
+  // Validate all fields
+  if (!validations.firstName(firstName.value)) {
     document.querySelector(".first-name-error").classList.add("show-error");
-    isValid = false; 
+    isValid = false;
   }
-  if (!lastName.value.trim()) {
+  if (!validations.lastName(lastName.value)) {
     document.querySelector(".last-name-error").classList.add("show-error");
     isValid = false;
   }
-  if (!phoneNumber.value.trim() || !/^\d{10}$/.test(phoneNumber.value)) {
-    document.querySelector(".phone-error").classList.add("show-error");
+  if (!validations.phoneNumber(phoneNumber.value)) {
+    document.querySelector(".phone-number-error").classList.add("show-error");
     isValid = false;
   }
-  if (!email.value.trim() || !/\S+@\S+\.\S+/.test(email.value)) {
-    document.querySelector(".email-error").classList.add("show-error");
+  if (!validations.upload(upload.value)) {
+    document.querySelector(".upload-error").classList.add("show-error");
     isValid = false;
   }
-  if (!message.value.trim()) {
+  if (!validations.message(message.value)) {
     document.querySelector(".textarea-error").classList.add("show-error");
     isValid = false;
   }
 
-  // Show popup if all fields are valid
-  if (isValid) {
-    showPopup();
+  if (!isValid) {
+    return;
   }
+
+  // Create FormData object
+  const formData = new FormData();
+  formData.append('first_name', firstName.value.trim());
+  formData.append('last_name', lastName.value.trim());
+  formData.append('phone_number', phoneNumber.value.trim());
+  formData.append('sender_upload', upload.value.trim());
+  formData.append('sender_message', message.value.trim());
+
+// In your form submit event listener, modify the try-catch block like this:
+try {
+  const response = await fetch('../../private/send_upload.php', {
+    method: 'POST',
+    body: formData
+  });
+
+  const result = await response.text(); // Get the raw response text
+  console.log('Server response:', result); // Log the raw response
+  
+  try {
+      const jsonResult = JSON.parse(result); // Try to parse as JSON
+      console.log('Parsed JSON:', jsonResult);
+      
+      if (jsonResult.success) {
+          this.reset();
+          updateCounter();
+          document.querySelectorAll(".error-message").forEach((error) => {
+              error.classList.remove("show-error");
+          });
+          showPopup();
+      } else {
+          console.log('Server reported failure:', jsonResult.message);
+          showPopupFail();
+      }
+  } catch (jsonError) {
+      console.log('Failed to parse JSON response:', result);
+      showPopupFail();
+  }
+} catch (error) {
+  console.error('Fetch Error:', error);
+  showPopupFail();
 }
+});
 
 // Function to show the popup and add background blur
 function showPopup() {
-  const popup = document.querySelector(".email-succeed");
+  const popup = document.querySelector(".upload-succeed");
   const blurBackground = document.querySelector(".background-blur");
-  popup.classList.add("email-popup-show");
+  popup.classList.add("upload-popup-show");
   blurBackground.classList.add("background-blur-show");
 }
 
-// Event listener for form submission
-document.querySelector("form").addEventListener("submit", function (event) {
-  event.preventDefault(); // Prevent actual form submission
-  validateForm(); // Run validation and show popup if valid
-});
+function showPopupFail() {
+  const popup = document.querySelector(".upload-fails");
+  const blurBackground = document.querySelector(".background-blur");
+  popup.classList.add("upload-popup-show");
+  blurBackground.classList.add("background-blur-show");
+}
 
 function closePopup() {
-  const popup = document.querySelector(".email-succeed");
+  const popup = document.querySelector(".upload-succeed");
   const blurBackground = document.querySelector(".background-blur");
-  popup.classList.remove("email-popup-show");
+  popup.classList.remove("upload-popup-show");
   blurBackground.classList.remove("background-blur-show");
   console.log("Popup closed");
 }
-// document.querySelector('.close-popup').addEventListener('click', closePopup()); // doesnt work
+
+function closePopupFail() {
+  const popup = document.querySelector(".upload-fails");
+  const blurBackground = document.querySelector(".background-blur");
+  popup.classList.remove("upload-popup-show");
+  blurBackground.classList.remove("background-blur-show");
+  console.log("Popup closed");
+}
+
 document.querySelector(".close-popup").addEventListener("click", () => {
   closePopup();
 });
 
-
+document.querySelector(".close-fail-popup").addEventListener("click", () => {
+  closePopupFail();
+});

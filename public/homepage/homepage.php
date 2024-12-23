@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -37,11 +38,9 @@
 
         </div>
         <div class="posts-section">
-            <div class="feed-container">
+            <div class="feed-container" style="width: 100%;">
                 <?php include '../components/search-home.php'; ?>
-                <?php include '../components/post-text-home.php'; ?>
-                <?php include '../components/post-pic-home.php'; ?>
-                <?php include '../components/post-link-home.php'; ?>
+                <?php include '../../private/show-posts.php'; ?>
             </div>
         </div>
         <div class="notifications-bar notifications-sidebar">
@@ -55,5 +54,6 @@
 <script src="../assets/js/username_hover.js"></script>
 <script src="../assets/js/notification_popup.js"></script>
 <script src="../assets/js/user_post.js"></script>
+<script src="../assets/js/scroll-image-home.js"></script>
 
 </html>

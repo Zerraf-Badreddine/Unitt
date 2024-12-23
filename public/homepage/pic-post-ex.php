@@ -47,4 +47,5 @@
 <script src="../assets/js/notification_popup.js"></script>
 <script src="../assets/js/user_post.js"></script>
 <script src="../assets/js/comments.js"></script>
+<script src="../assets/js/scroll-image-home.js"></script>
 </html>

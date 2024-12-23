@@ -6,7 +6,7 @@
 
 body {
   font-family: "Poppins", sans-serif;
-  background-color: #1e1e1e;
+  background-color: var(--color-background);
   color: #fff;
   align-content: center;
   flex-direction: column;
@@ -23,12 +23,24 @@ body {
   margin: 85px auto;
   padding: 10px;
   gap: 20px;
-  background-color: #333;
-  border-radius: 40px;
-  box-shadow: 0px 5px 10px #3a3a3a;
-  transition: 0.3 ease;
-  margin-top: 120px;
+
+  /* Enhanced Glassy Acrylic Effect */
+  background: rgba(255, 255, 255, 0.08); /* Lower opacity for more transparency */
+  backdrop-filter: blur(30px) saturate(180%); /* Moderate blur and saturation */
+  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  
+  /* Subtle Inner Glow */
+  border: 0.5px solid rgba(255, 255, 255, 0); /* Slight white border for definition */
+  border-radius: 20px;
+
+  /* Shadow for Depth */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); /* Softer and more subtle shadow */
+  
+  transition: all 0.3s ease;
+  margin-top: 100px;
 }
+
+
 
 .contact-info {
   flex: 1;
@@ -105,12 +117,37 @@ form {
   border: none;
   outline: none;
   font-size: 16px;
-  background-color: #222;
-  color: #fff;
-  /*max-width: calc(100% - 22px);*/
+
+  /* Darker Background */
+  background: rgba(34, 34, 34, 0.55); /* Darker frosted effect */
+  backdrop-filter: blur(10px); /* Slightly stronger blur for clarity */
+  -webkit-backdrop-filter: blur(10px);
+
+  /* Text and Placeholder Colors */
+  color: #ddd; /* Softer white text for a darker theme */
+  caret-color: #ddd; /* Match caret color */
+  ::placeholder {
+    color: rgba(200, 200, 200, 0.6); /* Lighter placeholder for contrast */
+  }
+
+  /* Size and Layout */
   max-width: 90%;
   flex: 1;
+
+  /* Subtle Border and Glow */
+  border: 0px solid rgba(255, 255, 255, 0.1); /* Softer border for less brightness */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3); /* Deeper shadow for a darker vibe */
+  transition: all 0.3s ease-in-out;
+
+  /* Interactive Focus Effect */
+  &:focus {
+    background: rgba(34, 34, 34, 0.9); /* Darker background on focus */
+    border: 1px solid rgba(255, 255, 255, 0.4); /* Slightly brighter border */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.7); /* Enhanced shadow for depth */
+  }
 }
+
+
 
 .textarea-container {
   display: flex;
@@ -134,6 +171,7 @@ form {
   margin-top: 5px;
   text-align: right;
   margin-right: 50px;
+  margin-bottom: -30px;
 }
 
 textarea::-webkit-scrollbar {
@@ -173,6 +211,7 @@ textarea {
   margin-right: auto;
   font-family: "Poppins", sans-serif;
   box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+  margin-top: 10px;
 }
 
 .submit-btn:hover {
@@ -182,6 +221,8 @@ textarea {
 .submit-btn:active {
   background-color: #50408d;
   transition: background-color 0.3s ease;
+  transition: scale 0.3s ease;
+  scale: 0.95;
 }
 
 .another_way {
@@ -195,7 +236,33 @@ textarea {
   width: 80%;
 }
 
-.last-name-error,
+.first-name-error {
+  display: inline;
+}
+ .last-name-error,
+.email-error,
+.phone-number-error,
+.textarea-error,
+.first-name-error,
+.names-error{
+  color: #D32F2F;
+  font-size: 12px;
+  margin-top: -10px;
+  margin-bottom: -10px;
+  display: none;
+}
+.textarea-error {
+  margin-top: -10px;
+}
+.show-error {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-left: 8px;
+}
+/* .last-name-error,
 .email-error,
 .phone-error,
 .textarea-error,
@@ -230,11 +297,9 @@ textarea {
 .textarea-error {
   top: 300px;
 }
-.show-error {
-  display: flex;
-}
+ */
 
-.email-succeed {
+.email-succeed,.email-fails {
   width: 293px;
   height: 303px;
   border-radius: 20px;
@@ -266,6 +331,9 @@ textarea {
 .email-container i {
   font-size: 41px;
   color: #7a5cfb; /* The blue secondary color used on the page */
+}
+.triangle {
+  color: #972222 !important;
 }
 #email-black-text {
   color: rgba(0, 0, 0, 0.70);

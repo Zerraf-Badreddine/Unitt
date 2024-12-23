@@ -1,68 +1,75 @@
 :root {
-    --hover-gray: #333333;
+  --hover-gray: #333333;
 }
 
 .post-footer {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
-    gap: 10px;
-    margin-top: 10px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
 }
 
 .post-voting {
-    background-color: var(--color-second);
-    color: var(--color-white);
-    border: none;
-    font-size: 14px;
-    border-radius: 10px;
-    cursor: pointer;
-    height: 30px;
-    margin: 2px;
+  background-color: var(--color-second);
+  color: var(--color-white);
+  border: none;
+  font-size: 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  height: 30px;
+  margin: 2px;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .vote-btn,
 .comment {
-    width: 30px;
-    background-color: var(--color-second);
-    color: var(--color-white);
-    border: none;
-    padding: 5px 10px;
-    font-size: 14px;
-    border-radius: 50%;
-    cursor: pointer;
-    height: 30px;
-    transition: .2s;
-    border-radius: 10px;
+  width: 30px;
+  background-color: var(--color-second);
+  color: var(--color-white);
+  border: none;
+  padding: 5px 10px;
+  font-size: 14px;
+  border-radius: 50%;
+  cursor: pointer;
+  height: 30px;
+  transition: 0.2s;
+  border-radius: 10px;
 }
 
 .comment {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .vote-btn:hover,
 .comment:hover,
 .share:hover {
-    background-color: var(--hover-gray);
-    color: var(--color-second);
+  background-color: var(--hover-gray);
+  color: var(--color-second);
+}
+
+.vote-btn.active,
+.vote-btn.active {
+  background-color: var(--hover-gray);
+  color: var(--color-second);
+  font-weight: bold;
 }
 
 .vote-count {
-    margin: 0 10px;
-    color: var(--color-white);
-    font-size: 16px;
+  margin: 0 10px;
+  color: var(--color-white);
+  font-size: 16px;
 }
 
 .regular-menu {
-    display: flex;
+  display: flex;
 }
 
-.regular-menu .filter-btn{
-    margin: 2px;
+.regular-menu .filter-btn {
+  margin: 2px;
 }

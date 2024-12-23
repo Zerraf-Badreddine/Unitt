@@ -39,6 +39,8 @@
     </div>
     <script src="../assets/js/create_post.js"></script>
     <script src="../assets/js/input_val_post.js"></script>
+    <script src="../assets/js/image-select-post.js"></script>
+    <script src="../assets/js/tags.js"></script>
 </body>
 
 

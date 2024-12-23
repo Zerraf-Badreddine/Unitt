@@ -1,3 +1,124 @@
+<?php 
+require '../assets/db_cofiguration.php';
+session_start();
+
+//redirect the user to the homepage if it is already login
+if(isset($_SESSION['USERID'])){
+    header("Location: ../homepage/homepage.php");
+    exit;
+}
+
+ob_start();
+function isValidUser()
+{
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (isset($_POST["FName"], $_POST["LName"], $_POST["email"], $_POST["Password"], $_POST["userType"])) {
+    $FName = $_POST["FName"];
+    $LName = $_POST["LName"];
+    $email = $_POST["email"];
+    $University = $_POST["University"];
+    $Password = $_POST["Password"];
+    $userType = strtolower($_POST["userType"]); 
+
+    // Validate first and last names
+    if (!preg_match("/^[a-zA-Z]+$/", $FName) || !preg_match("/^[a-zA-Z]+$/", $LName)) {
+        return false;
+    }
+
+    // Validate email format
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        return false;
+    }
+
+    // Validate university name
+    if (empty($University)) {
+        return false;
+    }
+
+    // Validate user type
+    if ($userType !== "student" && $userType !== "teacher") {
+        return false;
+    }
+
+    // Validate password (at least 8 chars, one uppercase, one number, one special char)
+    if (!preg_match("/.{8,}/", $Password)) {
+        return false;
+    }
+
+    return true; 
+}
+}
+}
+
+// validate login form
+if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
+    $stmtUser = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
+    $stmtUser->bind_param("s", $_POST["loginEmail"]);
+    $stmtUser->execute();
+    $resultUser = $stmtUser->get_result();
+    if($resultUser->num_rows == 1){
+        $row = $resultUser->fetch_assoc();
+        if (password_verify($_POST["loginPassword"], $row["PASSWORD"])) {                                                                
+        $_SESSION["USERID"] = $row["USERID"];
+        $_SESSION["FNAME"] = $row["FNAME"];
+        $_SESSION["LNAME"] = $row["LNAME"];
+        $_SESSION["REGISTER_EMAIL"] = $row["REGISTER_EMAIL"];
+        $_SESSION["USER_ROLE"] = $row["USER_ROLE"];
+        header("Location: ../homepage/homepage.php");
+        exit;
+        }
+    }
+}
+
+// validate sign up form
+if(isValidUser() && $conn){
+    $FName = $_POST["FName"];
+    $LName = $_POST["LName"];
+    $email = $_POST["email"];
+    $University = $_POST["University"];
+    $Password = password_hash($_POST["Password"], PASSWORD_DEFAULT); // Hash the password
+    $userType = strtolower($_POST["userType"]);
+
+    // Get the university ID
+    $stmtUni = $conn->prepare("SELECT UNIVERSITY_ID FROM UNIVERSITY WHERE UNIVERSITY_NAME = ?");
+    $stmtUni->bind_param("s", $University);
+    $stmtUni->execute();
+    $resultUni = $stmtUni->get_result();
+    $row = $resultUni->fetch_assoc();
+    $universID = $row["UNIVERSITY_ID"];
+    
+    // Fetch the current maximum USERID and increment it
+    $stmtMax = $conn->prepare("SELECT MAX(USERID) AS max_id FROM USER");
+    $stmtMax->execute();
+    $resultMax = $stmtMax->get_result();
+
+    $newUserId = 1; // Default ID if the table is empty
+    if ($resultMax->num_rows > 0) {
+    $rowMax = $resultMax->fetch_assoc();
+    $newUserId = $rowMax["max_id"] + 1;
+    } 
+
+    // Insert the new user into the USER table using prepare and bind to avoid sql injection
+    $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE) 
+    VALUES (?, ?, ?, ?, ?, ?, ?)");
+    $stmt->bind_param("isssiss", $newUserId, $FName, $LName, $email, $universID, $Password, $userType);
+
+    //store the user information in the session variable
+    $_SESSION["USERID"] = $newUserId;
+    $_SESSION["FNAME"] = $FName;
+    $_SESSION["LNAME"] = $LName;
+    $_SESSION["REGISTER_EMAIL"] = $email;
+    $_SESSION["USER_ROLE"] = $userType;
+    //redirect the user to the homepage
+    if ($stmt->execute()) {
+        header("Location: ../homepage/homepage.php");
+        exit;
+    } 
+    ob_end_flush();
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,35 +137,35 @@
         <div class="container">
             <div class="forms-container">
                 <div class="signin-signup">
-                    <form action="#" class="sign-in-form">
-                        <h2 class="title">Login</h2>
+                    <form action="" class="sign-in-form" method="POST">
+                        <h2 class=" title">Login</h2>
                         <div class="input-field">
-                            <input type="text" placeholder="">
+                            <input type="text" placeholder="" name="loginEmail">
                             <label><i class="fa-solid fa-envelope"></i> email</label>
                         </div>
                         <div class="input-field forget">
-                            <input type="password" placeholder="">
+                            <input type="password" placeholder="" name="loginPassword">
                             <label><i class="fa-solid fa-lock"></i> passowrd</label>
                             <div><a href="forgetPassword/forgetPassword.php">forget password?</a></div>
                         </div>
                         <div class="invalid-in">Invalid password or email</div>
                         <input type="submit" value="Login" id="open" class="btn solid" />
                     </form>
-                    <form action="#" class="sign-up-form">
+                    <form action="" class="sign-up-form" method="POST">
                         <br>
                         <br>
                         <h2 class="title">Sign Up</h2>
                         <div class="name">
                             <div class="checking">
                                 <div class="input-field">
-                                    <input type="text" placeholder="">
+                                    <input type="text" placeholder="" name="FName">
                                     <label><i class="fa-solid fa-user"></i> first name</label>
                                 </div>
                                 <p>invalid name</p>
                             </div>
                             <div class="checking">
                                 <div class="input-field">
-                                    <input type="text" placeholder="">
+                                    <input type="text" placeholder="" name="LName">
                                     <label><i class="fa-solid fa-user"></i> last name</label>
                                 </div>
                                 <p>invalid name</p>
@@ -52,19 +173,24 @@
                         </div>
                         <div class="checking">
                             <div class="input-field educational-email">
-                                <input type="email" placeholder="">
+                                <input type="email" placeholder="" name="email">
                                 <label><i class="fa-solid fa-envelope"></i> email</label>
                                 <div>Don't have educational email? <span>Contact Us</span></div>
                             </div>
                             <p>invalid email</p>
                         </div>
-                        <div class="input-field">
-                            <input type="text" placeholder="" required>
-                            <label><i class="fa-solid fa-lock"></i> University name</label>
+                        <div class="input-field dropdown">
+                            <input type="text" placeholder="" name="University">
+                            <label><i class="fa-solid fa-lock"></i> University</label>
+                            <div class="dropdown-list" id="universityList">
+                                <p>ENSIA</p>
+                                <p>ESI</p>
+                                <p>ESTIN</p>
+                            </div>
                         </div>
                         <div class="checking">
                             <div class="input-field">
-                                <input type="password" placeholder="">
+                                <input type="password" placeholder="" name="Password">
                                 <label><i class="fa-solid fa-lock"></i> password</label>
                             </div>
                             <p>invalid password</p>

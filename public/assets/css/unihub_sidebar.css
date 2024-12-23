@@ -1,17 +1,20 @@
-
 .my-button:hover {
-  background-color: white;
-  opacity: 0.4;
+  background-color: var(--color-second) !important;
+  opacity: 0.8;
   color: var(--accent-clr);
   transform: scale(1.05);
-  transition: background-color 200ms ease, color 200ms ease, transform 200ms ease;
+  transition: background-color 300ms ease, color 200ms ease, transform 200ms ease;
 }
 #sidebar{
     max-height: 100vh !important;
     width: 250px;
     padding: 5px 1em;
-    background: linear-gradient(45deg, rgba(68, 63, 156, 0.3) 50%, #8C8C8C 330%);
-    border-right: 1px solid var(--line-clr);
+    /* background: linear-gradient(45deg, rgba(68, 63, 156, 0.3) 50%, #8C8C8C 330%); */
+    background: rgba(42, 42, 45, 0.4);  /* More transparent background */
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   
     position: sticky;
     top: 0;
@@ -49,8 +52,9 @@
       fill: var(--accent-clr);
     }
   }
-  #sidebar ul li:nth-child(4) button {
-    background-color: black;
+  #sidebar ul li:nth-child(3) button {
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(30px) saturate(180%);
     opacity: 0.4;
     pointer-events: none;
     tabindex: -1;
@@ -83,7 +87,9 @@
     flex-grow: 1;
   }
   #sidebar a:hover, #sidebar .dropdown-btn:hover{
-    background-color: var(--hover-clr);
+    background-color: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(30px) saturate(180%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
   #sidebar .sub-menu{
     display: grid;
@@ -105,8 +111,9 @@
   }
   #sidebar .sub-menu a{
     padding-left: 1.5em;
-    border: 2px solid rgba(72, 61, 139, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.08);
     font-size: 14px;
+    cursor: pointer;
   }
   #toggle-btn{
     margin-left: auto;
@@ -122,18 +129,18 @@
   }
   #toggle-btn:hover{
     transform: scale(1.1);
-    background-color: black;
+    background-color: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(30px) saturate(180%);
     opacity: 0.6;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
   }
-
-
 
   @media (max-width : 800px) {
     #sidebar{
       height: 60px;
       width: 100%;
       border-right: none;
-      border-top: 1px solid var(--line-clr);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       padding: 0;
       position: fixed;
       top: unset;
@@ -170,8 +177,10 @@
         box-sizing: border-box;
         height: 60px;
         width: 100%;
-        background-color: var(--hover-clr);
-        border-top: 1px solid var(--line-clr);
+        background-color: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(30px) saturate(180%);
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.4);
         display: flex;
         justify-content: center;
   
@@ -190,5 +199,15 @@
       }
     }
   } 
-  
-  
+
+  .visible {
+    display: flex;
+  }
+  .hide {
+    display: none;
+  }
+  .selected-button {
+    background-color: rgba(140, 140, 140, 0.3);
+    backdrop-filter: blur(30px) saturate(180%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }

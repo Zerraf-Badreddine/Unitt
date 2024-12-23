@@ -418,11 +418,11 @@ align-items: center;
 
 
 @media (max-width: 650px) {
-  .form-container {
+  .file-form-container {
     width: 289px;
     height: 420px;
   }
-  .form-container .header {
+  .file-form-container .header {
     width: 248px;
         gap: 29px;
         padding-right: 3px;
@@ -497,7 +497,7 @@ height: 8px;
   width: 74px;
 height: 8px;
 }
-.button {
+.last-button {
   bottom: -260px;
 }
 }
