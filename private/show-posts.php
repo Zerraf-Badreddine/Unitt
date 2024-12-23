@@ -9,7 +9,8 @@ $query =
         p.UploadTime AS post_upload_time,
         p.VoteCount AS post_vote_count,
         GROUP_CONCAT(t.Name SEPARATOR ', ') AS tags,
-        CONCAT(u.fname, ' ', u.lname) AS post_owner
+        CONCAT(u.fname, ' ', u.lname) AS post_owner,
+        u.USERID AS userid
     FROM
         POST p
     LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
@@ -32,6 +33,7 @@ if ($result->num_rows > 0) {
         $vote_count = $row['post_vote_count'];
         $upload_time = $row['post_upload_time'];
         $post_owner = htmlspecialchars($row['post_owner']);
+        $post_owner_id = $row['userid'];
 
         // Fetch images separately using the post_id
         $image_query = "SELECT File FROM POST_IMAGE WHERE PostID = $post_id";
@@ -53,7 +55,7 @@ if ($result->num_rows > 0) {
             <div class="post-content image-post">
                 <div class="cont-usr-menu">
                     <div class="username" onmouseover="showCard(event)" onmouseout="hideCard()">
-                        <a href="../profile/Profile.php">' . $post_owner . '</a>
+                        <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
                     </div>
                     <div class="menu-wrapper">
                         <button class="three-dots-btn">•••</button>
