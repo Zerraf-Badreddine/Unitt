@@ -3,7 +3,9 @@ const username = document.getElementById("user-name");
 const eye = document.getElementById("eye");
 const reset = document.querySelector(".reset");
 const form = document.querySelector("form");
-const alert = document.querySelector(".alert");
+const jsAlert = document.getElementById("js-alert");
+const jsAlertMsg = document.getElementById("js-alert-msg");
+const phpAlert = document.getElementById("php-alert");
 
 // Display eye icon
 password.addEventListener("keyup", () => {
@@ -32,9 +34,16 @@ reset.addEventListener("click", () => {
 
 // Show alert
 function showAlert(message) {
-  alert.querySelector("span").textContent = message;
-  alert.classList.add("show");
-  setTimeout(() => alert.classList.remove("show"), 2000);
+  jsAlertMsg.textContent = message;
+  jsAlert.classList.add("show");
+  setTimeout(() => jsAlert.classList.remove("show"), 2000);
+}
+
+// hide php alert after 2 sec
+if (phpAlert.classList.contains("show")) {
+  setTimeout(() => {
+    phpAlert.classList.remove("show");
+  }, 2000);
 }
 
 // Input validation functions
@@ -43,7 +52,7 @@ function isEmpty(input) {
 }
 
 function usernameValidation() {
-  const usernamePattern = /^[a-zA-Z0-9]{5,12}$/;
+  const usernamePattern = /^[a-zA-Z0-9]{5,20}$/;
   return usernamePattern.test(username.value.trim());
 }
 
