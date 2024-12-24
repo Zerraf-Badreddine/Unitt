@@ -1,3 +1,84 @@
+<?php
+require "../assets/db_cofiguration.php";
+session_start();
+$UserInfo = array(
+    "FNAME" => NULL,
+    "LNAME" => NULL,
+    "CONTACT_EMAIL" => NULL,
+    "PHONE_NUM" => NULL,
+    "USER_ROLE" => NULL,
+    "PROFILE_PIC" => NULL,
+    "UNIVERSITY_NAME" => NULL,
+    "FACEBOOKLINK" => NULL,
+    "INSTAGRAMLINK" => NULL,
+    "GITHUBLINK" => NULL,
+    "LINKEDINLINK" => NULL,
+    "OTHERLINK" => NULL);
+
+if(!isset($_GET["userid"])){
+    header("Location: ../index.php");
+    exit;
+}
+else{
+    $isOwner = false;
+    if(isset($_SESSION["USERID"])){
+        if($_SESSION["USERID"] == $_GET["userid"]){
+            $isOwner = true;    
+        }
+    }
+        $stmtUser = $conn->prepare("SELECT * FROM USER WHERE USERID = ?");
+        $stmtUser->bind_param("i", $_GET["userid"]);
+        $stmtUser->execute();
+        $resultUser = $stmtUser->get_result();
+        if($resultUser->num_rows == 1){
+            $row = $resultUser->fetch_assoc();
+            $UserInfo["USERID"] = $row["USERID"];
+            $UserInfo["FNAME"] = $row["FNAME"];
+            $UserInfo["LNAME"] = $row["LNAME"];
+            $UserInfo["USER_ROLE"] = $row["USER_ROLE"];
+            $UserInfo["BIO"] = $row["BIO"];
+            // set university name
+            $stmtUni = $conn->prepare("SELECT UNIVERSITY_NAME FROM UNIVERSITY WHERE UNIVERSITY_ID = ?");
+            $stmtUni->bind_param("s", $row["UNIVERSITY_ID"]);
+            $stmtUni->execute();
+            $resultUni = $stmtUni->get_result();
+            $rowUni = $resultUni->fetch_assoc();
+
+            $UserInfo["UNIVERSITY_NAME"] = $rowUni["UNIVERSITY_NAME"];
+            $UserInfo["CONTACT_EMAIL"] = $row["CONTACT_EMAIL"];
+            $UserInfo["PHONE_NUM"] = $row["PHONE_NUM"];
+            $UserInfo["PROFILE_PIC"] = $row["PROFILE_PIC"];
+            $profilePic = "data:image/jpeg;base64," . base64_encode($UserInfo["PROFILE_PIC"]);
+        
+            $userLinks = $conn->prepare("SELECT * FROM PROFILE_LINKS WHERE USER_ID = ?");
+            $userLinks->bind_param("i", $_GET["userid"]);
+            $userLinks->execute();
+            $resultLINKS = $userLinks->get_result();
+            // Iterate over the result to set the profile links
+            while ($rowLink = $resultLINKS->fetch_assoc()) {
+                switch ($rowLink["LINK_TYPE"]) {
+                    case "facebook":
+                        $UserInfo["FACEBOOKLINK"] = $rowLink["LINK"];
+                        break;
+                    case "instagram":
+                        $UserInfo["INSTAGRAMLINK"] = $rowLink["LINK"];
+                        break;
+                    case "github":
+                        $UserInfo["GITHUBLINK"] = $rowLink["LINK"];
+                        break;
+                    case "linkedIn":
+                        $UserInfo["LINKEDINLINK"] = $rowLink["LINK"];
+                        break;
+                    case "other":
+                        $UserInfo["OTHERLINK"] = $rowLink["LINK"];
+                        break;
+                }
+            }
+        }
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,8 +94,6 @@
     <link rel="stylesheet" href="../assets/css/general-homepage.css">
     <link rel="stylesheet" href="../assets/css/user_post.css">
     <link rel="stylesheet" href="../assets/css/footer.css">
-
-
     <script defer src="https://kit.fontawesome.com/9d55e2c040.js" crossorigin="anonymous"></script>
 </head>
 
@@ -24,40 +103,89 @@
     </header>
     <div class="container">
         <div class="profile-info">
-            <img src="../assets/img/profilePic.jfif" alt="profile-pic" id="profile-pic" />
+            <img src="<?php echo $profilePic; ?>" alt="profile-pic" id="profile-pic" />
             <div class="info-section">
                 <div class="user-name">
-                    Kerai Yassine
-                    <a href="editProfile.php">
-                        <i class="fa-solid fa-pen-to-square"></i></a>
+                    <div class="name-container">
+                        <?php echo $UserInfo["FNAME"] . " " . $UserInfo["LNAME"]?>
+                        <?php if($isOwner){ ?>
+                        <a href="editProfile.php<?php echo "?userid=" . $UserInfo["USERID"] ?>">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                        </a>
+                        <?php }else{?>
+                        <div class="menu-wrapper">
+                            <i class="fa-solid fa-ellipsis-vertical three-dots-btn"></i>
+                            <div class="menu-popup">
+                                <button class="menu-item"><i class="fa-solid fa-triangle-exclamation"></i>
+                                    Report</button>
+                                <button class="menu-item"><i class="fa-solid fa-link"></i> Share</button>
+                            </div>
+                        </div>
+                        <?php }?>
+                    </div>
+                    <div class="role">(<?php echo $UserInfo["USER_ROLE"]?>)</div>
                 </div>
                 <p class="bio">
-                    Lorem ipsum dolor sit amet consectetur, adipisicing elit. Expedita
-                    obcaecati laudantium nam, ad temporibus illum, veritatis non
-                    inventore voluptates itaque minima blanditiis.
+                    <?php echo isset($UserInfo["BIO"])?  $UserInfo["BIO"] : ""?>
                 </p>
                 <div class="lib title">
-                    <a href="library/library.php">
-                        <i class="fa-solid fa-book-open"></i> My library
+                    <a href="library/library.php<?php echo "?userid=" . $UserInfo["USERID"] ?>">
+                        <i class="fa-solid fa-book-open"></i> <?php echo $isOwner? "My" : ""?> Library
                     </a>
                 </div>
+                <?php if(isset($UserInfo["FACEBOOKLINK"]) || isset($UserInfo["INSTAGRAMLINK"])  || isset($UserInfo["LINKEDINLINK"])  || isset( $UserInfo["GITHUBLINK"])  || isset($UserInfo["OTHERLINK"])){ ?>
                 <div class="title">Links:</div>
+                <?php }?>
                 <ul class="ul-style">
-                    <li><i class="fa-brands fa-facebook"></i>Facebook</li>
-                    <li><i class="fa-brands fa-instagram"></i>Instagram</li>
-                    <li><i class="fa-brands fa-github"></i>Github</li>
-                    <li><i class="fa-brands fa-linkedin"></i>LinkedIn</li>
-                    <li><i class="fa-solid fa-link"></i>Other link</li>
-                    <li><i class="fa-solid fa-link"></i>Other link</li>
+                    <?php if(isset($UserInfo["FACEBOOKLINK"])){ ?>
+                    <li><a href="<?php echo $UserInfo["FACEBOOKLINK"]?>" target="_blank"> <i
+                                class="fa-brands fa-facebook"></i>Facebook</a>
+                    </li>
+                    <?php }?>
+                    <?php if(isset($UserInfo["INSTAGRAMLINK"])){ ?>
+                    <li><a href="<?php echo $UserInfo["INSTAGRAMLINK"]?>" target="_blank"> <i
+                                class="fa-brands fa-instagram"></i>Instagram</a>
+                    </li>
+                    <?php }?>
+                    <?php if(isset($UserInfo["LINKEDINLINK"])){ ?>
+                    <li><a href="<?php echo $UserInfo["LINKEDINLINK"]?>" target="_blank"> <i
+                                class="fa-brands fa-linkedin"></i>linkedIn</a>
+                    </li>
+                    <?php }?>
+                    <?php if(isset($UserInfo["GITHUBLINK"])){ ?>
+                    <li><a href="<?php echo $UserInfo["GITHUBLINK"]?>" target="_blank"> <i
+                                class="fa-brands fa-github"></i>GitHub</a>
+                    </li>
+                    <?php }?>
+                    <?php if(isset($UserInfo["OTHERLINK"])){ ?>
+                    <li><a href="<?php echo $UserInfo["OTHERLINK"]?>" target="_blank"> <i
+                                class="fa-solid fa-link"></i></i>Other</a>
+                    </li>
+                    <?php }?>
                 </ul>
+                <?php if(isset($UserInfo["PHONE_NUM"]) || isset($UserInfo["CONTACT_EMAIL"])){ ?>
                 <div class="title">Contact:</div>
+                <?php }?>
                 <ul class="ul-style">
-                    <li><i class="fa-solid fa-phone"></i>0558904463</li>
-                    <li><i class="fa-regular fa-envelope"></i>testemail@gmail.com</li>
+                    <?php if(isset($UserInfo["PHONE_NUM"])){ ?>
+                    <li> <i class="fa-solid fa-phone"></i></i><?php echo $UserInfo["PHONE_NUM"]?>
+                    </li>
+                    <?php }?>
+                    <?php if(isset($UserInfo["CONTACT_EMAIL"])){ ?>
+                    <li> <i class="fa-regular fa-envelope"></i></i><?php echo $UserInfo["CONTACT_EMAIL"]?>
+                    </li>
+                    <?php }?>
                 </ul>
                 <div class="title">University:</div>
-                <div class="Uni-name"><i class="fa-solid fa-school"></i>Ensia</div>
+                <div class="Uni-name"><i class="fa-solid fa-school"></i><?php echo $UserInfo["UNIVERSITY_NAME"]?></div>
             </div>
+            <?php if ($isOwner) { ?>
+            <div class="log-out title">
+                <a href="logout.php">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
+                </a>
+            </div>
+            <?php } ?>
         </div>
         <div class="activity">
             <div class="feed-container">

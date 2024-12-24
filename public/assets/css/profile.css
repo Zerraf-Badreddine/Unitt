@@ -30,6 +30,7 @@
 .info-section {
     transform: translateY(-90px);
     color: var(--color-white);
+    width: 100%;
 }
 
 .user-name {
@@ -37,17 +38,25 @@
     font-weight: bold;
 }
 
-.user-name i {
+.menu-wrapper i {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--secondary-text);
+    text-decoration: none;
+}
+
+.user-name i,
+.menu-wrapper i {
     margin-left: 5px;
     cursor: pointer;
 }
 
-.user-name i:hover {
+.user-name i:hover,
+.menu-wrapper {
     color: var(--color-white);
 }
 
-.user-name::after {
-    content: "(Student)";
+.role {
     display: block;
     font-size: 23px;
 }
@@ -375,4 +384,38 @@ ul li i,
     margin: 0 10px;
     color: var(--color-white);
     font-size: 16px;
+}
+
+.log-out {
+    transition: 0.3s;
+}
+
+.log-out:hover {
+    color: var(--color-danger);
+}
+
+.name-container {
+    display: flex;
+    justify-content: space-between;
+}
+
+.menu-wrapper a {
+    color: var(--color-white);
+    font-size: 14px;
+    font-weight: normal;
+}
+
+.name-container .menu-popup {
+    background-color: var(--color-background) !important;
+    top: 100% !important;
+}
+
+.menu-item {
+    display: flex !important;
+    padding-left: 5px !important;
+}
+
+.menu-item i {
+    font-size: 14px !important;
+    margin-right: 6px;
 }

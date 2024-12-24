@@ -78,6 +78,8 @@ if(isValidUser() && $conn){
     $University = $_POST["University"];
     $Password = password_hash($_POST["Password"], PASSWORD_DEFAULT); // Hash the password
     $userType = strtolower($_POST["userType"]);
+    $defaultPic = file_get_contents("../assets/img/default_user.jpg"); // Read the default image as binary data
+
 
     // Get the university ID
     $stmtUni = $conn->prepare("SELECT UNIVERSITY_ID FROM UNIVERSITY WHERE UNIVERSITY_NAME = ?");
@@ -99,9 +101,11 @@ if(isValidUser() && $conn){
     } 
 
     // Insert the new user into the USER table using prepare and bind to avoid sql injection
-    $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE) 
-    VALUES (?, ?, ?, ?, ?, ?, ?)");
-    $stmt->bind_param("isssiss", $newUserId, $FName, $LName, $email, $universID, $Password, $userType);
+    $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE , JOIN_DATE , PROFILE_PIC) 
+    VALUES (?, ?, ?, ?, ?, ?, ? , ? , ?)");
+    $stmt->bind_param("isssisssb", $newUserId, $FName, $LName, $email, $universID, $Password, $userType , date("Y-m-d") , $defaultPic);
+   // Send binary data for the PROFILE_PIC column
+   $stmt->send_long_data(8, $defaultPic); // 8 is the index of PROFILE_PIC in the bind_param call
 
     //store the user information in the session variable
     $_SESSION["USERID"] = $newUserId;
