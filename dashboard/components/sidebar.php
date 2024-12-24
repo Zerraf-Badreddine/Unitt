@@ -2,8 +2,8 @@
     <div class="profile">
         <img src="https://placehold.co/40x40" alt="profile picture">
         <div>
-            <div class="name">Akram Belbakhouche</div>
-            <div class="role">Admin</div>
+            <div class="name"><?= htmlspecialchars($username); ?></div>
+            <div class="role"><?= htmlspecialchars($role); ?></div>
         </div>
     </div>
 
@@ -46,12 +46,12 @@
         </li>
     </ul>
 
-    <div class="footer">
-        <a class="logout" href="../index.php">
-            <i class="fas fa-sign-out-alt"></i>
+    <form action="../logout.php" method="POST" class="footer">
+        <button type="submit" id="logout" class="logout">
+            <i class="fa-solid fa-sign-out-alt"></i>
             <span>Logout</span>
-        </a>
-    </div>
+        </button>
+    </form>
 
     <button class="toggle-btn" id="toggle-sidebar">
         <i class="fas fa-chevron-left"></i>
