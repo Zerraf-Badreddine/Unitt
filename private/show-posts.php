@@ -123,7 +123,7 @@ if ($result->num_rows > 0) {
 
         echo '<p class="post-desc">' . $post_desc . '</p>';
         if (!empty($post_link)) {
-            echo '<p class="post-link"><a href="' . $post_link . '" target="_blank">' . $post_link . '</a></p>';
+            echo '<p class="post-link"><a class="link-in-post" href="' . $post_link . '" target="_blank">' . $post_link . '</a></p>';
         }
 
         echo '</a></div>';

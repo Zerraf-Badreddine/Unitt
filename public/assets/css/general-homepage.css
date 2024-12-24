@@ -73,3 +73,13 @@
 .regular-menu .filter-btn {
   margin: 2px;
 }
+
+.link-in-post{
+  color: var(--color-blue);
+  transition: .2s;
+}
+
+.link-in-post:hover{
+  color: var(--color-blue-hover);
+  transition: .2s;
+}
