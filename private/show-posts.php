@@ -35,6 +35,7 @@ ORDER BY
 
 
 
+
 $result = $conn->query($query);
 
 if ($result->num_rows > 0) {
@@ -84,7 +85,6 @@ if ($result->num_rows > 0) {
                     <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
                 </div>
                 <div class="user-card" id="user-card-' . $post_owner_id . '" style="display: none;">
-                    <img id="profile-picture" src="../assets/img/default_user.jpg" alt="Profile Picture" class="profile-picture">
                     <div class="user-details">
                         <p id="user-name_hover" class="user-name_hover">' . $post_owner . '</p>
                         <p id="user-school" class="user-school">' . $university_name . '</p>

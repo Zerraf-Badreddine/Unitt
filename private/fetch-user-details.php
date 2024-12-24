@@ -9,7 +9,6 @@ if (!empty($userId)) {
         SELECT 
             CONCAT(u.fname, ' ', u.lname) AS name,
             u.Bio AS bio,
-            u.ProfilePicture AS profile_picture,
             univ.Name AS university_name
         FROM 
             USER u
@@ -30,9 +29,10 @@ if (!empty($userId)) {
             'success' => true,
             'name' => $user['name'],
             'university' => $user['university_name'] ?? 'Not specified',
-            'bio' => $user['bio'] ?? 'No bio available',
-            'profile_picture' => $user['profile_picture'],
+            'bio' => $user['bio'] ?? 'No bio available'
         ]);
+
+
     } else {
         echo json_encode(['success' => false, 'message' => 'User not found']);
     }
