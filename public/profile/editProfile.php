@@ -15,18 +15,13 @@ $UserInfo = array(
     "LINKEDINLINK" => NULL,
     "OTHERLINK" => NULL);
 
-if(!isset($_GET["userid"] , $_SESSION["USERID"]) ){
+if(!isset($_SESSION["USERID"]) ){
     header("Location: ../index.php");
     exit;
 }
 else{
-
-        if($_SESSION["USERID"] != $_GET["userid"]){
-            header("Location: ../index.php");
-            exit;
-        }
         $stmtUser = $conn->prepare("SELECT * FROM USER WHERE USERID = ?");
-        $stmtUser->bind_param("i", $_GET["userid"]);
+        $stmtUser->bind_param("i", $_SESSION["USERID"]);
         $stmtUser->execute();
         $resultUser = $stmtUser->get_result();
         if($resultUser->num_rows == 1){
@@ -50,7 +45,7 @@ else{
             $profilePic = "data:image/jpeg;base64," . base64_encode($UserInfo["PROFILE_PIC"]);
         
             $userLinks = $conn->prepare("SELECT * FROM PROFILE_LINKS WHERE USER_ID = ?");
-            $userLinks->bind_param("i", $_GET["userid"]);
+            $userLinks->bind_param("i", $_SESSION["USERID"]);
             $userLinks->execute();
             $resultLINKS = $userLinks->get_result();
             // Iterate over the result to set the profile links
@@ -76,6 +71,105 @@ else{
         }
 }
 
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    // Retrieving form data
+    $FNAME = $_POST["FNAME"] ?? null;
+    $LNAME = $_POST["LNAME"] ?? null;
+    $ContactEmail = $_POST["ContactEmail"] ?? null;
+    $Phon_Num = $_POST["Phon_Num"] ?? null;
+    $links = [
+        "facebook" => $_POST["facebook"] ?? null,
+        "instagram" => $_POST["instagram"] ?? null,
+        "github" => $_POST["github"] ?? null,
+        "linkedin" => $_POST["linkedin"] ?? null,
+        "other" => $_POST["other"] ?? null,
+    ];
+    $BIO = $_POST["BIO"] ?? null;
+
+    // Handling profile picture
+    if (isset($_FILES["PICTURE"]) && $_FILES["PICTURE"]["error"] === 0) {
+        // Get uploaded file details
+        $fileTmpName = $_FILES["PICTURE"]["tmp_name"];
+        $fileContent = file_get_contents($fileTmpName);
+    } else {
+        $fileContent = null; // Default to null if no file is uploaded
+    }
+
+    // Validate mandatory fields
+    if (empty($FNAME) || empty($LNAME)) {
+        header("Location: ../index.php"); // Redirect if required fields are missing
+        exit;
+    }
+
+    // Update user data
+    $stmtUpdate = $conn->prepare("
+        UPDATE USER
+        SET FNAME = ?, LNAME = ?, PHONE_NUM = ? , CONTACT_EMAIL = ? , BIO = ?
+        WHERE USERID = ?
+    ");
+    $stmtUpdate->bind_param(
+        "ssissi",
+        $FNAME,
+        $LNAME,
+        $Phon_Num,
+        $ContactEmail,
+        $BIO,
+        $_SESSION["USERID"]
+    );
+    $stmtUpdate->execute();
+    
+    if(isset($fileContent)){
+        // Update profile picture
+        $stmtUpdatePic = $conn->prepare("
+            UPDATE USER
+            SET PROFILE_PIC = ?
+            WHERE USERID = ?
+        ");
+        $stmtUpdatePic->bind_param(
+            "bi",
+            $fileContent,
+            $_SESSION["USERID"]
+        );
+        // Send binary data for the PROFILE_PIC column
+        $stmtUpdatePic->send_long_data(0, $fileContent);
+        $stmtUpdatePic->execute();
+    }
+
+    // Update or insert links in PROFILE_LINKS table
+    foreach ($links as $type => $link) {
+        if (!empty($link)) {
+            // Check if the link type already exists for the user
+            $stmtCheckLink = $conn->prepare("
+                SELECT LINK_ID FROM PROFILE_LINKS WHERE USER_ID = ? AND LINK_TYPE = ?
+            ");
+            $stmtCheckLink->bind_param("is", $_SESSION["USERID"] , $type);
+            $stmtCheckLink->execute();
+            $result = $stmtCheckLink->get_result();
+
+            if ($result->num_rows > 0) {
+                // Update existing link
+                $stmtUpdateLink = $conn->prepare("
+                    UPDATE PROFILE_LINKS SET LINK = ? WHERE USER_ID = ? AND LINK_TYPE = ?
+                ");
+                $stmtUpdateLink->bind_param("sis", $link, $_SESSION["USERID"], $type);
+                $stmtUpdateLink->execute();
+            } else {
+                // Insert new link
+                $stmtInsertLink = $conn->prepare("
+                    INSERT INTO PROFILE_LINKS (USER_ID, LINK, LINK_TYPE) VALUES (?, ?, ?)
+                ");
+                $stmtInsertLink->bind_param("iss", $_SESSION["USERID"], $link, $type);
+                $stmtInsertLink->execute();
+            }
+        }
+    }
+
+    // Redirect to profile page or display success message
+    header("Location: profile.php?userid=" . $_SESSION["USERID"]);
+    exit;
+}
+
+
 ?>
 
 <!DOCTYPE html>
@@ -97,9 +191,9 @@ else{
         <?php include '../components/navbar.php'?>
     </header>
     <div class="container">
-        <form action="">
+        <form action="" method="POST" enctype="multipart/form-data">
             <div class="pic">
-                <input type="file" id="changePic" />
+                <input type="file" id="changePic" name="PICTURE" />
 
                 <div class="pic-container">
                     <img src="<?php echo $profilePic; ?>" alt="profile-pic" id="profile-pic" />
@@ -111,7 +205,8 @@ else{
                     <div>
                         <div class="checking">
                             <div class="input-field">
-                                <input type="text" id="FName" value="<?php echo $UserInfo["FNAME"]?>" placeholder="" />
+                                <input type="text" id="FNAME" name="FNAME" value="<?php echo $UserInfo["FNAME"]?>"
+                                    placeholder="" />
                                 <label>First Name</label>
                             </div>
                             <p class="error-message">Invalid first name</p>
@@ -120,14 +215,15 @@ else{
                     <div>
                         <div class="checking">
                             <div class="input-field">
-                                <input type="text" id="LName" value="<?php echo $UserInfo["LNAME"]?>" placeholder="" />
+                                <input type="text" id="LNAME" name="LNAME" value="<?php echo $UserInfo["LNAME"]?>"
+                                    placeholder="" />
                                 <label>Last Name</label>
                             </div>
                             <p class="error-message">Invalid last name</p>
                         </div>
                     </div>
                 </div>
-                <textarea name="bio" id="bio"
+                <textarea name="BIO" id="bio"
                     maxlength="500"><?php echo isset($UserInfo["BIO"])? $UserInfo["BIO"] : ""?></textarea>
                 <div class="char-counter">500 characters remaining</div>
 
@@ -151,7 +247,7 @@ else{
                     </div>
                     <div class="checking">
                         <div class="input-field">
-                            <input type="url" name="Github" placeholder=""
+                            <input type="url" name="github" placeholder=""
                                 value="<?php echo isset($UserInfo["GITHUBLINK"]) ? $UserInfo["GITHUBLINK"] : ""?>" />
                             <label><i class="fa-brands fa-github"></i><span>Github</span></label>
                         </div>
@@ -159,7 +255,7 @@ else{
                     </div>
                     <div class="checking">
                         <div class="input-field">
-                            <input type="url" name="LinkedIn" placeholder=""
+                            <input type="url" name="linkedin" placeholder=""
                                 value="<?php echo isset($UserInfo["LINKEDINLINK"]) ? $UserInfo["FACEBOOKLINK"] : ""?>" />
                             <label><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></label>
                         </div>
@@ -167,7 +263,7 @@ else{
                     </div>
                     <div class="checking">
                         <div class="input-field">
-                            <input type="url" name="Other" placeholder=""
+                            <input type="url" name="other" placeholder=""
                                 value="<?php echo isset($UserInfo["OTHERLINK"]) ? $UserInfo["OTHERLINK"] : ""?>" />
                             <label><i class="fa-solid fa-link"></i><span>Other</span></label>
                         </div>
@@ -179,7 +275,7 @@ else{
                 <div class="contact">
                     <div class="checking">
                         <div class="input-field">
-                            <input type="email" name="email" placeholder=""
+                            <input type="email" name="ContactEmail" placeholder=""
                                 value="<?php echo isset($UserInfo["CONTACT_EMAIL"]) ? $UserInfo["CONTACT_EMAIL"] : ""?>" />
                             <label><i class="fa-solid fa-envelope"></i><span>Email</span></label>
                         </div>
@@ -187,7 +283,7 @@ else{
                     </div>
                     <div class="checking">
                         <div class="input-field">
-                            <input type="number" name="phoneNumber" placeholder=""
+                            <input type="number" name="phoneNumber" placeholder="" name="Phon_Num"
                                 value="<?php echo isset($UserInfo["PHONE_NUM"]) ? $UserInfo["PHONE_NUM"] : ""?>" />
                             <label><i class="fa-solid fa-phone"></i><span>Phone Number</span></label>
                         </div>
@@ -196,7 +292,8 @@ else{
                 </div>
 
                 <div class="buttons">
-                    <a href="profile.php"><input type="button" value="cancel" /></a>
+                    <a href="profile.php<?php echo "?userid=" . $UserInfo["USERID"]?>"><input type="button"
+                            value="cancel" /></a>
                     <input type="submit" name="save" value="Save" />
                 </div>
             </div>

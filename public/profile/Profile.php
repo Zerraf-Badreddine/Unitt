@@ -133,7 +133,7 @@ else{
                         <i class="fa-solid fa-book-open"></i> <?php echo $isOwner? "My" : ""?> Library
                     </a>
                 </div>
-                <?php if(isset($UserInfo["FACEBOOKLINK"] , $UserInfo["INSTAGRAMLINK"] ,$UserInfo["LINKEDINLINK"] , $UserInfo["GITHUBLINK"] , $UserInfo["OTHERLINK"])){ ?>
+                <?php if(isset($UserInfo["FACEBOOKLINK"]) || isset($UserInfo["INSTAGRAMLINK"])  || isset($UserInfo["LINKEDINLINK"])  || isset( $UserInfo["GITHUBLINK"])  || isset($UserInfo["OTHERLINK"])){ ?>
                 <div class="title">Links:</div>
                 <?php }?>
                 <ul class="ul-style">
@@ -159,11 +159,11 @@ else{
                     <?php }?>
                     <?php if(isset($UserInfo["OTHERLINK"])){ ?>
                     <li><a href="<?php echo $UserInfo["OTHERLINK"]?>" target="_blank"> <i
-                                class="fa-solid fa-link"></i></i>Facebook</a>
+                                class="fa-solid fa-link"></i></i>Other</a>
                     </li>
                     <?php }?>
                 </ul>
-                <?php if(isset($UserInfo["PHONE_NUM"] , $UserInfo["CONTACT_EMAIL"])){ ?>
+                <?php if(isset($UserInfo["PHONE_NUM"]) || isset($UserInfo["CONTACT_EMAIL"])){ ?>
                 <div class="title">Contact:</div>
                 <?php }?>
                 <ul class="ul-style">
@@ -179,13 +179,13 @@ else{
                 <div class="title">University:</div>
                 <div class="Uni-name"><i class="fa-solid fa-school"></i><?php echo $UserInfo["UNIVERSITY_NAME"]?></div>
             </div>
-            <?php if($isOwner){ ?>
+            <?php if ($isOwner) { ?>
             <div class="log-out title">
-                <a href="../index.php">
+                <a href="logout.php">
                     <i class="fa-solid fa-arrow-right-from-bracket"></i> Log out
                 </a>
             </div>
-            <?php }?>
+            <?php } ?>
         </div>
         <div class="activity">
             <div class="feed-container">
