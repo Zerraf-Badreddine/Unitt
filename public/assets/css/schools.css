@@ -126,7 +126,7 @@ p {
   font-family: var(--font-title);
   color: var(--black);
   cursor: pointer;
-  transition: background-color 300ms ease, transform 100ms ease;
+  transition: background-color 200ms ease, transform 100ms ease;
 }
 
 /* Button focus effect */
@@ -145,44 +145,44 @@ p {
 .card__button:hover {
   background-color: var(--color-second);
   background-color: hsl(210, 100%, 60%); /* Hover color for emphasis */
-  transition: background-color 300ms ease, transform 200ms ease-in-out;
+  transition: background-color 200ms ease, transform 200ms ease-in-out;
 }
 
 @media (any-hover: hover) and (any-pointer: fine) {
   .card__content {
     transform: translateY(62%);
-    transition: transform 300ms ease-out;
-    transition-delay: 300ms;
+    transition: transform 200ms ease-out;
+    transition-delay: 200ms;
   }
 
   .card__title::after {
     opacity: 0;
     transform: scaleX(0);
-    transition: opacity 700ms ease-in, transform 300ms ease-out;
-    transition-delay: 300ms;
+    transition: opacity 500ms ease-in, transform 200ms ease-out;
+    transition-delay: 200ms;
     transform-origin: right;
   }
 
   .card__background {
-    transition: transform 300ms ease-in;
+    transition: transform 200ms ease-in;
   }
 
   .card__content--container > :not(.card__title),
   .card__button {
     opacity: 0;
-    transition: transform 300ms ease-out, opacity 300ms ease-out;
+    transition: transform 200ms ease-out, opacity 200ms ease-out;
   }
 
   .university-card:hover,
   .university-card:focus-within {
     transform: scale(1.05);
-    transition: transform 300ms ease-in;
+    transition: transform 200ms ease-in;
   }
 
   .university-card:hover .card__content,
   .university-card:focus-within .card__content {
     transform: translateY(0);
-    transition: transform 300ms ease-in;
+    transition: transform 200ms ease-in;
   }
 
   .university-card:focus-within .card__content {
@@ -199,8 +199,8 @@ p {
   .university-card:focus-within .card__content--container > :not(.card__title),
   .university-card:focus-within .card__button {
     opacity: 1;
-    transition: opacity 300ms ease-in;
-    transition-delay: 700ms;
+    transition: opacity 200ms ease-in;
+    transition-delay: 500ms;
   }
 
   .university-card:hover .card__title::after,
@@ -208,7 +208,7 @@ p {
     opacity: 1;
     transform: scaleX(1);
     transform-origin: left;
-    transition: opacity 300ms ease-in, transform 300ms ease-in;
-    transition-delay: 300ms;
+    transition: opacity 200ms ease-in, transform 200ms ease-in;
+    transition-delay: 200ms;
   }
 }
