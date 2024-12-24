@@ -37,14 +37,14 @@
             <?php include '../components/sidebar.php'; ?>
 
         </div>
+        <div class="notifications-bar notifications-sidebar">
+            <?php include '../components/notifications.php'; ?>
+        </div>
         <div class="posts-section">
             <div class="feed-container" style="width: 100%;">
                 <?php include '../components/search-home.php'; ?>
                 <?php include '../../private/show-posts.php'; ?>
             </div>
-        </div>
-        <div class="notifications-bar notifications-sidebar">
-            <?php include '../components/notifications.php'; ?>
         </div>
         <?php include '../components/uni-noti-resp.php'; ?>
     </div>
