@@ -19,7 +19,7 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
       .then((response) => response.json())
       .then((data) => {
         if (data.success) {
-          voteCount = data.new_vote_count;
+          voteCount = data.new_vote_count; 
           voteCountDisplay.textContent = voteCount;
         }
       });

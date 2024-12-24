@@ -7,7 +7,6 @@ $query = "
         p.Title AS post_title,
         p.TextContent AS post_desc,
         p.UploadTime AS post_upload_time,
-        p.VoteCount AS post_vote_count,
         GROUP_CONCAT(t.Name SEPARATOR ', ') AS tags,
         CONCAT(u.fname, ' ', u.lname) AS post_owner,
         u.USERID AS userid,
@@ -36,7 +35,6 @@ if ($result->num_rows > 0) {
         $post_title = htmlspecialchars($row['post_title']);
         $post_desc = htmlspecialchars($row['post_desc']);
         $tags = htmlspecialchars($row['tags']);
-        $vote_count = $row['post_vote_count'];
         $upload_time = $row['post_upload_time'];
         $post_owner = htmlspecialchars($row['post_owner']);
         $post_owner_id = $row['userid'];
@@ -128,7 +126,7 @@ if ($result->num_rows > 0) {
         <div class="post-footer" style="display: flex; justify-content: space-between; align-items: center;">
             <div class="post-voting" style="display: flex; align-items: center;">
                 <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
-                <span class="vote-count">' . $vote_count . '</span>
+                <span class="vote-count">0</span>
                 <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
                 <button class="comment" onclick="togglePostCommentBox(this)"><i class="fa-solid fa-comment"></i></button>
             </div>

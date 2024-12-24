@@ -4,7 +4,6 @@ CREATE TABLE
         ID INT PRIMARY KEY AUTO_INCREMENT,
         Title VARCHAR(255) NOT NULL,
         TextContent TEXT,
-        VoteCount INT DEFAULT 0,
         UploadTime DATETIME NOT NULL,
         UpdateTime DATETIME,
         Owner INT NOT NULL,
@@ -73,6 +72,8 @@ CREATE TABLE
         Owner INT NOT NULL,
         FOREIGN KEY (Owner) REFERENCES USER (USERID) ON DELETE CASCADE
     );
+
+ALTER TABLE VOTE ADD UNIQUE INDEX unique_vote (VotedOnID, Owner);
 
 CREATE TABLE
     NOTIFICATIONS (

@@ -19,5 +19,3 @@ if (isset($_SESSION['USERID']) && isset($_GET['post_id'])) {
         echo json_encode(['user_vote' => null]);
     }
 }
-?>
-
