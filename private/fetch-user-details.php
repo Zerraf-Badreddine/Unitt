@@ -2,10 +2,9 @@
 session_start();
 include 'db_connection.php';
 
-$firstName = isset($_GET['fname']) ? $_GET['fname'] : '';
-$lastName = isset($_GET['lname']) ? $_GET['lname'] : '';
+$userId = isset($_GET['userid']) ? $_GET['userid'] : '';
 
-if (!empty($firstName) && !empty($lastName)) {
+if (!empty($userId)) {
     $query = "
         SELECT 
             CONCAT(u.fname, ' ', u.lname) AS name,
@@ -17,11 +16,11 @@ if (!empty($firstName) && !empty($lastName)) {
         LEFT JOIN 
             UNIVERSITY univ ON u.UniversityID = univ.ID
         WHERE 
-            u.fname = ? AND u.lname = ?
+            u.USERID = ?
     ";
 
     $stmt = $conn->prepare($query);
-    $stmt->bind_param("ss", $firstName, $lastName);
+    $stmt->bind_param("i", $userId);
     $stmt->execute();
     $result = $stmt->get_result();
 
@@ -40,7 +39,9 @@ if (!empty($firstName) && !empty($lastName)) {
 
     $stmt->close();
 } else {
-    echo json_encode(['success' => false, 'message' => 'Invalid user name']);
+    echo json_encode(['success' => false, 'message' => 'Invalid user ID']);
 }
 
 $conn->close();
+?>
+

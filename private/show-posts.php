@@ -44,6 +44,7 @@ if ($result->num_rows > 0) {
         $university_name = htmlspecialchars($row['university_name']);
         $post_link = $row['post_link'];
         $formatted_time = date('F j, Y, g:i a', strtotime($upload_time));
+
         $image_query = "SELECT File FROM POST_IMAGE WHERE PostID = $post_id";
         $image_result = $conn->query($image_query);
         $images = [];
@@ -55,195 +56,86 @@ if ($result->num_rows > 0) {
 
         echo '<div class="post" data-post-id="' . $post_id . '">';
 
-        if (!empty($images) && !empty($post_link)) {
-            echo '
-            <div class="post-content image-link-post">
-                <div class="cont-usr-menu">
-                    <div class="username" data-user-name="' . $post_owner . '" onmouseover="showCard(event)" onmouseout="hideCard()">
-                        <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
-                    </div>
-
-                    <div id="user-card" class="user-card" style="display: none;">
-                        <img id="profile-picture" src="../assets/img/default_user.jpg" alt="Profile Picture" class="profile-picture">
-                        <div class="user-details">
-                            <p id="user-name_hover" class="user-name_hover">' . $post_owner . '</p>
-                            <p id="user-school" class="user-school">' . $university_name . '</p>
-                            <p id="user-bio" class="user-bio">' . $user_bio . '</p>
-                        </div>
-                    </div>
-                    <div class="menu-wrapper">
-                        <button class="three-dots-btn">•••</button>
-                        <div class="menu-popup">
-                            <button class="menu-item">Report</button>
-                        </div>
-                    </div>
-                </div>
-                <a href="../homepage/text-post-ex.php?id=' . $post_id . '">
-                    <div class="post-header">
-                        <h2>' . $post_title . '</h2>
-                    </div>';
-            if (!empty($tags)) {
-                echo '
-                    <div class="filters">
-                        <p class="filter">' . $tags . '</p>
-                    </div>';
-            }
-            echo '
-                </a>
-                <div class="image-carousel">
-                    <div class="carousel-inner">';
-            foreach ($images as $image) {
-                $image_data = base64_encode($image);
-                echo '<img src="data:image/jpeg;base64,' . $image_data . '" alt="Post Image">';
-            }
-            echo '</div>';
-            if (count($images) > 1) {
-                echo '
-                        <button class="carousel-control prev">&#10094;</button>
-                        <button class="carousel-control next">&#10095;</button>';
-            }
-            echo '  </div>
-                    <p class="post-desc">' . $post_desc . '</p>
-                    <p class="post-link"><a href="' . $post_link . '" target="_blank">' . $post_link . '</a></p>
-            </div>';
-        } else if (!empty($images)) {
-            echo '
-            <div class="post-content image-post">
-                <div class="cont-usr-menu">
-                    <div class="username" data-user-name="' . $post_owner . '" onmouseover="showCard(event)" onmouseout="hideCard()">
-                        <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
-                    </div>
-
-                    <div id="user-card" class="user-card" style="display: none;">
-                        <img id="profile-picture" src="../assets/img/default_user.jpg" alt="Profile Picture" class="profile-picture">
-                        <div class="user-details">
-                            <p id="user-name_hover" class="user-name_hover">' . $post_owner . '</p>
-                            <p id="user-school" class="user-school">' . $university_name . '</p>
-                            <p id="user-bio" class="user-bio">' . $user_bio . '</p>
-                        </div>
-                    </div>
-                    <div class="menu-wrapper">
-                        <button class="three-dots-btn">•••</button>
-                        <div class="menu-popup">
-                            <button class="menu-item">Report</button>
-                        </div>
-                    </div>
-                </div>
-                <a href="../homepage/pic-post-ex.php?id=' . $post_id . '">
-                    <div class="post-header">
-                        <h2>' . $post_title . '</h2>
-                    </div>';
-            if (!empty($tags)) {
-                echo '
-                    <div class="filters">
-                        <p class="filter">' . $tags . '</p>
-                    </div>';
-            }
-            echo '
-                    <div class="image-carousel">
-                        <div class="carousel-inner">';
-            foreach ($images as $image) {
-                $image_data = base64_encode($image);
-                echo '<img src="data:image/jpeg;base64,' . $image_data . '" alt="Post Image">';
-            }
-            echo '</div>';
-            if (count($images) > 1) {
-                echo '
-                        <button class="carousel-control prev">&#10094;</button>
-                        <button class="carousel-control next">&#10095;</button>';
-            }
-            echo '  </div>
-                    <p class="post-desc">' . $post_desc . '</p>
-                </a>
-            </div>';
-        } else if (!empty($post_link)) {
-            echo '
-            <div class="post-content link-post">
-                <div class="cont-usr-menu">
-                    <div class="username" data-user-name="' . $post_owner . '" onmouseover="showCard(event)" onmouseout="hideCard()">
-                        <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
-                    </div>
-        
-                    <div id="user-card" class="user-card" style="display: none;">
-                        <img id="profile-picture" src="../assets/img/default_user.jpg" alt="Profile Picture" class="profile-picture">
-                        <div class="user-details">
-                            <p id="user-name_hover" class="user-name_hover">' . $post_owner . '</p>
-                            <p id="user-school" class="user-school">' . $university_name . '</p>
-                            <p id="user-bio" class="user-bio">' . $user_bio . '</p>
-                        </div>
-                    </div>
-                    <div class="menu-wrapper">
-                        <button class="three-dots-btn">•••</button>
-                        <div class="menu-popup">
-                            <button class="menu-item">Report</button>
-                        </div>
-                    </div>
-                </div>
-                <a href="../homepage/text-post-ex.php?id=' . $post_id . '">
-                    <div class="post-header">
-                        <h2>' . $post_title . '</h2>
-                    </div>';
-            if (!empty($tags)) {
-                echo '
-                    <div class="filters">
-                        <p class="filter">' . $tags . '</p>
-                    </div>';
-            }
-            echo '
-                    <p class="post-desc">' . $post_desc . '</p>
-                    <p class="post-link"><a href="' . $post_link . '" target="_blank">' . $post_link . '</a></p>
-            </div>';
+        $post_class = '';
+        $link_href = '';
+        if (!empty($images)) {
+            $post_class = 'image-post';
+            $link_href = '../homepage/pic-post-ex.php?id=' . $post_id;
+        } elseif (!empty($post_link)) {
+            $post_class = 'link-post';
+            $link_href = '../homepage/text-post-ex.php?id=' . $post_id;
         } else {
-            echo '
-            <div class="post-content text-post">
-                <div class="cont-usr-menu">
-                    <div class="username" data-user-name="' . $post_owner . '" onmouseover="showCard(event)" onmouseout="hideCard()">
-                        <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
-                    </div>
-
-                    <div id="user-card" class="user-card" style="display: none;">
-                        <img id="profile-picture" src="../assets/img/default_user.jpg" alt="Profile Picture" class="profile-picture">
-                        <div class="user-details">
-                            <p id="user-name_hover" class="user-name_hover">' . $post_owner . '</p>
-                            <p id="user-school" class="user-school">' . $university_name . '</p>
-                            <p id="user-bio" class="user-bio">' . $user_bio . '</p>
-                        </div>
-                    </div>
-                    <div class="menu-wrapper">
-                        <button class="three-dots-btn">•••</button>
-                        <div class="menu-popup">
-                            <button class="menu-item">Report</button>
-                        </div>
-                    </div>
-                </div>
-                <a href="../homepage/text-post-ex.php?id=' . $post_id . '">
-                    <div class="post-header">
-                        <h2>' . $post_title . '</h2>
-                    </div>';
-            if (!empty($tags)) {
-                echo '
-                    <div class="filters">
-                        <p class="filter">' . $tags . '</p>
-                    </div>';
-            }
-            echo '
-                    <p class="post-desc">' . $post_desc . '</p>
-                </a>
-            </div>';
+            $post_class = 'text-post';
+            $link_href = '../homepage/text-post-ex.php?id=' . $post_id;
         }
 
         echo '
-            <div class="post-footer" style="display: flex; justify-content: space-between; align-items: center;">
-                <div class="post-voting" style="display: flex; align-items: center;">
-                    <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
-                    <span class="vote-count">' . $vote_count . '</span>
-                    <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
-                    <button class="comment" onclick="togglePostCommentBox(this)"><i class="fa-solid fa-comment"></i></button>
+        <div class="post-content ' . $post_class . '">
+            <div class="cont-usr-menu">
+                <div class="username" data-user-id="' . $post_owner_id . '" onmouseover="showCard(event, this)" onmouseout="hideCard()">
+                    <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
                 </div>
-                <div class="post-date" style="font-size: 0.9em; color: gray;">
-                    ' . $formatted_time . '
+                <div class="user-card" id="user-card-' . $post_owner_id . '" style="display: none;">
+                    <img id="profile-picture" src="../assets/img/default_user.jpg" alt="Profile Picture" class="profile-picture">
+                    <div class="user-details">
+                        <p id="user-name_hover" class="user-name_hover">' . $post_owner . '</p>
+                        <p id="user-school" class="user-school">' . $university_name . '</p>
+                        <p id="user-bio" class="user-bio">' . $user_bio . '</p>
+                    </div>
                 </div>
+                <div class="menu-wrapper">
+                    <button class="three-dots-btn">•••</button>
+                    <div class="menu-popup">
+                        <button class="menu-item">Report</button>
+                    </div>
+                </div>
+            </div>';
+
+        echo '<a href="' . $link_href . '">
+            <div class="post-header">
+                <h2>' . $post_title . '</h2>
+            </div>';
+
+        if (!empty($tags)) {
+            echo '<div class="filters"><p class="filter">' . $tags . '</p></div>';
+        }
+
+        if (!empty($images)) {
+            echo '
+            <div class="image-carousel">
+                <div class="carousel-inner">';
+            foreach ($images as $image) {
+                $image_data = base64_encode($image);
+                echo '<img src="data:image/jpeg;base64,' . $image_data . '" alt="Post Image">';
+            }
+            echo '</div>';
+            if (count($images) > 1) {
+                echo '
+                    <button class="carousel-control prev">&#10094;</button>
+                    <button class="carousel-control next">&#10095;</button>';
+            }
+            echo '</div>';
+        }
+
+        echo '<p class="post-desc">' . $post_desc . '</p>';
+        if (!empty($post_link)) {
+            echo '<p class="post-link"><a href="' . $post_link . '" target="_blank">' . $post_link . '</a></p>';
+        }
+
+        echo '</a></div>';
+
+        echo '
+        <div class="post-footer" style="display: flex; justify-content: space-between; align-items: center;">
+            <div class="post-voting" style="display: flex; align-items: center;">
+                <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
+                <span class="vote-count">' . $vote_count . '</span>
+                <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
+                <button class="comment" onclick="togglePostCommentBox(this)"><i class="fa-solid fa-comment"></i></button>
             </div>
+            <div class="post-date" style="font-size: 0.9em; color: gray;">
+                ' . $formatted_time . '
+            </div>
+        </div>
         </div>';
     }
 } else {

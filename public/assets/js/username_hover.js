@@ -1,5 +1,4 @@
 const usernameDivs = document.querySelectorAll(".username");
-const userCard = document.getElementById("user-card");
 
 usernameDivs.forEach((usernameDiv) => {
   usernameDiv.addEventListener("mouseenter", (event) => {
@@ -8,40 +7,45 @@ usernameDivs.forEach((usernameDiv) => {
 
   usernameDiv.addEventListener("mouseleave", hideCard);
 });
-userCard.addEventListener("mouseleave", hideCard);
 
 let hideTimeout;
 
 function showCard(event, usernameDiv) {
   clearTimeout(hideTimeout);
-  userCard.classList.add("visible");
-  userCard.style.left = event.pageX + 3 + "px";
-  userCard.style.top = event.pageY + 3 + "px";
 
-  const userName = usernameDiv.getAttribute("data-user-name");
-  fetchUserDetails(userName);
+  const userId = usernameDiv.getAttribute("data-user-id");
+  const userCard = document.getElementById("user-card-" + userId);
+
+  if (userCard) {
+    userCard.classList.add("visible");
+    userCard.style.left = event.pageX + 3 + "px"; 
+    userCard.style.top = event.pageY + 3 + "px"; 
+
+    fetchUserDetails(userId, userCard);
+  }
 }
 
 function hideCard() {
   hideTimeout = setTimeout(() => {
-    userCard.classList.remove("visible");
+    const userCards = document.querySelectorAll(".user-card");
+    userCards.forEach((card) => card.classList.remove("visible"));
   }, 250);
 }
 
-function fetchUserDetails(userName) {
-  const [firstName, lastName] = userName.split(" ");
-  fetch(`../../../private/fetch-user-details.php?fname=${firstName}&lname=${lastName}`)
+function fetchUserDetails(userId, userCard) {
+  fetch(`../../../private/fetch-user-details.php?userid=${userId}`)
     .then((response) => response.json())
     .then((data) => {
       if (data.success) {
-        document.getElementById("user-name_hover").textContent = data.name;
-        document.getElementById("user-school").textContent = data.university;
-        document.getElementById("user-bio").textContent = data.bio;
+        const userNameHover = userCard.querySelector(".user-name_hover");
+        const userSchool = userCard.querySelector(".user-school");
+        const userBio = userCard.querySelector(".user-bio");
+        const profilePicture = userCard.querySelector(".profile-picture");
 
-        const profilePicture = document.getElementById("profile-picture");
-        profilePicture.src = data.profile_picture
-          ? data.profile_picture
-          : "../assets/img/default_user.jpg";
+        userNameHover.textContent = data.name;
+        userSchool.textContent = data.university;
+        userBio.textContent = data.bio;
+        profilePicture.src = data.profile_picture || "../assets/img/default_user.jpg";
       } else {
         console.error("User not found");
       }
