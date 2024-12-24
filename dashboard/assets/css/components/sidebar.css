@@ -88,6 +88,9 @@ body
 
 .footer .logout
 {
+  all: unset;
+  width: 90%;
+  cursor: pointer;
   display: flex;
   align-items: center;
   color: var(--color-white);
