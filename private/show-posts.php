@@ -2,31 +2,35 @@
 include 'db_connection.php';
 
 $query = "
-    SELECT
-        p.ID AS post_id,
-        p.Title AS post_title,
-        p.TextContent AS post_desc,
-        p.UploadTime AS post_upload_time,
-        GROUP_CONCAT(t.Name SEPARATOR ', ') AS tags,
-        CONCAT(u.fname, ' ', u.lname) AS post_owner,
-        u.USERID AS userid,
-        u.bio AS user_bio,
-        u.university_id AS university_id,
-        un.university_name AS university_name,
-        pl.URL AS post_link,
-        COALESCE(SUM(v.Value), 0) AS vote_count
-    FROM
-        POST p
-    LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
-    LEFT JOIN TAG t ON pt.TagID = t.ID
-    LEFT JOIN USER u ON p.Owner = u.USERID
-    LEFT JOIN UNIVERSITY un ON u.university_id = un.university_ID
-    LEFT JOIN POST_LINK pl ON p.ID = pl.PostID
-    LEFT JOIN VOTE v ON p.ID = v.VotedOnID AND v.Type = 'Post'
-    GROUP BY
-        p.ID, pl.URL
-    ORDER BY
-        p.UploadTime DESC;
+SELECT
+    p.ID AS post_id,
+    p.Title AS post_title,
+    p.TextContent AS post_desc,
+    p.UploadTime AS post_upload_time,
+    GROUP_CONCAT(DISTINCT t.Name SEPARATOR ', ') AS tags,
+    CONCAT(u.fname, ' ', u.lname) AS post_owner,
+    u.USERID AS userid,
+    u.bio AS user_bio,
+    u.university_id AS university_id,
+    un.university_name AS university_name,
+    pl.URL AS post_link,
+    (
+        SELECT COALESCE(SUM(v.Value), 0)
+        FROM VOTE v
+        WHERE v.VotedOnID = p.ID AND v.Type = 'Post'
+    ) AS vote_count
+FROM
+    POST p
+LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
+LEFT JOIN TAG t ON pt.TagID = t.ID
+LEFT JOIN USER u ON p.Owner = u.USERID
+LEFT JOIN UNIVERSITY un ON u.university_id = un.university_ID
+LEFT JOIN POST_LINK pl ON p.ID = pl.PostID
+GROUP BY
+    p.ID, p.Title, p.TextContent, p.UploadTime, u.USERID, u.fname, u.lname, 
+    u.bio, u.university_id, un.university_name, pl.URL
+ORDER BY
+    p.UploadTime DESC;
 ";
 
 
