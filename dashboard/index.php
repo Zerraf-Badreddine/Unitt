@@ -1,37 +1,130 @@
+<?php
+session_start();
+require_once './conn.php';
+function validateForm($username, $password)
+{
+  if (trim($username) === '' || trim($password) === '') {
+    return "Please fill in all fields.";
+  }
+
+  if (!preg_match('/^[a-zA-Z0-9]{5,20}$/', $username)) {
+    return "Please enter a valid username.";
+  }
+
+  if (!preg_match('/^[a-zA-Z0-9!@#$%^&*]{6,20}$/', $password)) {
+    return "Please enter a valid password.";
+  }
+
+  return null;
+}
+
+$error = null;
+
+// Check if the user is already logged in
+if (isset($_SESSION['username'])) {
+  // Validate session duration (7 days)
+  if (time() - $_SESSION['login_time'] < 604800) {
+    header("Location: main");
+    exit();
+  } else {
+    // Session expired, clear session data
+    $_SESSION = [];
+    session_destroy();
+  }
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $username = trim($_POST['username']);
+  $password = trim($_POST['password']);
+
+  $error = validateForm($username, $password);
+  if (!$error) {
+    $conn = getDbConnection();
+    if ($conn) {
+      try {
+        // Check if the username exists in the database
+        $stmt = $conn->prepare("SELECT password, privilege FROM USER WHERE username = :username");
+        $stmt->bindParam(':username', $username);
+        $stmt->execute();
+
+        if ($stmt->rowCount() === 1) {
+          $user = $stmt->fetch(PDO::FETCH_ASSOC);
+          // Verify the provided password
+          if (password_verify($password, $user['password'])) {
+            // Check if the user has the required privilege level
+            if ($user['privilege'] >= 1) {
+
+              $_SESSION['username'] = $username;
+              $_SESSION['privilege'] = $user['privilege'];
+              $_SESSION['login_time'] = time();
+              header("Location: main");
+              exit();
+            } else {
+              $error = "Invalid username or password.";
+            }
+          } else {
+            $error = "Invalid username or password.";
+          }
+        } else {
+          $error = "Invalid username or password.";
+        }
+      } catch (PDOException $e) {
+        // Handle database errors
+        $error = "An error occurred. Please try again later.";
+      }
+    } else {
+      // Handle connection errors
+      $error = "An error occurred. Please try again later.";
+    }
+  }
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dshboard Login Page</title>
+  <title>Dashboard Login Page</title>
   <link rel="shortcut icon" href="assets/img/icon/favicon.ico" type="image/x-icon" />
   <link rel="stylesheet" href="assets/css/general.css" />
   <link rel="stylesheet" href="assets/css/login.css" />
 </head>
 
 <body>
-  <div class="txt alert danger">
-  <i class="fa-solid fa-triangle-exclamation"></i>
-    <span> invalid username or password</span>
+
+  <div id="js-alert" class="txt alert danger">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <span id="js-alert-msg"></span>
   </div>
-  <form class="login-form" method="post" action="main">
+
+  <div id="php-alert" class="txt alert danger <?= isset($error) ? 'show' : ''; ?>">
+    <i class="fa-solid fa-triangle-exclamation"></i>
+    <span><?= htmlspecialchars($error ?? ''); ?></span>
+  </div>
+
+
+  <form class="login-form" method="post" action="index.php">
     <div class="txt title">Login</div>
     <div class="inputs">
+
       <div class="user-div">
-        <input class="input username" type="text" placeholder="Enter Your Username" name="username" id="user-name" />
+        <input class="input username" type="text" placeholder="Enter Your Username" name="username" id="user-name"
+          value="<?= htmlspecialchars($_POST['username'] ?? ''); ?>" />
         <i class="fa-solid fa-user"></i>
       </div>
+
       <div class="pass-div">
         <input class="input password" type="password" placeholder="Enter Your Password" name="password"
           id="user-pass" />
         <i class="fa-solid fa-lock"></i>
         <i id="eye" class="fa-solid"></i>
       </div>
-      <!-- google captcha -->
+
       <div class="buttons">
-        <button class="button submit" type="submit">login</button>
-        <button class="button reset" type="reset">reset</button>
+        <button class="button submit" type="submit">Login</button>
+        <button class="button reset" type="reset">Reset</button>
       </div>
     </div>
   </form>
