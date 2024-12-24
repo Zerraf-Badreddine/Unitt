@@ -13,7 +13,8 @@ $query = "
         u.bio AS user_bio,
         u.university_id AS university_id,
         un.university_name AS university_name,
-        pl.URL AS post_link
+        pl.URL AS post_link,
+        COALESCE(SUM(v.Value), 0) AS vote_count
     FROM
         POST p
     LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
@@ -21,11 +22,14 @@ $query = "
     LEFT JOIN USER u ON p.Owner = u.USERID
     LEFT JOIN UNIVERSITY un ON u.university_id = un.university_ID
     LEFT JOIN POST_LINK pl ON p.ID = pl.PostID
+    LEFT JOIN VOTE v ON p.ID = v.VotedOnID AND v.Type = 'Post'
     GROUP BY
         p.ID, pl.URL
     ORDER BY
         p.UploadTime DESC;
 ";
+
+
 
 $result = $conn->query($query);
 
@@ -42,6 +46,8 @@ if ($result->num_rows > 0) {
         $university_name = htmlspecialchars($row['university_name']);
         $post_link = $row['post_link'];
         $formatted_time = date('F j, Y, g:i a', strtotime($upload_time));
+        $vote_count = $row['vote_count'] ?? 0;
+
 
         $image_query = "SELECT File FROM POST_IMAGE WHERE PostID = $post_id";
         $image_result = $conn->query($image_query);
@@ -126,7 +132,7 @@ if ($result->num_rows > 0) {
         <div class="post-footer" style="display: flex; justify-content: space-between; align-items: center;">
             <div class="post-voting" style="display: flex; align-items: center;">
                 <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
-                <span class="vote-count">0</span>
+                <span class="vote-count">' . $vote_count . '</span>
                 <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
                 <button class="comment" onclick="togglePostCommentBox(this)"><i class="fa-solid fa-comment"></i></button>
             </div>

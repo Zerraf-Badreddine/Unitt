@@ -4,7 +4,7 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
   const voteCountDisplay = votingComponent.querySelector(".vote-count");
   const postId = votingComponent.closest(".post").dataset.postId;
 
-  let voteCount = parseInt(voteCountDisplay.textContent);
+  let voteCount = parseInt(voteCountDisplay.textContent) || 0;
   let currentVote = null;
 
   function updateVoteState(vote) {
@@ -19,7 +19,7 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
       .then((response) => response.json())
       .then((data) => {
         if (data.success) {
-          voteCount = data.new_vote_count; 
+          voteCount = data.new_vote_count;
           voteCountDisplay.textContent = voteCount;
         }
       });
