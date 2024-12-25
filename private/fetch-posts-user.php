@@ -16,7 +16,13 @@ SELECT
         FROM VOTE v
         WHERE v.VotedOnID = p.ID AND v.Type = 'Post'
     ) AS vote_count,
-    pl.URL AS post_link
+    pl.URL AS post_link,
+    (
+        SELECT v.Value
+        FROM VOTE v
+        WHERE v.VotedOnID = p.ID AND v.Type = 'Post' AND v.Owner = ?
+        LIMIT 1
+    ) AS user_vote
 FROM
     POST p
 LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
@@ -31,7 +37,7 @@ ORDER BY
 ";
 
 $stmt = $conn->prepare($query);
-$stmt->bind_param('i', $userid);
+$stmt->bind_param('ii', $logged_in_user_id, $userid);
 $stmt->execute();
 $result = $stmt->get_result();
 
@@ -45,9 +51,14 @@ if ($result->num_rows > 0) {
         $formatted_time = date('F j, Y, g:i a', strtotime($upload_time));
         $vote_count = $row['vote_count'] ?? 0;
         $post_link = $row['post_link'];
+        $user_vote = $row['user_vote'];
 
-        $image_query = "SELECT File FROM POST_IMAGE WHERE PostID = $post_id";
-        $image_result = $conn->query($image_query);
+        $image_query = "SELECT File FROM POST_IMAGE WHERE PostID = ?";
+        $image_stmt = $conn->prepare($image_query);
+        $image_stmt->bind_param("i", $post_id);
+        $image_stmt->execute();
+        $image_result = $image_stmt->get_result();
+
         $images = [];
         if ($image_result->num_rows > 0) {
             while ($image_row = $image_result->fetch_assoc()) {
@@ -125,9 +136,9 @@ if ($result->num_rows > 0) {
         echo '
         <div class="post-footer" style="display: flex; justify-content: space-between; align-items: center;">
         <div class="post-voting" style="display: flex; align-items: center;">
-        <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
+        <button class="vote-btn upvote' . ($user_vote == 1 ? ' active' : '') . '" data-post-id="' . $post_id . '"><i class="fa-solid fa-arrow-up"></i></button>
         <span class="vote-count">' . $vote_count . '</span>
-        <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
+        <button class="vote-btn downvote' . ($user_vote == -1 ? ' active' : '') . '" data-post-id="' . $post_id . '"><i class="fa-solid fa-arrow-down"></i></button>
         <button class="comment" onclick="togglePostCommentBox(this)"><i class="fa-solid fa-comment"></i></button>
         </div>
         <div class="post-date" style="font-size: 0.9em; color: gray;">
@@ -142,5 +153,5 @@ if ($result->num_rows > 0) {
 }
 
 $stmt->close();
-?>
+
 

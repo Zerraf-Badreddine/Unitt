@@ -197,7 +197,7 @@ else{
     <?php include '../components/footer.php'?>
 </body>
 <script src="../assets/js/user_post.js"></script>
-<script src="../assets/js/voting.js"></script>
+<script src="../assets/js/user-voting.js"></script>
 <script src="../assets/js/scroll-image-home.js"></script>
 <script src="../assets/js/post-edit.js"></script>
 </html>
