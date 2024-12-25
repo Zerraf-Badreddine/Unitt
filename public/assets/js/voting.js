@@ -12,7 +12,7 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
     formData.append("post_id", postId);
     formData.append("vote_type", vote);
 
-    fetch("../../../private/update-vote.php", {
+    fetch("../../private/update-vote.php", {
       method: "POST",
       body: formData,
     })
@@ -25,7 +25,7 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
       });
   }
 
-  fetch(`http://localhost/unitt/private/check-vote.php?post_id=${postId}`)
+  fetch(`../../private/check-vote.php?post_id=${postId}`)
     .then((response) => response.json())
     .then((data) => {
       if (data.user_vote === "upvote") {

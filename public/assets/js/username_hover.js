@@ -34,7 +34,7 @@ function hideCard() {
 
 function fetchUserDetails(userId, userCard) {
   fetch(
-    `http://localhost/unitt/private/fetch-user-details.php?userid=${userId}`
+    `../../private/fetch-user-details.php?userid=${userId}`
   )
     .then((response) => response.json())
     .then((data) => {
