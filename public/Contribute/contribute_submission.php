@@ -1,4 +1,6 @@
 <?php
+require_once __DIR__ . '/../../vendor/autoload.php';
+use Ilovepdf\CompressTask;
 // Enable error reporting for debugging
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
@@ -13,6 +15,11 @@ $response = ['success' => false, 'error' => ''];
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
     // Database connection
     require_once '../../private/db_connection.php'; // Include your DB connection file
+    if (!$conn) {
+        $response['error'] = 'Database connection failed';
+        echo json_encode($response);
+        exit;
+    }
 
     // Collect form data
     $user_id = $_SESSION['user_id'] ?? null; // Get user ID if logged in
@@ -55,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
         $stmt->close();
     } catch (Exception $e) {
         $response['error'] = 'Failed to resolve IDs: ' . $e->getMessage();
+        header('Content-Type: application/json');
         echo json_encode($response);
         exit;
     }
@@ -62,24 +70,80 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
     // Validate file upload
     if ($uploaded_file['error'] !== UPLOAD_ERR_OK) {
         $response['error'] = 'File upload error.';
+        header('Content-Type: application/json');
         echo json_encode($response);
         exit;
     }
 
-    // Save the uploaded file as a blob
-    $fileContent = file_get_contents($uploaded_file['tmp_name']);
+// Validate and rename the uploaded file
+$originalFileName = $uploaded_file['name'];
+$uploadedFileExtension = pathinfo($originalFileName, PATHINFO_EXTENSION);
 
-    // Insert data into contribution table
+// Check if the uploaded file is a PDF
+if (strtolower($uploadedFileExtension) !== 'pdf') {
+    $response['error'] = 'Only PDF files are supported.';
+    header('Content-Type: application/json');
+    echo json_encode($response);
+    exit;
+}
+
+// Define a path for the renamed file
+$renamedFilePath = sys_get_temp_dir() . '/' . uniqid('upload_', true) . '.pdf';
+
+// Rename the temporary file to have a .pdf extension
+if (!move_uploaded_file($uploaded_file['tmp_name'], $renamedFilePath)) {
+    $response['error'] = 'Failed to rename uploaded file.';
+    header('Content-Type: application/json');
+    echo json_encode($response);
+    exit;
+}
+
+// Compress the PDF file using iLovePDF API
+try {
+    // Initialize iLovePDF API
+    $myTask = new CompressTask('project_public_189deb4852310f729609a636063725d8_hHB83d8dfb7482a96bf6fcac3cb25e6c22d3e', 
+                               'secret_key_067bb2ce5883b1103699ece7c33c4eff_kiUX9325067462368d7e67b89257e78297d41');
+
+    // Add the renamed file to the compression task
+    $file = $myTask->addFile($renamedFilePath);
+
+    // Set the compression level
+    $myTask->setCompressionLevel('recommended');
+
+    // Execute the compression
+    $myTask->execute();
+
+    // Define the download path for the compressed file
+    $downloadPath = './temp_contributions/' . uniqid('messi_', true) . '.pdf';
+
+    // Download the compressed file
+    $myTask->download(dirname($renamedFilePath));
+
+    // Read the compressed file's content
+    $compressedFileContent = file_get_contents($renamedFilePath);
+
+    // Cleanup: delete the temporary and compressed files
+    unlink($renamedFilePath);
+} catch (Exception $e) {
+    $response['error'] = 'Compression failed: ' . $e->getMessage();
+    header('Content-Type: application/json');
+    echo json_encode($response);
+    exit;
+}
+
+
+    // Insert compressed file into the database as a BLOB
     try {
         $stmt = $conn->prepare('
             INSERT INTO contributions (user_id, university_id, year_id, module_id, content_type, uploaded_file, description, title)
             VALUES (?, ?, ?, ?, ?, ?, ?, ?)
         ');
-        $stmt->bind_param('iiisssss', $user_id, $university_id, $year_id, $module_id, $content_type, $fileContent, $description, $title);
+        $stmt->bind_param('iiisssss', $user_id, $university_id, $year_id, $module_id, $content_type, $compressedFileContent, $description, $title);
         $stmt->execute();
         $stmt->close();
 
         $response['success'] = true;
+
     } catch (Exception $e) {
         $response['error'] = 'Database error: ' . $e->getMessage();
     }

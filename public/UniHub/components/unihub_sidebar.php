@@ -43,12 +43,6 @@
       <ul class="sub-menu">
         <div>
           <li><a>No university selected</a></li>
-
-          <!-- <li><a class="year-button" id="first-year-button" onclick="toggle_first_year()">1CP</a></li>
-          <li><a class="year-button" id="second-year-button" onclick="toggle_second_year()">2CP</a></li>
-          <li><a class="year-button" id="third-year-button" onclick="toggle_third_year()">3CP</a></li>
-          <li><a class="year-button" id="forth-year-button" onclick="toggle_forth_year()">4CP</a></li>
-          <li><a class="year-button" id="fifth-year-button" onclick="toggle_fifth_year()">5CP</a></li> -->
         </div>
       </ul>
     </li>
@@ -88,62 +82,6 @@
               <ul class="sub-menu">
                 <div>
                   <li><a>No selected University</a></li>
-
-                  <!-- <li class="first-year-module"><a href="#">Fundational Mathematics</a></li>
-          <li class="first-year-module"><a href="#">DSA I</a></li>
-          <li class="first-year-module"><a href="#">Digital Systems</a></li>
-          <li class="first-year-module"><a href="#">Critical Thinking</a></li>
-          <li class="first-year-module"><a href="#">English I&II</a></li>
-          <li class="first-year-module"><a href="#">ITE</a></li>
-          <li class="first-year-module"><a href="#">Linear Algebra</a></li>
-          <li class="first-year-module"><a href="#">OOP</a></li>
-          <li class="first-year-module"><a href="#">Calculus I/II</a></li>
-          <li class="first-year-module"><a href="#">Stat and Proba</a></li>
-          <li class="first-year-module"><a href="#">Intro to Linux</a></li>
-          <li class="first-year-module"><a href="#">DSA II</a></li> -->
-
-                  <!--second year modules-->
-                  <!-- <li class="second-year-module"><a href="#">Databases</a></li>
-          <li class="second-year-module"><a href="#">Analysis II</a></li>
-          <li class="second-year-module"><a href="#">Mathematical Logic</a></li>
-          <li class="second-year-module"><a href="#">Probability</a></li>
-          <li class="second-year-module"><a href="#">Web Development</a></li>
-          <li class="second-year-module"><a href="#">Intro to Business</a></li>
-          <li class="second-year-module"><a href="#">Intro to AI</a></li>
-          <li class="second-year-module"><a href="#">Theory of Computation</a></li>
-          <li class="second-year-module"><a href="#">Operating Systems</a></li>
-          <li class="second-year-module"><a href="#">Computer Architecture</a></li>
-          <li class="second-year-module"><a href="#">Statistical Inference</a></li>
-          <li class="second-year-module"><a href="#">Analysis III</a></li>
-          <li class="second-year-module"><a href="#">Electronic Circuits Labs</a></li> -->
-                  <!--third year modules-->
-                  <!-- <li class="third-year-module"><a href="#">Data Mining</a></li>
-          <li class="third-year-module"><a href="#">Operations Research</a></li>
-          <li class="third-year-module"><a href="#">Stochastic Modelling and Simulation</a></li>
-          <li class="third-year-module"><a href="#">Software Engineering</a></li>
-          <li class="third-year-module"><a href="#">Networks and Protocols</a></li>
-          <li class="third-year-module"><a href="#">Mobile Development</a></li>
-          <li class="third-year-module"><a href="#">Entrepreneurship and Innovation</a></li>
-          <li class="third-year-module"><a href="#">Machine Learning</a></li>
-          <li class="third-year-module"><a href="#">Numerical Methods and Optimisation</a></li>
-          <li class="third-year-module"><a href="#">TSA and Classification</a></li>
-          <li class="third-year-module"><a href="#">Advanced Database</a></li>
-          <li class="third-year-module"><a href="#">Computer and Network Security</a></li> -->
-                  <!--forth year modules-->
-                  <!-- <li class="forth-year-module"><a href="#">NLP (Natural Language Processing)</a></li>
-          <li class="forth-year-module"><a href="#">Deep Learning</a></li>
-          <li class="forth-year-module"><a href="#">HCI (Human-Computer Interaction)</a></li>
-          <li class="forth-year-module"><a href="#">W.C. Networks & Systems</a></li>
-          <li class="forth-year-module"><a href="#">Mobile Robotics</a></li>
-          <li class="forth-year-module"><a href="#">AI & Ethics</a></li>
-          <li class="forth-year-module"><a href="#">Topics in AI-Tech</a></li>
-          <li class="forth-year-module"><a href="#">Computer Vision</a></li>
-          <li class="forth-year-module"><a href="#">Big Data A.V.</a></li>
-          <li class="forth-year-module"><a href="#">Reinforcement Learning</a></li>
-          <li class="forth-year-module"><a href="#">Speech Processing</a></li>
-          <li class="forth-year-module"><a href="#">High Performance Computing</a></li>
-          <li class="forth-year-module"><a href="#">Enterprise Computing</a></li>
-          <li class="forth-year-module"><a href="#">Academic Communication & Research</a></li> -->
                 </div>
               </ul>
           </li>
