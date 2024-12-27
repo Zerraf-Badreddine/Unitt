@@ -43,5 +43,4 @@
     <script src="../assets/js/tags.js"></script>
 </body>
 
-
 </html>

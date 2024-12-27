@@ -12,7 +12,7 @@ function filterTags() {
 }
 
 function fetchTagsFromDatabase(tag) {
-  const url = `http://localhost/Unitt/private/fetch-tags.php?tag=${encodeURIComponent(
+  const url = `../../private/fetch-tags.php?tag=${encodeURIComponent(
     tag
   )}`;
 

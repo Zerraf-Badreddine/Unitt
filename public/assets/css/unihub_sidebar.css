@@ -45,6 +45,7 @@
       font-family: Squada One, serif;
     }
   }
+
   #sidebar ul li.active a{
     color: var(--accent-clr);
   
@@ -57,9 +58,14 @@
     backdrop-filter: blur(30px) saturate(180%);
     opacity: 0.4;
     pointer-events: none;
-    tabindex: -1;
     user-select: none;
   }
+  
+  #sidebar ul li:nth-child(3) i {
+    pointer-events: all !important;
+    user-select: all !important;
+  }
+
   
   
   #sidebar a, #sidebar .dropdown-btn, #sidebar .logo{
@@ -146,6 +152,7 @@
       top: unset;
       bottom: 0;
       overflow-y: hidden;
+      backdrop-filter: none;
   
       > ul{
         padding: 0;
@@ -210,4 +217,20 @@
     background-color: rgba(140, 140, 140, 0.3);
     backdrop-filter: blur(30px) saturate(180%);
     box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .hide-list {
+    display: none;
+  }
+  .hide-button {
+    height: 40% !important;
+  }
+  .show-flex {
+    display: flex !important;
+  }
+  .show-block {
+    display: block;
+  }
+  .show-inline {
+    display: inline;
   }

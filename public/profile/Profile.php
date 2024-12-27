@@ -189,18 +189,15 @@ else{
         </div>
         <div class="activity">
             <div class="feed-container">
-                <?php include '../components/user_post.php'?>
-                <?php include '../components/user_post.php'?>
-                <?php include '../components/user_post.php'?>
+                <?php include '../../private/fetch-posts-user.php'?>
             </div>
         </div>
     </div>
 
     <?php include '../components/footer.php'?>
 </body>
-<script src="../assets/js/username_hover.js"></script>
 <script src="../assets/js/user_post.js"></script>
-<script src="../assets/js/voting.js"></script>
-
-
+<script src="../assets/js/user-voting.js"></script>
+<script src="../assets/js/scroll-image-home.js"></script>
+<script src="../assets/js/post-edit.js"></script>
 </html>

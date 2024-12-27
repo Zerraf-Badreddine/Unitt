@@ -141,8 +141,8 @@
       </div>
       <div class="upload-container">
         <i class="upload-check-icon fa-solid fa-envelope-circle-check"></i>
-        <p id="upload-black-text">Your upload was sent.</p>
-        <p id="upload-white-text">you have succesfully sent us an upload, we will get in touch as soon as possible!</p>
+        <p id="upload-black-text">Your file was sent to us</p>
+        <p id="upload-white-text">We will review it and email you if it was accepted.</p>
       </div>
     </div>
     <div class="upload-fails">
@@ -151,7 +151,7 @@
       </div>
       <div class="upload-container">
         <i class="triangle fa-solid fa-triangle-exclamation"></i>
-        <p id="upload-black-text">Your upload was not sent.</p>
+        <p id="upload-black-text">upload failed</p>
         <p id="upload-white-text">Please try again, if the issue persists make sure to <a href="../Contact_Us/contact.php">contact us.</a></p>
       </div>
     </div>

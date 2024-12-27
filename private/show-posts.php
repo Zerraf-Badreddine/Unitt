@@ -35,6 +35,7 @@ ORDER BY
 
 
 
+
 $result = $conn->query($query);
 
 if ($result->num_rows > 0) {
@@ -65,16 +66,13 @@ if ($result->num_rows > 0) {
         echo '<div class="post" data-post-id="' . $post_id . '">';
 
         $post_class = '';
-        $link_href = '';
+        $link_href = '../posts/post.php?id=' . $post_id;
         if (!empty($images)) {
             $post_class = 'image-post';
-            $link_href = '../homepage/pic-post-ex.php?id=' . $post_id;
         } elseif (!empty($post_link)) {
             $post_class = 'link-post';
-            $link_href = '../homepage/text-post-ex.php?id=' . $post_id;
         } else {
             $post_class = 'text-post';
-            $link_href = '../homepage/text-post-ex.php?id=' . $post_id;
         }
 
         echo '
@@ -84,7 +82,6 @@ if ($result->num_rows > 0) {
                     <a href="../profile/Profile.php?userid=' . $post_owner_id . '">' . $post_owner . '</a>
                 </div>
                 <div class="user-card" id="user-card-' . $post_owner_id . '" style="display: none;">
-                    <img id="profile-picture" src="../assets/img/default_user.jpg" alt="Profile Picture" class="profile-picture">
                     <div class="user-details">
                         <p id="user-name_hover" class="user-name_hover">' . $post_owner . '</p>
                         <p id="user-school" class="user-school">' . $university_name . '</p>

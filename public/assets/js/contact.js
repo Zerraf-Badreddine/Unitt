@@ -28,7 +28,7 @@ const validations = {
   firstName: (value) => value.length > 0,
   lastName: (value) => value.length > 0,
   phoneNumber: (value) => /^(05|06|07)\d{8}$/.test(value),
-  upload: (value) => /\S+@\S+\.\S+/.test(value),
+  email: (value) => /\S+@\S+\.\S+/.test(value),
   message: (value) => value.length >= 50,
 };
 
@@ -42,8 +42,8 @@ document.querySelector(".name-fields input:nth-child(2)").addEventListener("inpu
 document.querySelector('input[type="tel"]').addEventListener("input", (e) => {
   validateField(e.target, ".phone-number-error", validations.phoneNumber);
 });
-document.querySelector('input[type="upload"]').addEventListener("input", (e) => {
-  validateField(e.target, ".upload-error", validations.upload);
+document.querySelector('input[type="email"]').addEventListener("input", (e) => {
+  validateField(e.target, ".email-error", validations.email);
 });
 document.querySelector(".textarea-field").addEventListener("input", (e) => {
   validateField(e.target, ".textarea-error", validations.message);
@@ -57,7 +57,7 @@ document.getElementById('formpost').addEventListener("submit", async function(ev
   const firstName = document.querySelector(".name-fields input:nth-child(1)");
   const lastName = document.querySelector(".name-fields input:nth-child(2)");
   const phoneNumber = document.querySelector('input[type="tel"]');
-  const upload = document.querySelector('input[type="upload"]');
+  const email = document.querySelector('input[type="email"]');
   const message = document.querySelector(".textarea-field");
 
   let isValid = true;
@@ -75,8 +75,8 @@ document.getElementById('formpost').addEventListener("submit", async function(ev
     document.querySelector(".phone-number-error").classList.add("show-error");
     isValid = false;
   }
-  if (!validations.upload(upload.value)) {
-    document.querySelector(".upload-error").classList.add("show-error");
+  if (!validations.email(email.value)) {
+    document.querySelector(".email-error").classList.add("show-error");
     isValid = false;
   }
   if (!validations.message(message.value)) {
@@ -93,12 +93,12 @@ document.getElementById('formpost').addEventListener("submit", async function(ev
   formData.append('first_name', firstName.value.trim());
   formData.append('last_name', lastName.value.trim());
   formData.append('phone_number', phoneNumber.value.trim());
-  formData.append('sender_upload', upload.value.trim());
+  formData.append('sender_email', email.value.trim());
   formData.append('sender_message', message.value.trim());
 
 // In your form submit event listener, modify the try-catch block like this:
 try {
-  const response = await fetch('../../private/send_upload.php', {
+  const response = await fetch('../../private/send_email.php', {
     method: 'POST',
     body: formData
   });
@@ -133,31 +133,31 @@ try {
 
 // Function to show the popup and add background blur
 function showPopup() {
-  const popup = document.querySelector(".upload-succeed");
+  const popup = document.querySelector(".email-succeed");
   const blurBackground = document.querySelector(".background-blur");
-  popup.classList.add("upload-popup-show");
+  popup.classList.add("email-popup-show");
   blurBackground.classList.add("background-blur-show");
 }
 
 function showPopupFail() {
-  const popup = document.querySelector(".upload-fails");
+  const popup = document.querySelector(".email-fails");
   const blurBackground = document.querySelector(".background-blur");
-  popup.classList.add("upload-popup-show");
+  popup.classList.add("email-popup-show");
   blurBackground.classList.add("background-blur-show");
 }
 
 function closePopup() {
-  const popup = document.querySelector(".upload-succeed");
+  const popup = document.querySelector(".email-succeed");
   const blurBackground = document.querySelector(".background-blur");
-  popup.classList.remove("upload-popup-show");
+  popup.classList.remove("email-popup-show");
   blurBackground.classList.remove("background-blur-show");
   console.log("Popup closed");
 }
 
 function closePopupFail() {
-  const popup = document.querySelector(".upload-fails");
+  const popup = document.querySelector(".email-fails");
   const blurBackground = document.querySelector(".background-blur");
-  popup.classList.remove("upload-popup-show");
+  popup.classList.remove("email-popup-show");
   blurBackground.classList.remove("background-blur-show");
   console.log("Popup closed");
 }
