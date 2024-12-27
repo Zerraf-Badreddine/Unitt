@@ -28,138 +28,6 @@ function closeAllSubMenus() {
   });
 }
 
-function openPopup() {
-  const modal = document.getElementById("university-popup");
-  modal.style.display = "block";
-  modal.querySelector(".close-button").focus(); // Focus on close button
-}
-
-document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape") {
-    closePopup();
-  }
-});
-
-function closePopup() {
-  document.getElementById("university-popup").style.display = "none";
-}
-
-function selectUniversity(universityName) {
-  document.querySelector(
-    "main div h2"
-  ).textContent = `Selected: ${universityName}`;
-  closePopup();
-}
-
-// function show_lectures() {
-//   const sections = document.querySelectorAll("section");
-//   sections.forEach((section)=>
-//   {
-//     if(!section.classList.contains("hide")) {
-//       section.classList.toggle("hide");
-//     }
-//   });
-//   const lecture_section = document.getElementById("lectures-section-id");
-//   lecture_section.classList.remove("hide");
-//   const type_buttons = document.querySelectorAll(".type-button");
-//   type_buttons.forEach((type_button)=>
-//   {
-//     type_button.classList.remove("selected-button");
-//   });
-//   const lecture_button = document.getElementById("lecture-button");
-//   lecture_button.classList.add("selected-button");
-// }
-
-// function show_worksheets() {
-//   const sections = document.querySelectorAll("section");
-//   sections.forEach((section)=>
-//   {
-//     if(!section.classList.contains("hide")) {
-//       section.classList.toggle("hide");
-//     }
-//   });
-//   const worksheet_section = document.getElementById("worksheets-section-id");
-//   worksheet_section.classList.remove("hide");
-//   const type_buttons = document.querySelectorAll(".type-button");
-//   type_buttons.forEach((type_button)=>
-//   {
-//     type_button.classList.remove("selected-button");
-//   });
-//   const worksheet_button = document.getElementById("worksheet-button");
-//   worksheet_button.classList.add("selected-button");
-// }
-
-// function show_exams() {
-//   const sections = document.querySelectorAll("section");
-//   sections.forEach((section)=>
-//   {
-//     if(!section.classList.contains("hide")) {
-//       section.classList.toggle("hide");
-//     }
-//   });
-//   const exam_section = document.getElementById("exams-section-id");
-//   exam_section.classList.remove("hide");
-//   const type_buttons = document.querySelectorAll(".type-button");
-//   type_buttons.forEach((type_button)=>
-//   {
-//     type_button.classList.remove("selected-button");
-//   });
-//   const exam_button = document.getElementById("exam-button");
-//   exam_button.classList.add("selected-button");
-// }
-// function show_tests () {
-//   const sections = document.querySelectorAll("section");
-//   sections.forEach((section)=>
-//   {
-//     if(!section.classList.contains("hide")) {
-//       section.classList.toggle("hide");
-//     }
-//   });
-//   const test_section = document.getElementById("tests-section-id");
-//   test_section.classList.remove("hide");
-//   const type_buttons = document.querySelectorAll(".type-button");
-//   type_buttons.forEach((type_button)=>
-//   {
-//     type_button.classList.remove("selected-button");
-//   });
-//   const test_button = document.getElementById("test-button");
-//   test_button.classList.add("selected-button");
-// }
-
-// function show_midterms() {
-//   const sections = document.querySelectorAll("section");
-//   sections.forEach((section)=>
-//   {
-//     if(!section.classList.contains("hide")) {
-//       section.classList.toggle("hide");
-//     }
-//   });
-//   const midterm_section = document.getElementById("midterms-section-id");
-//   midterm_section.classList.remove("hide");
-//   const type_buttons = document.querySelectorAll(".type-button");
-//   type_buttons.forEach((type_button)=>
-//   {
-//     type_button.classList.remove("selected-button");
-//   });
-//   const midterm_button = document.getElementById("midterm-button");
-//   midterm_button.classList.add("selected-button");
-// };
-
-// document.addEventListener("DOMContentLoaded", function() {
-
-// });
-// document.addEventListener("DOMContentLoaded", function () {
-//   const reset_university_button = document.querySelector("#sidebar ul li:nth-child(3) i");
-
-//   if (reset_university_button) { // Check if the element exists
-//     reset_university_button.addEventListener("click", (e) => {
-//       console.log("button clicked to remove university");
-//       const selected_university = document.querySelector("#sidebar ul li:nth-child(3)");
-//       selected_university.classList.add("hide-list");
-//     });
-//   }
-// });
-
 document.addEventListener("DOMContentLoaded", () => {
   // Handle dynamic button clicks
   const universityButtons = document.querySelectorAll(
@@ -269,11 +137,123 @@ document.addEventListener("DOMContentLoaded", function () {
   const contentWrapper = document.querySelector(".content-wrapper"); // Adjust this selector to match your content wrapper element
 
   function checkAndToggleContentWrapper() {
-    const selectedYear = parentContainer.querySelector("a.year-button.selected-button");
-    const selectedModule = parentContainer.querySelector("a.module-button.selected-button");
+    const selectedYear = parentContainer.querySelector(
+      "a.year-button.selected-button"
+    );
+    const selectedModule = parentContainer.querySelector(
+      "a.module-button.selected-button"
+    );
 
     if (selectedYear && selectedModule) {
-      contentWrapper.classList.add("show-flex");
+      const selectedYearName = selectedYear.textContent.trim();
+      const selectedModuleName = selectedModule.textContent.trim();
+      fetch("./php_req/fetch_cards.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: `selectedYear=${encodeURIComponent(
+          selectedYearName
+        )}&selectedModule=${encodeURIComponent(selectedModuleName)}`,
+      })
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.error) {
+            console.error(data.error);
+          } else {
+            const scrollContainers =
+              document.querySelectorAll(".scroll-container");
+
+            // Loop through each element and remove its content
+            scrollContainers.forEach((container) => {
+              container.innerHTML = ""; // Clears the inner HTML of the container
+            });
+            data.forEach((card) => {
+              const cardElement = document.createElement("div");
+              cardElement.classList.add("card");
+              cardElement.setAttribute("data-id", card.cardId);
+              cardElement.setAttribute("data-file", card.uploadedFile);
+              cardElement.setAttribute("data-type", card.contentType);
+              const imgElement = document.createElement("img");
+              imgElement.classList.add(card.title.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_]/g, ""));
+              imgElement.src = `../assets/img/${card.title
+                .toLowerCase()
+                .replace(" ", "_")}.png`;
+              imgElement.alt = card.title;
+              const textHolder = document.createElement("div");
+              textHolder.classList.add("text-holder");
+              const textElement = document.createElement("p");
+              textElement.textContent = card.title;
+              textHolder.appendChild(textElement);
+
+              cardElement.appendChild(imgElement);
+              cardElement.appendChild(textHolder);
+              const midtermscrollContainer = document.querySelector(
+                "#midterms-section-id .scroll-container"
+              );
+              console.log(midtermscrollContainer);
+              const lecturescrollContainer = document.querySelector(
+                "#lectures-section-id .scroll-container"
+              );
+              const worksheetscrollContainer = document.querySelector(
+                "#worksheets-section-id .scroll-container"
+              );
+              const testscrollContainer = document.querySelector(
+                "#tests-section-id .scroll-container"
+              );
+              const examscrollContainer = document.querySelector(
+                "#exams-section-id .scroll-container"
+              );
+
+              switch (card.contentType) {
+                case "Midterm":
+                  midtermscrollContainer.appendChild(cardElement);
+                  break;
+                case "Lecture":
+                  lecturescrollContainer.appendChild(cardElement);
+                  break;
+                case "Worksheet":
+                  worksheetscrollContainer.appendChild(cardElement);
+                  break;
+                case "Test":
+                  testscrollContainer.appendChild(cardElement);
+                  break;
+                case "Exam":
+                  examscrollContainer.appendChild(cardElement);
+                  break;
+                default:
+                  console.error("Unknown content type:", card.contentType);
+              }
+              // Add click event listener to open the PDF when the card is clicked
+              cardElement.addEventListener("click", function () {
+                const uploadedFileBase64 = cardElement.getAttribute("data-file");
+                
+                // Decode the base64 file content directly into binary data
+                const byteCharacters = atob(uploadedFileBase64);
+                const byteArrays = new Uint8Array(byteCharacters.length);
+              
+                // Convert the base64 string into a byte array
+                for (let i = 0; i < byteCharacters.length; i++) {
+                  byteArrays[i] = byteCharacters.charCodeAt(i);
+                }
+              
+                // Create a Blob with the proper MIME type for PDF
+                const blob = new Blob([byteArrays], { type: "application/pdf" });
+              
+                // Create a link to open the PDF in a new window
+                const link = document.createElement("a");
+                link.href = URL.createObjectURL(blob);
+                link.target = "_blank";
+                link.click();
+              });
+              
+            });
+          }
+        })
+        .catch((error) => {
+          console.log("failed to fetch cards:", error);
+        });
+        contentWrapper.classList.add("show-flex");
     } else {
       contentWrapper.classList.remove("show-flex");
     }
@@ -285,10 +265,11 @@ document.addEventListener("DOMContentLoaded", function () {
       const year_buttons = parentContainer.querySelectorAll("a.year-button");
       year_buttons.forEach((btn) => btn.classList.remove("selected-button")); // Deselect all buttons
       e.target.classList.add("selected-button"); // Select the clicked button
-    
+
       const selectedYear = e.target.textContent; // Get the text content of the clicked year button
-      const module_buttons = parentContainer.querySelectorAll("a.module-button");
-    
+      const module_buttons =
+        parentContainer.querySelectorAll("a.module-button");
+
       // Loop through all modules and show/hide based on the selected year
       module_buttons.forEach((module) => {
         if (module.classList.contains(selectedYear)) {
@@ -298,11 +279,11 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
     }
-    
 
     // Check if a module button is clicked
     else if (e.target && e.target.classList.contains("module-button")) {
-      const module_buttons = parentContainer.querySelectorAll("a.module-button");
+      const module_buttons =
+        parentContainer.querySelectorAll("a.module-button");
       module_buttons.forEach((btn) => btn.classList.remove("selected-button")); // Deselect all buttons
       e.target.classList.add("selected-button"); // Select the clicked button
     }
@@ -319,30 +300,27 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
+// this is to save state of previous elected year and module if we change session will come back to this soon
+// // Check if a year is already selected from sessionStorage and apply the selected class
+// const selectedYear = sessionStorage.getItem('selected_year');
+// if (selectedYear) {
+//   const year_buttons = parentContainer.querySelectorAll("a.year-button");
+//   year_buttons.forEach(btn => {
+//     if (btn.textContent === selectedYear) {
+//       btn.classList.add("selected-button"); // Reapply the selected class if the button matches
+//     }
+//   });
+//   console.log("Previously selected year:", selectedYear);
+// }
 
-
-
-  // this is to save state of previous elected year and module if we change session will come back to this soon
-  // // Check if a year is already selected from sessionStorage and apply the selected class
-  // const selectedYear = sessionStorage.getItem('selected_year');
-  // if (selectedYear) {
-  //   const year_buttons = parentContainer.querySelectorAll("a.year-button");
-  //   year_buttons.forEach(btn => {
-  //     if (btn.textContent === selectedYear) {
-  //       btn.classList.add("selected-button"); // Reapply the selected class if the button matches
-  //     }
-  //   });
-  //   console.log("Previously selected year:", selectedYear);
-  // }
-
-  // // Check if a module is already selected from sessionStorage and apply the selected class
-  // const selectedModule = sessionStorage.getItem('selected_module');
-  // if (selectedModule) {
-  //   const module_buttons = parentContainer.querySelectorAll("a.module-button");
-  //   module_buttons.forEach(btn => {
-  //     if (btn.textContent === selectedModule) {
-  //       btn.classList.add("selected-button"); // Reapply the selected class if the button matches
-  //     }
-  //   });
-  //   console.log("Previously selected module:", selectedModule);
-  // }
+// // Check if a module is already selected from sessionStorage and apply the selected class
+// const selectedModule = sessionStorage.getItem('selected_module');
+// if (selectedModule) {
+//   const module_buttons = parentContainer.querySelectorAll("a.module-button");
+//   module_buttons.forEach(btn => {
+//     if (btn.textContent === selectedModule) {
+//       btn.classList.add("selected-button"); // Reapply the selected class if the button matches
+//     }
+//   });
+//   console.log("Previously selected module:", selectedModule);
+// }

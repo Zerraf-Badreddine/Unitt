@@ -58,7 +58,6 @@
     backdrop-filter: blur(30px) saturate(180%);
     opacity: 0.4;
     pointer-events: none;
-    tabindex: -1;
     user-select: none;
   }
   
@@ -153,6 +152,7 @@
       top: unset;
       bottom: 0;
       overflow-y: hidden;
+      backdrop-filter: none;
   
       > ul{
         padding: 0;
