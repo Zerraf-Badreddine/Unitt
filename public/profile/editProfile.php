@@ -76,7 +76,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $FNAME = $_POST["FNAME"] ?? null;
     $LNAME = $_POST["LNAME"] ?? null;
     $ContactEmail = $_POST["ContactEmail"] ?? null;
-    $Phon_Num = $_POST["Phon_Num"] ?? null;
+    $Phon_Num = $_POST["Phon_Num"] ?? 1111111111;
     $links = [
         "facebook" => $_POST["facebook"] ?? null,
         "instagram" => $_POST["instagram"] ?? null,
@@ -193,7 +193,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <div class="container">
         <form action="" method="POST" enctype="multipart/form-data">
             <div class="pic">
-                <input type="file" id="changePic" name="PICTURE" />
+                <input type="file" id="changePic" name="PICTURE" accept="image/jpeg, image/png, image/jpg" />
 
                 <div class="pic-container">
                     <img src="<?php echo $profilePic; ?>" alt="profile-pic" id="profile-pic" />
@@ -283,7 +283,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
                     <div class="checking">
                         <div class="input-field">
-                            <input type="number" name="phoneNumber" placeholder="" name="Phon_Num"
+                            <input type="number" placeholder="" name="Phon_Num"
                                 value="<?php echo isset($UserInfo["PHONE_NUM"]) ? $UserInfo["PHONE_NUM"] : ""?>" />
                             <label><i class="fa-solid fa-phone"></i><span>Phone Number</span></label>
                         </div>

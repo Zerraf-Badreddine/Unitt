@@ -2,7 +2,8 @@
     width: 480px;
     height: 525px;
     border-radius: 54px;
-    background-color: var(--color-gray-dark);
+    background-color: var(--color-background);
+    border: 1px solid var(--color-white);
     position: relative;
     padding-top: 10px;
 }
@@ -73,39 +74,6 @@
     line-height: normal;
 }
 
-.button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    position: relative;
-    bottom: -350px;
-}
-
-.next-button {
-    width: 35%;
-    text-align: center;
-    padding: 10px 0;
-    margin: 20px auto;
-    color: var(--color-white);
-    text-transform: uppercase;
-    background-color: var(--secondary-text);
-    border-radius: 20px;
-    font-size: 16px;
-    font-family: "Poppins", sans-serif;
-    text-decoration: none;
-    transition: all 0.5s ease;
-    cursor: pointer;
-}
-
-.next-button:hover {
-    background-color: var(--color-second);
-    transform: scale(1.02);
-}
-
-.next-button:active {
-    transform: scale(0.95);
-}
-
 .file-uploader-container {
     display: flex;
     width: 243px;
@@ -171,94 +139,6 @@
     margin-top: 30px;
 }
 
-.uploading-files-row-container {
-    display: flex;
-    height: 42px;
-    padding: 22px 5px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    align-self: stretch;
-    border-radius: 15px;
-    background: #b9b8b8;
-}
-
-.uploading-files-row {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-}
-
-.uploading-files .attachement {
-    font-size: 30px;
-    color: black;
-}
-
-.filename-progress {
-    display: flex;
-    width: 331px;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 5px;
-}
-
-.filename-progress .filename-remove {
-    display: flex;
-    height: 18px;
-    justify-content: space-between;
-    align-items: center;
-    align-self: stretch;
-}
-
-.filename-remove .filename {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.filename-remove .filename p {
-    color: #000;
-    font-family: Poppins;
-    font-size: 12px;
-    font-style: normal;
-    font-weight: 400;
-    line-height: normal;
-}
-
-.filename-remove .remove {
-    font-size: 12px;
-    color: #000;
-}
-
-.empty-progress {
-    display: flex;
-    height: 8px;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    align-self: stretch;
-    border-radius: 22px;
-    background: #d9d9d9;
-    position: relative;
-}
-
-.current-progress {
-    width: 167px;
-    height: 8px;
-    flex-shrink: 0;
-    border-radius: 22px;
-    background: #6c63ff;
-    position: absolute;
-}
-
-.uploading-files-row .right {
-    font-size: 30px;
-    color: #000;
-}
-
 @media (max-width: 650px) {
     .form-container {
         width: 320px;
@@ -297,38 +177,6 @@
         width: 200px;
         padding: 17px 21px;
         /* Adjust based on your image */
-    }
-
-    .uploading-files-row-container {
-        gap: 5px;
-
-    }
-
-    .uploading-files-row {
-        gap: 5px;
-    }
-
-    .filename-progress {
-        width: 210px;
-        gap: 5px;
-    }
-
-    .filename-remove {
-        height: 18px;
-    }
-
-    .empty-progress {
-        width: 210px;
-        height: 8px;
-    }
-
-    .current-progress {
-        width: 74px;
-        height: 8px;
-    }
-
-    .button {
-        bottom: -320px;
     }
 
     .upload-header .header-title-holder p {
@@ -391,4 +239,21 @@ label {
     color: var(--color-white);
     outline: solid 1px #c0c1db;
     font-size: 13px;
+}
+
+#file {
+    display: none;
+}
+
+#done {
+    top: 420px;
+    width: 115px;
+    height: 40px;
+    left: 185px;
+    outline: none;
+    font-size: 20px;
+    padding: 4px 0px 35px 0px;
+    text-align: center;
+    position: absolute;
+    cursor: pointer;
 }

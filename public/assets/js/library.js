@@ -235,11 +235,29 @@ document.querySelectorAll("li").forEach((li) => {
 
 function contentEvent() {
   let contentUl = document.querySelectorAll(".ul-style");
+  const uploadForm = document.querySelector('.upload');
+  const moduleIdInput = document.getElementById('moduleId');
+  const contentTypeInput = document.getElementById('contentType');
+
   contentUl.forEach((ele, index) => {
     const addContentButton = ele.querySelector(".add-content");
     addContentButton.addEventListener(('click'), () => {
-      const uploadForm = document.querySelector('.upload');
       uploadForm.classList.remove("hide");
+
+      // Get the parent module element to extract module ID
+      const moduleElement = addContentButton.closest('.module-content');
+      const moduleId = moduleElement.getAttribute('data-module-id'); // Assume data-module-id is set
+
+      // Get the content type based on the clicked list addContentButton's class
+      let contentType = '';
+      if (addContentButton.classList.contains('for-course')) contentType = 'course';
+      if (addContentButton.classList.contains('for-worksheets')) contentType = 'worksheet';
+      if (addContentButton.classList.contains('for-books')) contentType = 'book';
+      if (addContentButton.classList.contains('for-resources')) contentType = 'resources';
+
+      // Update the hidden input fields
+      moduleIdInput.value = moduleId;
+      contentTypeInput.value = contentType;
     });
 
   });

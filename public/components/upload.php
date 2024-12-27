@@ -1,4 +1,6 @@
-<div class="form-container">
+<form action="" method="POST" enctype="multipart/form-data" class="form-container">
+    <input type="hidden" name="moduleId" id="moduleId">
+    <input type="hidden" name="contentType" id="contentType">
     <div class="upload-header">
         <div class="header-title-holder">
             <p>Upload a File</p>
@@ -17,35 +19,16 @@
                         <span id="choose-file">choose a file</span> to
                         upload
                     </p>
+                    <input type="file" id="file" name="file" accept="application/pdf">
                 </div>
             </div>
         </div>
-
         <div class="uploading-files">
-            <div class="uploading-files-row-container">
-                <div class="uploading-files-row">
-                    <i class="attachement fa-solid fa-paperclip"></i>
-                    <div class="filename-progress">
-                        <div class="filename-remove">
-                            <div class="filename">
-                                <p>File_name.pdf</p>
-                            </div>
-                            <i class="remove fa-solid fa-trash-can"></i>
-                        </div>
-                        <div class="empty-progress">
-                            <div class="current-progress"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
             <div class="input-field">
-                <input type="text" id="moduleName" placeholder="" required />
+                <input type="text" id="moduleName" placeholder="" required name="contentName" />
                 <label> file name</label>
             </div>
         </div>
     </div>
-
-    <div class="button">
-        <a href="#" class="next-button">Done</a>
-    </div>
-</div>
+    <input type="submit" name="save" value="Done" id="done" />
+</form>

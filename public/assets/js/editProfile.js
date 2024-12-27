@@ -19,16 +19,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const form = document.querySelector("form");
 
     // input fields
-    const firstNameInput = document.getElementById("FName");
-    const lastNameInput = document.getElementById("LName");
-    const emailInput = document.querySelector("input[name='email']");
-    const phoneInput = document.querySelector("input[name='phoneNumber']");
+    const firstNameInput = document.getElementById("FNAME");
+    const lastNameInput = document.getElementById("LNAME");
+    const emailInput = document.querySelector("input[name='ContactEmail']");
+    const phoneInput = document.querySelector("input[name='Phon_Num']");
     const urlInputs = {
         facebook: document.querySelector("input[name='facebook']"),
         instagram: document.querySelector("input[name='instagram']"),
-        github: document.querySelector("input[name='Github']"),
-        linkedin: document.querySelector("input[name='LinkedIn']"),
-        other: document.querySelector("input[name='Other']")
+        github: document.querySelector("input[name='github']"),
+        linkedin: document.querySelector("input[name='linkedin']"),
+        other: document.querySelector("input[name='other']")
     };
 
     // regular expressions
@@ -100,7 +100,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // form submission event
     form.addEventListener("submit", function (event) {
-        event.preventDefault();
         let isValid = true;
 
         // validate each input field
@@ -116,6 +115,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         if (isValid) {
             form.submit(); // only submit if all validations pass
+        }
+        else {
+            event.preventDefault(); // Prevent form submission if invalid
         }
     });
 });
