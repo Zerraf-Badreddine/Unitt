@@ -1,8 +1,7 @@
 <div class="comments-section">
     <h2>Comments</h2>
     <div class="comment-in-section">
-        <?php include 'username_hover.php' ?>
-        <p>This is a comment.</p>
+        <p><a href="username">username</a> This is a comment.</p>
         <div class="post-footer">
             <div class="post-voting">
                 <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
@@ -13,7 +12,7 @@
         </div>
         <div class="replies-section">
             <div class="reply">
-                <p><?php include 'username_hover.php' ?> This is a reply.</p>
+                <p><a href="username">username</a> This is a reply.</p>
                 <div class="post-footer">
                     <div class="post-voting">
                         <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
@@ -23,7 +22,7 @@
                 </div>
             </div>
             <div class="reply">
-                <p><?php include 'username_hover.php' ?> Another reply.</p>
+                <p><a href="username">username</a> This is a reply.</p>
                 <div class="post-footer">
                     <div class="post-voting">
                         <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
@@ -39,7 +38,7 @@
         </div>
     </div>
     <div class="comment-in-section">
-        <?php include 'username_hover.php' ?>
+        <p><a href="username">username</a> This is a comment.</p>
         <p>Another comment.</p>
         <div class="post-footer">
             <div class="post-voting">

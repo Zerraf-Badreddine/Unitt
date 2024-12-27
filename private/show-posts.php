@@ -66,16 +66,13 @@ if ($result->num_rows > 0) {
         echo '<div class="post" data-post-id="' . $post_id . '">';
 
         $post_class = '';
-        $link_href = '';
+        $link_href = '../posts/post.php?id=' . $post_id;
         if (!empty($images)) {
             $post_class = 'image-post';
-            $link_href = '../homepage/pic-post-ex.php?id=' . $post_id;
         } elseif (!empty($post_link)) {
             $post_class = 'link-post';
-            $link_href = '../homepage/text-post-ex.php?id=' . $post_id;
         } else {
             $post_class = 'text-post';
-            $link_href = '../homepage/text-post-ex.php?id=' . $post_id;
         }
 
         echo '
