@@ -111,6 +111,7 @@
 
 .comment-textarea {
     width: 100%;
+    height: 37px;
     padding: 10px;
     background-color: var(--color-light-dark);
     border: 1px solid var(--color-gray-alt);
@@ -135,12 +136,11 @@
     background-color: var(--color-second);
     color: var(--color-white);
     border: none;
-    padding: 5px 10px;
+    padding: 10px;
     font-size: 14px;
     border-radius: 5px;
     cursor: pointer;
     transition: .2s;
-    margin-top: 10px;
 }
 
 .post-comment-btn:hover {

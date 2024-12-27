@@ -1,4 +1,5 @@
 <?php
+session_start();
 include '../../private/db_connection.php';
 
 if (!isset($_GET['id']) || empty($_GET['id'])) {
@@ -65,7 +66,66 @@ if ($result->num_rows > 0) {
 } else {
     die("Post not found.");
 }
+
+$comment_query = "
+SELECT
+    pc.ID AS comment_id,
+    pc.Content AS comment_content,
+    pc.UploadTime AS comment_upload_time,
+    CONCAT(u.fname, ' ', u.lname) AS comment_owner,
+    u.USERID AS comment_owner_id,
+    (
+        SELECT COALESCE(SUM(v.Value), 0)
+        FROM VOTE v
+        WHERE v.VotedOnID = pc.ID AND v.Type = 'Comment'
+    ) AS comment_vote_count
+FROM
+    POST_COMMENT pc
+LEFT JOIN USER u ON pc.Owner = u.USERID
+WHERE
+    pc.PostID = $post_id
+ORDER BY pc.UploadTime DESC
+";
+
+$comment_result = $conn->query($comment_query);
+
+$comments = [];
+if ($comment_result->num_rows > 0) {
+    while ($comment_row = $comment_result->fetch_assoc()) {
+        $comment_id = $comment_row['comment_id'];
+        $reply_query = "
+        SELECT
+            cr.ID AS reply_id,
+            cr.Content AS reply_content,
+            cr.UploadTime AS reply_upload_time,
+            CONCAT(u.fname, ' ', u.lname) AS reply_owner,
+            u.USERID AS reply_owner_id,
+            (
+                SELECT COALESCE(SUM(v.Value), 0)
+                FROM VOTE v
+                WHERE v.VotedOnID = cr.ID AND v.Type = 'Reply'
+            ) AS reply_vote_count
+        FROM
+            REPLY cr
+        LEFT JOIN USER u ON cr.Owner = u.USERID
+        WHERE
+            cr.CommentID = $comment_id
+        ORDER BY cr.UploadTime ASC";
+
+        $reply_result = $conn->query($reply_query);
+        $replies = [];
+        if ($reply_result->num_rows > 0) {
+            while ($reply_row = $reply_result->fetch_assoc()) {
+                $replies[] = $reply_row;
+            }
+        }
+        $comment_row['replies'] = $replies;
+        $comments[] = $comment_row;
+    }
+}
+
 ?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -88,6 +148,7 @@ if ($result->num_rows > 0) {
     <link
         href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
         rel="stylesheet">
+    <title><?php echo $post_title ?></title>
 </head>
 
 <body>
@@ -105,8 +166,7 @@ if ($result->num_rows > 0) {
                         <h1><?= $post_title ?></h1>
                         <p class="username-text">Posted by <span class="username"><a
                                     href="../profile/Profile.php?userid=<?= $post_owner_id ?>"><?= $post_owner ?></a></span>
-                            -
-                            <?= $formatted_time ?>
+                            - <?= $formatted_time ?>
                         </p>
                         <?php if (!empty($images)): ?>
                             <div class="image-carousel">
@@ -134,9 +194,65 @@ if ($result->num_rows > 0) {
                             </div>
                             <button class="comment" onclick="togglePostCommentBox(this)"><i
                                     class="fa-solid fa-comment"></i></button>
+                            <div class="comment-textarea-container" style="display: none;">
+                                <textarea id="comment-textarea-<?= $post_id ?>" class="comment-textarea"></textarea>
+                                <button class="post-comment-btn" onclick="submitPostComment(this)">Submit</button>
+                            </div>
                         </div>
-
                     </div>
+                    <div class="comments-section">
+                        <h2>Comments</h2>
+                        <?php if (empty($comments)): ?>
+                            <p>No comments yet. Be the first to comment!</p>
+                        <?php else: ?>
+                            <?php foreach ($comments as $comment): ?>
+                                <div class="comment-in-section">
+                                    <p>
+                                        <a href="../profile/Profile.php?userid=<?= $comment['comment_owner_id'] ?>">
+                                            <?= htmlspecialchars($comment['comment_owner']) ?>
+                                        </a>
+                                        <?= htmlspecialchars($comment['comment_content']) ?>
+                                    </p>
+                                    <div class="post-footer">
+                                        <div class="post-voting">
+                                            <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
+                                            <span class="vote-count"><?= $comment['comment_vote_count'] ?></span>
+                                            <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
+                                        </div>
+                                        <button class="comment" onclick="toggleReplyBox(this)"><i
+                                                class="fa-solid fa-comment"></i></button>
+                                    </div>
+                                    <div class="replies-section">
+                                        <?php foreach ($comment['replies'] as $reply): ?>
+                                            <div class="reply">
+                                                <p>
+                                                    <a href="../profile/Profile.php?userid=<?= $reply['reply_owner_id'] ?>">
+                                                        <?= htmlspecialchars($reply['reply_owner']) ?>
+                                                    </a>
+                                                    <?= htmlspecialchars($reply['reply_content']) ?>
+                                                </p>
+                                                <div class="post-footer">
+                                                    <div class="post-voting">
+                                                        <button class="vote-btn upvote"><i
+                                                                class="fa-solid fa-arrow-up"></i></button>
+                                                        <span class="vote-count"><?= $reply['reply_vote_count'] ?></span>
+                                                        <button class="vote-btn downvote"><i
+                                                                class="fa-solid fa-arrow-down"></i></button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        <?php endforeach; ?>
+                                    </div>
+                                    <div class="comment-textarea-container" style="display:none;">
+                                        <textarea class="comment-textarea" id="reply-textarea-<?= $comment['comment_id'] ?>"></textarea>
+                                        <button class="post-comment-btn"
+                                            onclick="submitReply(<?= $comment['comment_id'] ?>, this)">Post Reply</button>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        <?php endif; ?>
+                    </div>
+
                 </div>
             </div>
         </div>
@@ -149,6 +265,64 @@ if ($result->num_rows > 0) {
 <script src="../assets/js/single-voting.js"></script>
 <script src="../assets/js/notification_popup.js"></script>
 <script src="../assets/js/comments.js"></script>
+<script src="../assets/js/reply.js"></script>
 <script src="../assets/js/scroll-image-home.js"></script>
+<script>
+    function submitPostComment(button) {
+        const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
+        const commentContent = textarea.value.trim();
+
+        if (!commentContent) {
+            alert('Please enter a comment.');
+            return;
+        }
+
+        const postId = <?php echo $post_id; ?>;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '../../private/submit-comment.php', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const response = JSON.parse(xhr.responseText);
+                if (response.success) {
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            }
+        };
+
+        xhr.send(`post_id=${postId}&comment_content=${encodeURIComponent(commentContent)}`);
+    }
+</script>
+
+<script>
+    function submitReply(commentId, button) {
+        const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
+        const replyContent = textarea.value.trim();
+
+        if (!replyContent) {
+            alert('Please enter a reply.');
+            return;
+        }
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', '../../private/submit-reply.php', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                const response = JSON.parse(xhr.responseText);
+                if (response.success) {
+                    location.reload();
+                } else {
+                    alert(response.message);
+                }
+            }
+        };
+
+        xhr.send(`comment_id=${commentId}&reply_content=${encodeURIComponent(replyContent)}`);
+    }
+</script>
 
 </html>
