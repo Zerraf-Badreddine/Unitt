@@ -1,0 +1,31 @@
+<?php
+session_start();
+include 'db_connection.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $user_id = $_SESSION['USERID'];
+    $comment_id = intval($_POST['comment_id']);
+
+    $query = "SELECT Owner FROM POST_COMMENT WHERE ID = ?";
+    $stmt = $conn->prepare($query);
+    $stmt->bind_param('i', $comment_id);
+    $stmt->execute();
+    $stmt->bind_result($owner_id);
+    $stmt->fetch();
+    $stmt->close();
+
+    if ($owner_id != $user_id) {
+        echo json_encode(['success' => false, 'message' => 'Unauthorized action.']);
+        exit;
+    }
+
+    $delete_query = "DELETE FROM POST_COMMENT WHERE ID = ?";
+    $stmt = $conn->prepare($delete_query);
+    $stmt->bind_param('i', $comment_id);
+    $stmt->execute();
+    $stmt->close();
+
+    echo json_encode(['success' => true, 'message' => 'Comment deleted successfully.']);
+}
+?>
+
