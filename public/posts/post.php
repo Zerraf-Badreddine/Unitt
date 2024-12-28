@@ -295,9 +295,7 @@ if ($comment_result->num_rows > 0) {
 
         xhr.send(`post_id=${postId}&comment_content=${encodeURIComponent(commentContent)}`);
     }
-</script>
 
-<script>
     function submitReply(commentId, button) {
         const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
         const replyContent = textarea.value.trim();

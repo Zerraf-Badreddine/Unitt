@@ -1,4 +1,5 @@
 <?php
+
 session_start();
 
 include 'db_connection.php';
@@ -17,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['reply_content'], $_POS
 
     if (!empty($reply_content)) {
         $insert_reply_query = "
-            INSERT INTO COMMENT_REPLY (Content, UploadTime, CommentID, Owner)
+            INSERT INTO REPLY (Content, UploadTime, CommentID, Owner)
             VALUES (?, NOW(), ?, ?)
         ";
 
