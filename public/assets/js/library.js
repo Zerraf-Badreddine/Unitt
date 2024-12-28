@@ -46,77 +46,6 @@ function addModuleListeners() {
 // Call this function initially to add listeners to existing modules
 addModuleListeners();
 
-const addModuleButton = document.querySelector(".add");
-const addModuleContainer = document.querySelector(".add-module");
-const moduleSection = document.querySelector(".moduleSection");
-const overlay = document.querySelector('.no-click-container');
-
-addModuleButton.addEventListener('click', () => {
-  addModuleContainer.classList.add("add-module-active");
-  overlay.style.display = 'block'; // Show overlay to block clicks
-
-});
-
-addModuleContainer.querySelector("i").addEventListener('click', () => {
-  addModuleContainer.classList.remove("add-module-active");
-  overlay.style.display = 'none'; // Hide overlay when rename container is closed
-
-});
-
-addModuleContainer.querySelector(".done").addEventListener('click', () => {
-  const moduleName = addModuleContainer.querySelector("input").value;
-
-  if (moduleName !== '') {
-    moduleSection.innerHTML += `
-      <div class="module-title">
-      <span class="line-left"></span>
-      <span class="module-title-edit"> <input type="checkbox" class="hide exclu"><span
-          class="title-text">${moduleName}</span> <i class="fa-solid fa-angle-down"></i></span>
-      <span class="line-right"></span>
-    </div>
-    <div class="module-content">
-      <div class="course">Course</div>
-      <div class="course-content">
-        <ul class="ul-style">
-          <li class="add-content for-course"><i class="fa-solid fa-plus"></i>Add</li>
-        </ul>
-      </div>
-      <div class="worksheets">Worksheets</div>
-      <div class="worksheets-content">
-        <ul class="ul-style">
-          <li class="add-content for-worksheets"><i class="fa-solid fa-plus"></i>Add</li>
-        </ul>
-      </div>
-      <div class="books">Books</div>
-      <div class="books-content">
-        <ul class="ul-style">
-          <li class="add-content for-books"><i class="fa-solid fa-plus"></i>Add</li>
-        </ul>
-      </div>
-      <div class="resources">Resources</div>
-      <div class="resources-content">
-        <ul class="ul-style">
-          <li class="add-content for-resources"><i class="fa-solid fa-plus"></i>Add</li>
-        </ul>
-      </div>
-    </div>
-    `;
-
-    // Call the function again to add listeners to the newly added module
-    addModuleListeners();
-    contentEvent();
-    editEvent();
-    penIconAppearence();
-    removeContent();
-    removeModule();
-    rename();
-
-    addModuleContainer.classList.remove("add-module-active");
-    overlay.style.display = 'none'; // Hide overlay when rename container is closed
-
-  }
-});
-
 // Get modal elements
 const pdfModal = document.getElementById('pdfModal');
 const pdfFrame = document.getElementById('pdfFrame');
@@ -321,9 +250,17 @@ function removeContent() {
     const checkboxes = document.querySelectorAll("li p input[type='checkbox']");
     checkboxes.forEach((checkbox) => {
       if (checkbox.checked) {
+        // Create a hidden input element with the moduleId
+        const hiddenInput = document.createElement("input");
+        hiddenInput.type = "hidden";
+        hiddenInput.name = "moduleContentIdRemove[]";
+        hiddenInput.value = checkbox.closest("li").getAttribute("contentId");
+         // Append the hidden input to the trash icon's parent element
+        trashIcon.parentElement.appendChild(hiddenInput);
         //closet return the first li parent
         const parentElement = checkbox.closest("li");
         if (parentElement) {
+          trashIcon.querySelector("#deleteButton").click();
           parentElement.remove();
         }
       }
@@ -342,9 +279,20 @@ function removeModule() {
     const titleCheckboxes = document.querySelectorAll(".module-title-edit input[type='checkbox']");
     titleCheckboxes.forEach((checkbox) => {
       if (checkbox.checked) {
+
+         // Create a hidden input element with the moduleId
+         const hiddenInput = document.createElement("input");
+         hiddenInput.type = "hidden";
+         hiddenInput.name = "moduleIdRemove[]";
+         hiddenInput.value = checkbox.closest(".module-title").getAttribute("moduleId");
+
+         // Append the hidden input to the trash icon's parent element
+         trashIcon.parentElement.appendChild(hiddenInput);
+
         const moduleTitle = checkbox.closest(".module-title");
         const moduleContent = moduleTitle.nextElementSibling;
         if (moduleTitle && moduleContent) {
+          trashIcon.querySelector("#deleteButton").click();
           moduleTitle.remove();
           moduleContent.remove();
         }
@@ -386,12 +334,33 @@ function rename() {
   });
 
   renameContainer.querySelector(".done").addEventListener('click', () => {
+    const formEdit = document.querySelector(".rename-container");
+
     const checkedbox = document.querySelector('input[type="checkbox"]:checked');
     if (!checkedbox) return; // Ensure a checkbox is selected
 
     const textElement = checkedbox.parentElement.querySelector('.title-text');
     const inputField = renameContainer.querySelector("input");
 
+    formEdit.addEventListener('submit' , (event)=>{
+      // Set an error style if input is empty
+      if (inputField.value.trim() === "") {
+        event.preventDefault();
+        return;
+      } else {
+        let hiddenInput = formEdit.querySelector('#hiddenInput');
+        if(textElement.parentElement.tagName == "SPAN"){
+          hiddenInput.name = "moduleEdit";
+          hiddenInput.value = textElement.closest(".module-title").getAttribute("moduleId");
+        }
+        else{
+          hiddenInput.name = "moduleContentEdit";
+          hiddenInput.value = textElement.closest('li').getAttribute("contentId");
+        }
+        formEdit.submit();
+      }
+      })
+  
     // Set an error style if input is empty
     if (inputField.value.trim() === "") {
       inputField.classList.add("input-error");
@@ -399,6 +368,7 @@ function rename() {
     } else {
       inputField.classList.remove("input-error");
     }
+
 
     // Update only the text content in `.title-text`
     textElement.textContent = inputField.value;
@@ -426,3 +396,75 @@ const uploadForm = document.querySelector(".upload");
 exitButton.addEventListener('click', () => {
   uploadForm.classList.add("hide");
 })
+
+
+const addModuleButton = document.querySelector(".add");
+const addModuleContainer = document.querySelector(".add-module");
+const moduleSection = document.querySelector(".moduleSection");
+const overlay = document.querySelector('.no-click-container');
+
+addModuleButton.addEventListener('click', () => {
+  addModuleContainer.classList.add("add-module-active");
+  overlay.style.display = 'block'; // Show overlay to block clicks
+
+});
+
+addModuleContainer.querySelector("i").addEventListener('click', () => {
+  addModuleContainer.classList.remove("add-module-active");
+  overlay.style.display = 'none'; // Hide overlay when rename container is closed
+
+});
+
+addModuleContainer.querySelector(".done").addEventListener('click', () => {
+  const moduleName = addModuleContainer.querySelector("input").value;
+
+  if (moduleName !== '') {
+    moduleSection.innerHTML += `
+      <div class="module-title">
+      <span class="line-left"></span>
+      <span class="module-title-edit"> <input type="checkbox" class="hide exclu"><span
+          class="title-text">${moduleName}</span> <i class="fa-solid fa-angle-down"></i></span>
+      <span class="line-right"></span>
+    </div>
+    <div class="module-content">
+      <div class="course">Course</div>
+      <div class="course-content">
+        <ul class="ul-style">
+          <li class="add-content for-course"><i class="fa-solid fa-plus"></i>Add</li>
+        </ul>
+      </div>
+      <div class="worksheets">Worksheets</div>
+      <div class="worksheets-content">
+        <ul class="ul-style">
+          <li class="add-content for-worksheets"><i class="fa-solid fa-plus"></i>Add</li>
+        </ul>
+      </div>
+      <div class="books">Books</div>
+      <div class="books-content">
+        <ul class="ul-style">
+          <li class="add-content for-books"><i class="fa-solid fa-plus"></i>Add</li>
+        </ul>
+      </div>
+      <div class="resources">Resources</div>
+      <div class="resources-content">
+        <ul class="ul-style">
+          <li class="add-content for-resources"><i class="fa-solid fa-plus"></i>Add</li>
+        </ul>
+      </div>
+    </div>
+    `;
+
+    // Call the function again to add listeners to the newly added module
+    addModuleListeners();
+    contentEvent();
+    editEvent();
+    penIconAppearence();
+    removeContent();
+    removeModule();
+    rename();
+
+    addModuleContainer.classList.remove("add-module-active");
+    overlay.style.display = 'none'; // Hide overlay when rename container is closed
+
+  }
+});
