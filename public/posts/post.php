@@ -206,7 +206,7 @@ if ($comment_result->num_rows > 0) {
                             <p>No comments yet. Be the first to comment!</p>
                         <?php else: ?>
                             <?php foreach ($comments as $comment): ?>
-                                <div class="comment-in-section">
+                                <div class="comment-in-section" id="comment-<?= $comment['comment_id'] ?>">
                                     <p>
                                         <a href="../profile/Profile.php?userid=<?= $comment['comment_owner_id'] ?>">
                                             <?= htmlspecialchars($comment['comment_owner']) ?>
@@ -214,7 +214,7 @@ if ($comment_result->num_rows > 0) {
                                         <?= htmlspecialchars($comment['comment_content']) ?>
                                     </p>
                                     <div class="post-footer">
-                                        <div class="post-voting">
+                                        <div class="post-voting" data-comment-id="<?= $comment['comment_id'] ?>">
                                             <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
                                             <span class="vote-count"><?= $comment['comment_vote_count'] ?></span>
                                             <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
@@ -224,7 +224,7 @@ if ($comment_result->num_rows > 0) {
                                     </div>
                                     <div class="replies-section">
                                         <?php foreach ($comment['replies'] as $reply): ?>
-                                            <div class="reply">
+                                            <div class="reply" id="reply-<?= $reply['reply_id'] ?>">
                                                 <p>
                                                     <a href="../profile/Profile.php?userid=<?= $reply['reply_owner_id'] ?>">
                                                         <?= htmlspecialchars($reply['reply_owner']) ?>
@@ -232,7 +232,7 @@ if ($comment_result->num_rows > 0) {
                                                     <?= htmlspecialchars($reply['reply_content']) ?>
                                                 </p>
                                                 <div class="post-footer">
-                                                    <div class="post-voting">
+                                                    <div class="post-voting" data-reply-id="<?= $reply['reply_id'] ?>">
                                                         <button class="vote-btn upvote"><i
                                                                 class="fa-solid fa-arrow-up"></i></button>
                                                         <span class="vote-count"><?= $reply['reply_vote_count'] ?></span>
@@ -244,11 +244,13 @@ if ($comment_result->num_rows > 0) {
                                         <?php endforeach; ?>
                                     </div>
                                     <div class="comment-textarea-container" style="display:none;">
-                                        <textarea class="comment-textarea" id="reply-textarea-<?= $comment['comment_id'] ?>"></textarea>
+                                        <textarea class="comment-textarea"
+                                            id="reply-textarea-<?= $comment['comment_id'] ?>"></textarea>
                                         <button class="post-comment-btn"
                                             onclick="submitReply(<?= $comment['comment_id'] ?>, this)">Post Reply</button>
                                     </div>
                                 </div>
+
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </div>

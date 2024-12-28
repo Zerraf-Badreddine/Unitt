@@ -2,17 +2,32 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
   const upvoteButton = votingComponent.querySelector(".upvote");
   const downvoteButton = votingComponent.querySelector(".downvote");
   const voteCountDisplay = votingComponent.querySelector(".vote-count");
-  const postId = votingComponent.dataset.postId;
+
+  const postId =
+    votingComponent.dataset.postId ||
+    votingComponent.dataset.commentId ||
+    votingComponent.dataset.replyId;
+  const isPost = votingComponent.dataset.postId;
 
   let voteCount = parseInt(voteCountDisplay.textContent) || 0;
   let currentVote = null;
 
   function updateVoteState(vote) {
     const formData = new FormData();
-    formData.append("post_id", postId);
+    formData.append(
+      isPost
+        ? "post_id"
+        : votingComponent.dataset.commentId
+        ? "comment_id"
+        : "reply_id",
+      postId
+    );
     formData.append("vote_type", vote);
+    const endpoint = isPost
+      ? "../../private/update-vote-single.php"
+      : "../../private/update-vote-comment-reply.php";
 
-    fetch("../../private/update-vote.php", {
+    fetch(endpoint, {
       method: "POST",
       body: formData,
     })
@@ -25,7 +40,15 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
       });
   }
 
-  fetch(`../../private/check-vote.php?post_id=${postId}`)
+  fetch(
+    `../../private/check-vote-single.php?${
+      isPost
+        ? "post_id"
+        : votingComponent.dataset.commentId
+        ? "comment_id"
+        : "reply_id"
+    }=${postId}`
+  )
     .then((response) => response.json())
     .then((data) => {
       if (data.user_vote === "upvote") {
