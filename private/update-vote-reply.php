@@ -2,23 +2,12 @@
 session_start();
 include 'db_connection.php';
 
-if (isset($_SESSION['USERID']) && (isset($_POST['post_id']) || isset($_POST['comment_id']) || isset($_POST['reply_id'])) && isset($_POST['vote_type'])) {
+if (isset($_SESSION['USERID']) && isset($_POST['reply_id']) && isset($_POST['vote_type'])) {
     $userId = $_SESSION['USERID'];
     $voteType = $_POST['vote_type'];
-
-    if (isset($_POST['post_id'])) {
-        $postId = $_POST['post_id'];
-        $type = 'Post';
-        $votedOnID = $postId;
-    } elseif (isset($_POST['comment_id'])) {
-        $commentId = $_POST['comment_id'];
-        $type = 'Comment';
-        $votedOnID = $commentId;
-    } else {
-        $replyId = $_POST['reply_id'];
-        $type = 'Reply';
-        $votedOnID = $replyId;
-    }
+    $replyId = $_POST['reply_id'];
+    $type = 'Reply';
+    $votedOnID = $replyId;
 
     $conn->begin_transaction();
 
@@ -63,3 +52,5 @@ if (isset($_SESSION['USERID']) && (isset($_POST['post_id']) || isset($_POST['com
         echo json_encode(['success' => false]);
     }
 }
+?>
+

@@ -25,7 +25,9 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
     formData.append("vote_type", vote);
     const endpoint = isPost
       ? "../../private/update-vote-single.php"
-      : "../../private/update-vote-comment-reply.php";
+      : votingComponent.dataset.commentId
+      ? "../../private/update-vote-comment.php"
+      : "../../private/update-vote-reply.php";
 
     fetch(endpoint, {
       method: "POST",

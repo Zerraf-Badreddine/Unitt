@@ -208,7 +208,8 @@ if ($comment_result->num_rows > 0) {
                             <?php foreach ($comments as $comment): ?>
                                 <div class="comment-in-section" id="comment-<?= $comment['comment_id'] ?>">
                                     <p>
-                                        <a href="../profile/Profile.php?userid=<?= $comment['comment_owner_id'] ?>">
+                                        <a class="username"
+                                            href="../profile/Profile.php?userid=<?= $comment['comment_owner_id'] ?>">
                                             <?= htmlspecialchars($comment['comment_owner']) ?>
                                         </a>
                                         <?= htmlspecialchars($comment['comment_content']) ?>
@@ -226,7 +227,8 @@ if ($comment_result->num_rows > 0) {
                                         <?php foreach ($comment['replies'] as $reply): ?>
                                             <div class="reply" id="reply-<?= $reply['reply_id'] ?>">
                                                 <p>
-                                                    <a href="../profile/Profile.php?userid=<?= $reply['reply_owner_id'] ?>">
+                                                    <a class="username"
+                                                        href="../profile/Profile.php?userid=<?= $reply['reply_owner_id'] ?>">
                                                         <?= htmlspecialchars($reply['reply_owner']) ?>
                                                     </a>
                                                     <?= htmlspecialchars($reply['reply_content']) ?>
@@ -250,7 +252,6 @@ if ($comment_result->num_rows > 0) {
                                             onclick="submitReply(<?= $comment['comment_id'] ?>, this)">Post Reply</button>
                                     </div>
                                 </div>
-
                             <?php endforeach; ?>
                         <?php endif; ?>
                     </div>

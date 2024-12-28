@@ -83,3 +83,14 @@
   color: var(--color-blue-hover);
   transition: .2s;
 }
+
+.username{
+  margin-bottom: 8px;
+  color: var(--color-blue);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.username:hover{
+  color: var(--color-blue-hover);
+}
