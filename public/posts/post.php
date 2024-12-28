@@ -166,17 +166,6 @@ if ($comment_result->num_rows > 0) {
                     <div class="post">
                         <div style="display:flex; justify-content: space-between;">
                             <h1><?= $post_title ?></h1>
-                            <div class="menu-wrapper">
-                                <button class="three-dots-btn"><i class="fa-solid fa-ellipsis"></i></button>
-                                <div class="menu-popup" style="display: none;">
-                                    <?php if ($logged_in_user_id == $post_owner_id): ?>
-                                        <button class="menu-item" onclick="enableEditMode(<?= $post_id ?>)">Edit</button>
-                                        <button class="menu-item" onclick="deletePost(<?= $post_id ?>)">Delete</button>
-                                    <?php else: ?>
-                                        <button class="menu-item" onclick="reportPost(<?= $post_id ?>)">Report</button>
-                                    <?php endif; ?>
-                                </div>
-                            </div>
                         </div>
                         <p class="username-text">Posted by <span class="username"><a
                                     href="../profile/Profile.php?userid=<?= $post_owner_id ?>"><?= $post_owner ?></a></span>
@@ -376,4 +365,5 @@ if ($comment_result->num_rows > 0) {
 
 <script src="../assets/js/update-comment.js"></script>
 <script src="../assets/js/update-reply.js"></script>
+
 </html>
