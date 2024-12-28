@@ -54,6 +54,7 @@ if ($result->num_rows > 0) {
     $university_name = htmlspecialchars($row['university_name']);
     $post_link = $row['post_link'];
     $vote_count = $row['vote_count'] ?? 0;
+    $logged_in_user_id = $_SESSION['USERID'];
 
     $image_query = "SELECT File FROM POST_IMAGE WHERE PostID = $post_id";
     $image_result = $conn->query($image_query);
@@ -163,7 +164,9 @@ if ($comment_result->num_rows > 0) {
             <div class="feed-container">
                 <div class="post-container">
                     <div class="post">
-                        <h1><?= $post_title ?></h1>
+                        <div style="display:flex; justify-content: space-between;">
+                            <h1><?= $post_title ?></h1>
+                        </div>
                         <p class="username-text">Posted by <span class="username"><a
                                     href="../profile/Profile.php?userid=<?= $post_owner_id ?>"><?= $post_owner ?></a></span>
                             - <?= $formatted_time ?>
@@ -206,45 +209,74 @@ if ($comment_result->num_rows > 0) {
                             <p>No comments yet. Be the first to comment!</p>
                         <?php else: ?>
                             <?php foreach ($comments as $comment): ?>
-                                <div class="comment-in-section">
+                                <div class="comment-in-section" id="comment-<?= $comment['comment_id'] ?>">
                                     <p>
-                                        <a href="../profile/Profile.php?userid=<?= $comment['comment_owner_id'] ?>">
+                                        <a class="username"
+                                            href="../profile/Profile.php?userid=<?= $comment['comment_owner_id'] ?>">
                                             <?= htmlspecialchars($comment['comment_owner']) ?>
                                         </a>
                                         <?= htmlspecialchars($comment['comment_content']) ?>
                                     </p>
                                     <div class="post-footer">
-                                        <div class="post-voting">
+                                        <div class="post-voting" data-comment-id="<?= $comment['comment_id'] ?>">
                                             <button class="vote-btn upvote"><i class="fa-solid fa-arrow-up"></i></button>
                                             <span class="vote-count"><?= $comment['comment_vote_count'] ?></span>
                                             <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
                                         </div>
                                         <button class="comment" onclick="toggleReplyBox(this)"><i
                                                 class="fa-solid fa-comment"></i></button>
+                                        <div class="menu-wrapper">
+                                            <button class="three-dots-btn"><i class="fa-solid fa-ellipsis"></i></button>
+                                            <div class="menu-popup" style="display: none;">
+                                                <?php if ($logged_in_user_id == $comment['comment_owner_id']): ?>
+                                                    <button class="menu-item"
+                                                        onclick="enableCommentEdit(<?= $comment['comment_id'] ?>)">Edit</button>
+                                                    <button class="menu-item"
+                                                        onclick="deleteComment(<?= $comment['comment_id'] ?>)">Delete</button>
+                                                <?php else: ?>
+                                                    <button class="menu-item">Report</button>
+                                                <?php endif; ?>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="replies-section">
                                         <?php foreach ($comment['replies'] as $reply): ?>
-                                            <div class="reply">
+                                            <div class="reply" id="reply-<?= $reply['reply_id'] ?>">
                                                 <p>
-                                                    <a href="../profile/Profile.php?userid=<?= $reply['reply_owner_id'] ?>">
+                                                    <a class="username"
+                                                        href="../profile/Profile.php?userid=<?= $reply['reply_owner_id'] ?>">
                                                         <?= htmlspecialchars($reply['reply_owner']) ?>
                                                     </a>
                                                     <?= htmlspecialchars($reply['reply_content']) ?>
                                                 </p>
                                                 <div class="post-footer">
-                                                    <div class="post-voting">
+                                                    <div class="post-voting" data-reply-id="<?= $reply['reply_id'] ?>">
                                                         <button class="vote-btn upvote"><i
                                                                 class="fa-solid fa-arrow-up"></i></button>
                                                         <span class="vote-count"><?= $reply['reply_vote_count'] ?></span>
                                                         <button class="vote-btn downvote"><i
                                                                 class="fa-solid fa-arrow-down"></i></button>
                                                     </div>
+                                                    <div class="menu-wrapper">
+                                                        <button class="three-dots-btn"><i class="fa-solid fa-ellipsis"></i></button>
+                                                        <div class="menu-popup" style="display: none;">
+                                                            <?php if ($logged_in_user_id == $reply['reply_owner_id']): ?>
+                                                                <button class="menu-item"
+                                                                    onclick="enableReplyEdit(<?= $reply['reply_id'] ?>)">Edit</button>
+                                                                <button class="menu-item"
+                                                                    onclick="deleteReply(<?= $reply['reply_id'] ?>)">Delete</button>
+                                                            <?php else: ?>
+                                                                <button class="menu-item">Report</button>
+                                                            <?php endif; ?>
+                                                        </div>
+                                                    </div>
                                                 </div>
                                             </div>
                                         <?php endforeach; ?>
                                     </div>
                                     <div class="comment-textarea-container" style="display:none;">
-                                        <textarea class="comment-textarea" id="reply-textarea-<?= $comment['comment_id'] ?>"></textarea>
+                                        <textarea class="comment-textarea"
+                                            id="reply-textarea-<?= $comment['comment_id'] ?>"></textarea>
                                         <button class="post-comment-btn"
                                             onclick="submitReply(<?= $comment['comment_id'] ?>, this)">Post Reply</button>
                                     </div>
@@ -295,9 +327,7 @@ if ($comment_result->num_rows > 0) {
 
         xhr.send(`post_id=${postId}&comment_content=${encodeURIComponent(commentContent)}`);
     }
-</script>
 
-<script>
     function submitReply(commentId, button) {
         const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
         const replyContent = textarea.value.trim();
@@ -323,6 +353,17 @@ if ($comment_result->num_rows > 0) {
 
         xhr.send(`comment_id=${commentId}&reply_content=${encodeURIComponent(replyContent)}`);
     }
+
+    document.querySelectorAll('.three-dots-btn').forEach(button => {
+        button.addEventListener('click', function () {
+            const menuPopup = this.nextElementSibling;
+            menuPopup.style.display = menuPopup.style.display === 'none' || menuPopup.style.display === '' ? 'block' : 'none';
+        });
+    });
+
 </script>
+
+<script src="../assets/js/update-comment.js"></script>
+<script src="../assets/js/update-reply.js"></script>
 
 </html>

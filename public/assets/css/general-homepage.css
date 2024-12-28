@@ -74,12 +74,71 @@
   margin: 2px;
 }
 
-.link-in-post{
+.link-in-post {
   color: var(--color-blue);
-  transition: .2s;
+  transition: 0.2s;
 }
 
-.link-in-post:hover{
+.link-in-post:hover {
   color: var(--color-blue-hover);
-  transition: .2s;
+  transition: 0.2s;
+}
+
+.username {
+  margin-bottom: 8px;
+  color: var(--color-blue);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.username:hover {
+  color: var(--color-blue-hover);
+}
+
+.three-dots-btn {
+  background: none;
+  border: none;
+  color: var(--color-white);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0;
+  margin-left: 8px;
+  transition: color 0.2s;
+}
+
+.three-dots-btn:hover {
+  color: var(--color-blue);
+}
+
+.menu-wrapper {
+  position: relative;
+}
+
+.menu-popup {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 120%;
+  background-color: var(--color-light-dark);
+  border-radius: 5px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  padding: 5px;
+  z-index: 100;
+}
+
+.menu-item {
+  display: block;
+  background: none;
+  border: none;
+  color: var(--color-white);
+  padding: 8px 12px;
+  text-align: left;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.menu-item:hover {
+  background-color: var(--hover-gray);
 }
