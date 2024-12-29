@@ -43,7 +43,7 @@ function showAlert(message) {
 if (phpAlert.classList.contains("show")) {
   setTimeout(() => {
     phpAlert.classList.remove("show");
-  }, 2000);
+  }, 4000);
 }
 
 // Input validation functions
