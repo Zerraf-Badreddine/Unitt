@@ -1,57 +1,59 @@
-const filterBtns = document.querySelectorAll(".")  
+document.addEventListener("DOMContentLoaded", () => {
+  const searchBars = document.querySelectorAll(".search-bar");
+  const filterButtons = document.querySelectorAll(".filter-btn");
   
-  function filterUsers(section, role) {
-    const tableRows = section.querySelectorAll("tbody tr");
-    tableRows.forEach((row) => {
-      const userRole = row.querySelector(".role").textContent.trim().toLowerCase();
-      if (role === "all" || userRole === role) {
-        row.style.display = "";
-      } else {
-        row.style.display = "none";
-      }
-    });
+  searchBars.forEach((searchBar) => {
+    searchBar.addEventListener("input", (e) => {
+      const query = e.target.value.toLowerCase();
+      const tableRows = e.target
+        .closest(".search-filter")
+        .nextElementSibling.querySelectorAll("tbody tr");
 
-  // search users
-  function searchUsers(section, query) {
-    const tableRows = section.querySelectorAll("tbody tr");
-    tableRows.forEach((row) => {
-      const userName = row.querySelector(".info-name .name").textContent.toLowerCase();
-      if (userName.includes(query.toLowerCase())) {
-        row.style.display = "";
-      } else {
-        row.style.display = "none";
-      }
-    });
-  }
+      tableRows.forEach((row) => {
+        const name =
+          row.querySelector(".info-name")?.textContent.toLowerCase() ?? "";
+        const email =
+          row.querySelector(".email a")?.textContent.toLowerCase() ?? "";
 
-
-  function initSection(section) {
-    const searchBar = section.querySelector(".search-bar");
-    const filterButtons = section.querySelectorAll(".filter-btn");
-
-    filterButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        const role = button.textContent.trim().toLowerCase();
-        filterUsers(section, role);
-
-        filterButtons.forEach((btn) => btn.classList.remove("active"));
-        button.classList.add("active");
+        if (name.includes(query) || email.includes(query)) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
       });
     });
+  });
 
-    searchBar.addEventListener("input", () => {
-      const query = searchBar.value;
-      searchUsers(section, query);
+  filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const filterType = button.textContent.toLowerCase().trim(); // "all", "students", "teachers"
+      const tableRows = button
+        .closest(".search-filter")
+        .nextElementSibling.querySelectorAll("tbody tr");
+
+      // Log the filter type for debugging
+      console.log(`Filter type selected: ${filterType}`);
+
+      // Reset all buttons and activate the current one
+      filterButtons.forEach((btn) => btn.classList.remove("active"));
+      button.classList.add("active");
+
+      // Apply filter
+      tableRows.forEach((row) => {
+        const roleElement = row.querySelector(".role");
+        const role = roleElement
+          ? roleElement.textContent.toLowerCase().trim()
+          : "";
+
+        console.log(`Row role: ${role}`); // Debugging each row's role
+
+        // Show or hide rows based on filter
+        if (filterType === "all" || role.includes(filterType.slice(0, -1))) {
+          row.style.display = "";
+        } else {
+          row.style.display = "none";
+        }
+      });
     });
-
-    // initial show all users
-    filterUsers(section, "all");
-  }
-
-  const usersSection = document.querySelector(".users-list");
-  const bannedUsersSection = document.querySelector(".banned-users-list");
-
-  // initial users and banned users
-  initSection(usersSection);
-  initSection(bannedUsersSection);
+  });
 });
