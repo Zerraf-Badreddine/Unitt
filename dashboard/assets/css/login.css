@@ -134,7 +134,6 @@ body
     position: fixed;
     max-width: 300px;
     height: 100px;
-    background-color: rgb(239, 48, 48);
     z-index: 9999;
     top: 30px;
     left: -300px;
@@ -146,6 +145,16 @@ body
     border-radius: 5px;
     padding: 15px;
     transition: left 0.3s ease;
+}
+
+.alert.danger
+{
+    background-color: #ef3030;
+}
+
+.alert.success
+{
+    background-color: #1B9C85;
 }
 
 .alert.show
