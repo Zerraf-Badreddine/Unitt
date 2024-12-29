@@ -65,8 +65,8 @@ table tbody .date-time {
 .actions-list-popup i {
   position: absolute;
   font-size: 22px;
-  top: -2%;
-  right: -2%;
+  top: -3.5%;
+  right: -3.5%;
   color: var(--color-second);
   cursor: pointer;
 }
@@ -76,21 +76,20 @@ table tbody .date-time {
   cursor: 1;
 }
 
-.actions-list-popup p {
+.actions-list-popup .alert {
+  border: solid 0.1rem var(--color-warning);
+  padding: 0.3rem;
+  font-size: 0.9rem;
   color: var(--color-warning);
-  text-align: left;
-  font-size: 13.5px;
-  border-left: solid 0.6rem var(--color-warning);
-  width: fit-content;
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.2rem;
-  line-height: 1.4rem;
+  border-radius: 0.4rem;
+  text-align: center;
 }
 
 .actions-list-popup .selections {
   display: flex;
   flex-direction: column;
   font-size: 15px;
+  margin-top: 1.5rem;
 }
 
 .actions-list-popup .selections div {
