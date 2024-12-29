@@ -75,15 +75,15 @@ CREATE TABLE
         FOREIGN KEY (Owner) REFERENCES USER (USERID) ON DELETE CASCADE
     );
 
-ALTER TABLE VOTE ADD UNIQUE INDEX unique_vote (VotedOnID, Owner);
+ALTER TABLE VOTE ADD UNIQUE INDEX unique_vote (VotedOnID, Owner, Type);
+
 
 CREATE TABLE
     NOTIFICATIONS (
         ID INT PRIMARY KEY AUTO_INCREMENT,
         Type ENUM ('validate upload', 'comment', 'reply', 'report') NOT NULL,
         Receiver INT NOT NULL,
-        Sender INT NOT NULL,
-        NotificationLink VARCHAR(2083),
+        Sender INT,
         FOREIGN KEY (Receiver) REFERENCES USER (USERID) ON DELETE CASCADE,
         FOREIGN KEY (Sender) REFERENCES USER (USERID) ON DELETE CASCADE
     );
