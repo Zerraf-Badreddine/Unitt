@@ -57,4 +57,15 @@
     <script src="../assets/js/scroll-image-home.js"></script>
 </body>
 
+<script>
+    function openReportModal(postId) {
+        document.getElementById('reportModal').style.display = 'flex';
+        document.getElementById('reportPostId').value = postId;
+    }
+
+    function closeReportModal() {
+        document.getElementById('reportModal').style.display = 'none';
+    }
+</script>
+
 </html>

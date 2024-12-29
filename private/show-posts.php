@@ -91,7 +91,19 @@ if ($result->num_rows > 0) {
                 <div class="menu-wrapper">
                     <button class="three-dots-btn">•••</button>
                     <div class="menu-popup">
-                        <button class="menu-item">Report</button>
+                        <button class="menu-item" onclick="openReportModal('. $post_id .')">Report</button>
+                    </div>
+                    <div id="reportModal" class="modal" style="display: none;">
+                        <div class="modal-content">
+                            <span class="close-btn" onclick="closeReportModal()">&times;</span>
+                            <h2>Report Post</h2>
+                            <form id="reportForm" method="POST" action="../../private/report-post.php">
+                                <input type="hidden" name="post_id" id="reportPostId">
+                                <label for="reason">Reason:</label>
+                                <textarea name="reason" id="reason" rows="4" required></textarea>
+                                <button type="submit">Submit Report</button>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>';
