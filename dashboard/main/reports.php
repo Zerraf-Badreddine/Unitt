@@ -114,8 +114,10 @@
                 <div class="overlay">
                     <div class="actions-list-popup">
                         <i class="fa-solid fa-circle-xmark"></i>
-                        <p>reporter / violator will be notyfied by email & notification with result
-                            dending on action selection</p>
+                        <div class="alert">
+                            reporter / violator will be notyfied by email & notification with result
+                            dending on action selection
+                        </div>
 
                         <form class="selections" action="#" method="post">
                             <div class="radio-group">
