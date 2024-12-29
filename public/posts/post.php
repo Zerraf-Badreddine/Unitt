@@ -234,8 +234,27 @@ if ($comment_result->num_rows > 0) {
                                                     <button class="menu-item"
                                                         onclick="deleteComment(<?= $comment['comment_id'] ?>)">Delete</button>
                                                 <?php else: ?>
-                                                    <button class="menu-item">Report</button>
+                                                    <button class="menu-item"
+                                                        onclick="openReportModal(<?= $comment['comment_id'] ?>, 'Comment')">Report</button>
                                                 <?php endif; ?>
+                                                <div id="reportModalComment_<?= $comment['comment_id'] ?>" class="modal"
+                                                    style="display: none;">
+                                                    <div class="modal-content"
+                                                        style="position: fixed; top:50%; left:50%; transform: translate(-50%, -50%);">
+                                                        <span class="close-btn"
+                                                            onclick="closeReportModal('reportModalComment_<?= $comment['comment_id'] ?>')">&times;</span>
+                                                        <h2>Report Content</h2>
+                                                        <form id="reportFormComment" method="POST"
+                                                            action="../../private/report-handler.php">
+                                                            <input type="hidden" name="content_id" id="reportContentId">
+                                                            <input type="hidden" name="content_type" id="reportContentType">
+                                                            <label for="reason">Reason:</label>
+                                                            <textarea name="reason" id="reason" rows="4" required></textarea>
+                                                            <button type="submit">Submit Report</button>
+                                                        </form>
+                                                    </div>
+                                                </div>
+
                                             </div>
                                         </div>
                                     </div>
@@ -266,8 +285,29 @@ if ($comment_result->num_rows > 0) {
                                                                 <button class="menu-item"
                                                                     onclick="deleteReply(<?= $reply['reply_id'] ?>)">Delete</button>
                                                             <?php else: ?>
-                                                                <button class="menu-item">Report</button>
+                                                                <button class="menu-item"
+                                                                    onclick="openReportModal(<?= $reply['reply_id'] ?>, 'Reply')">Report</button>
                                                             <?php endif; ?>
+                                                            <div id="reportModalReply_<?= $reply['reply_id'] ?>" class="modal"
+                                                                style="display: none;">
+                                                                <div class="modal-content"
+                                                                    style="position: fixed; top:50%; left:50%; transform: translate(-50%, -50%);">
+                                                                    <span class="close-btn"
+                                                                        onclick="closeReportModal('reportModalReply_<?= $reply['reply_id'] ?>')">&times;</span>
+                                                                    <h2>Report Content</h2>
+                                                                    <form id="reportFormReply" method="POST"
+                                                                        action="../../private/report-handler.php">
+                                                                        <input type="hidden" name="content_id" id="reportContentId">
+                                                                        <input type="hidden" name="content_type"
+                                                                            id="reportContentType">
+                                                                        <label for="reason">Reason:</label>
+                                                                        <textarea name="reason" id="reason" rows="4"
+                                                                            required></textarea>
+                                                                        <button type="submit">Submit Report</button>
+                                                                    </form>
+                                                                </div>
+                                                            </div>
+
                                                         </div>
                                                     </div>
                                                 </div>
@@ -365,5 +405,6 @@ if ($comment_result->num_rows > 0) {
 
 <script src="../assets/js/update-comment.js"></script>
 <script src="../assets/js/update-reply.js"></script>
+<script src="../assets/js/report-comments-replies.js"></script>
 
 </html>
