@@ -1,6 +1,14 @@
 function enableReplyEdit(replyId) {
   const replyElement = document.getElementById(`reply-${replyId}`);
-  const replyContent = replyElement.querySelector("p").textContent.trim();
+  const replyParagraph = replyElement.querySelector("p");
+
+  const usernameLink = replyParagraph.querySelector("a.username");
+  const replyContent = usernameLink.nextSibling?.nodeValue?.trim();
+
+  if (!replyContent) {
+    alert("Could not retrieve reply content. Please try again.");
+    return;
+  }
 
   const editBox = document.createElement("textarea");
   editBox.value = replyContent;

@@ -1,6 +1,14 @@
 function enableCommentEdit(commentId) {
   const commentElement = document.getElementById(`comment-${commentId}`);
-  const commentContent = commentElement.querySelector("p").textContent.trim();
+  const commentParagraph = commentElement.querySelector("p");
+
+  const usernameLink = commentParagraph.querySelector("a.username");
+  const commentContent = usernameLink.nextSibling?.nodeValue?.trim();
+
+  if (!commentContent) {
+    alert("Could not retrieve comment content. Please try again.");
+    return;
+  }
 
   const editBox = document.createElement("textarea");
   editBox.value = commentContent;

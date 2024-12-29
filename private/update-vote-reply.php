@@ -5,9 +5,9 @@ include 'db_connection.php';
 if (isset($_SESSION['USERID']) && isset($_POST['reply_id']) && isset($_POST['vote_type'])) {
     $userId = $_SESSION['USERID'];
     $voteType = $_POST['vote_type'];
-    $replyId = $_POST['reply_id'];
+    $commentId = $_POST['reply_id'];
     $type = 'Reply';
-    $votedOnID = $replyId;
+    $votedOnID = $commentId;
 
     $conn->begin_transaction();
 

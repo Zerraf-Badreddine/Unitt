@@ -36,6 +36,7 @@ document.querySelectorAll(".post-voting").forEach((votingComponent) => {
       .then((response) => response.json())
       .then((data) => {
         if (data.success) {
+          console.log(data);
           voteCount = data.new_vote_count;
           voteCountDisplay.textContent = voteCount;
         }
