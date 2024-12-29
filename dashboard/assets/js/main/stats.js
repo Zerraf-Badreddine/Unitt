@@ -1,34 +1,55 @@
-// reminders
-const reminders = [
-  {
-    type: "success",
-    icon: "fa-circle-check",
-    text: "This is a reminder",
-    date: "11/2/2024, 10:00 AM",
-    admin: "Admin",
-  },
-  {
-    type: "danger",
-    icon: "fa-circle-xmark",
-    text: "This is a reminder",
-    date: "11/2/2023, 10:00 AM",
-    admin: "Admin",
-  },
-  {
-    type: "warning",
-    icon: "fa-clock",
-    text: "This is a reminder",
-    date: "11/3/2024, 10:00 AM",
-    admin: "Admin",
-  },
-  {
-    type: "success",
-    icon: "fa-circle-check",
-    text: "This is a reminder",
-    date: "2/28/2024, 10:00 AM",
-    admin: "Admin",
-  },
-];
+let reminders = [];
+
+// Function to update expired reminders
+function updateExpiredReminders() {
+  fetch("reminder_api.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ action: "updateExpired" }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.error) {
+        console.error("Error updating expired reminders:", data.error);
+      } else {
+        console.log("Expired reminders updated successfully.");
+      }
+    })
+    .catch((error) =>
+      console.error("Error updating expired reminders:", error)
+    );
+}
+
+// Fetch reminders from the server
+function fetchReminders() {
+  updateExpiredReminders(); // Ensure expired reminders are updated before fetching
+
+  fetch("reminder_api.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ action: "fetch" }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.error) {
+        console.error(data.error);
+      } else {
+        reminders = data.map((reminder) => ({
+          type: reminder.remind_status ? "danger" : "warning",
+          icon: "fa-clock",
+          text: reminder.remind_content,
+          date: reminder.remind_exp_date,
+          admin: reminder.admin_name,
+          id: reminder.remind_ID,
+        }));
+        showReminders(sortReminders(reminders, "asc"));
+      }
+    })
+    .catch((error) => console.error("Error fetching reminders:", error));
+}
+
+// Initialize reminders
+fetchReminders();
 
 const MAX_LENGTH = 100; // Set the maximum length for the reminder text
 
@@ -58,7 +79,7 @@ function showReminders(reminders) {
             </p>
           </div>
         </div>
-        <span class="duration">${reminder.date}</span>
+        <span class="duration">${reminder.date}</span> <!-- Show end date here -->
         <span>Admin:<span class="admin"> ${reminder.admin}</span></span>
       `;
     container.appendChild(remind);
@@ -124,19 +145,46 @@ function editReminder(index) {
 
   const handleClickOutside = (event) => {
     if (!event.target.closest(".text") && reminderElement.isContentEditable) {
-      if (reminderElement.textContent !== originalText) {
+      const newText = reminderElement.textContent.trim();
+
+      if (newText !== originalText) {
         const saveChanges = confirm("Do you want to save changes?");
         if (saveChanges) {
-          reminderElement.setAttribute("contenteditable", "false");
-          reminders[index].text = reminderElement.textContent;
-          showReminders(reminders);
+          // Send the updated text to the server
+          const reminderId = reminders[index].id;
+
+          fetch("reminder_api.php", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: new URLSearchParams({
+              action: "update",
+              id: reminderId,
+              content: newText,
+            }),
+          })
+            .then((response) => response.json())
+            .then((data) => {
+              if (data.error) {
+                alert(data.error);
+                reminderElement.textContent = originalText; // Revert to original text if there's an error
+              } else {
+                reminders[index].text = newText; // Update the local reminders array
+              }
+              reminderElement.setAttribute("contenteditable", "false");
+            })
+            .catch((error) => {
+              console.error("Error updating reminder:", error);
+              reminderElement.textContent = originalText; // Revert to original text if there's an error
+              reminderElement.setAttribute("contenteditable", "false");
+            });
         } else {
+          reminderElement.textContent = originalText; // Revert to original text
           reminderElement.setAttribute("contenteditable", "false");
-          showReminders(reminders);
         }
       } else {
         reminderElement.setAttribute("contenteditable", "false");
       }
+
       document.removeEventListener("click", handleClickOutside);
     }
   };
@@ -158,78 +206,162 @@ function editReminder(index) {
   reminderElement.addEventListener("keydown", function (event) {
     if (event.key === "Enter") {
       event.preventDefault();
-      if (reminderElement.textContent !== originalText) {
-        reminders[index].text = reminderElement.textContent;
-      }
-      reminderElement.setAttribute("contenteditable", "false");
-      showReminders(reminders);
-      document.removeEventListener("click", handleClickOutside);
-    }
-  });
 
-  // Add click event listener to the reminder box to stop editing without asking to save
-  const reminderBox = document.querySelector(`.remind[data-index="${index}"]`);
-  reminderBox.addEventListener("click", (event) => {
-    if (event.target === reminderBox) {
-      reminderElement.setAttribute("contenteditable", "false");
+      const newText = reminderElement.textContent.trim();
+      if (newText !== originalText) {
+        // Save changes directly on Enter
+        const reminderId = reminders[index].id;
+
+        fetch("reminder_api.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({
+            action: "update",
+            id: reminderId,
+            content: newText,
+          }),
+        })
+          .then((response) => response.json())
+          .then((data) => {
+            if (data.error) {
+              alert(data.error);
+              reminderElement.textContent = originalText; // Revert to original text if there's an error
+            } else {
+              reminders[index].text = newText; // Update the local reminders array
+            }
+            reminderElement.setAttribute("contenteditable", "false");
+          })
+          .catch((error) => {
+            console.error("Error updating reminder:", error);
+            reminderElement.textContent = originalText; // Revert to original text if there's an error
+            reminderElement.setAttribute("contenteditable", "false");
+          });
+      } else {
+        reminderElement.setAttribute("contenteditable", "false");
+      }
+
       document.removeEventListener("click", handleClickOutside);
     }
   });
 }
 
-// Delete reminder function
 function deleteReminder(index) {
   const confirmDelete = confirm(
     "Are you sure you want to delete this reminder?"
   );
   if (confirmDelete) {
-    reminders.splice(index, 1);
-    showReminders(reminders);
+    const reminderId = reminders[index].id;
+
+    fetch("reminder_api.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ action: "delete", id: reminderId }),
+    })
+      .then((response) => response.json())
+      .then((data) => {
+        if (data.error) {
+          alert(data.error);
+        } else {
+          fetchReminders(); // Refresh reminders
+        }
+      })
+      .catch((error) => console.error("Error deleting reminder:", error));
   }
+}
+
+// Function to validate the end date and time
+function isValidDate(dateString) {
+  // Regular expression to match MM/DD/YYYY, HH:MM AM/PM format
+  const regex =
+    /^(0[1-9]|1[0-2]|[1-9])\/(0[1-9]|[12][0-9]|3[01]|[1-9])\/(20[0-9]{2})\s*,?\s*(0[1-9]|1[0-2]):([0-5][0-9])\s*(AM|PM)$/i;
+  return regex.test(dateString);
+}
+
+// Function to check if the entered date is in the future
+function isFutureDate(dateString) {
+  const enteredDate = new Date(dateString);
+  const currentDate = new Date();
+  return enteredDate > currentDate;
 }
 
 // Add new reminder function
 document.getElementById("add-reminder").addEventListener("click", () => {
-  const reminderText = prompt("Enter the reminder content:");
-  if (reminderText && reminderText.trim() !== "") {
-    const newReminder = {
-      type: "success", // Default type
-      icon: "fa-circle-check", // Default icon
-      text: reminderText.trim(),
-      date: new Date().toLocaleString([], {
-        year: "numeric",
-        month: "numeric",
-        day: "numeric",
-        hour: "numeric",
-        minute: "numeric",
-      }), // Automatically set the current date and time without seconds
-      admin: "Admin", // Replace with the actual admin username if available
-    };
-    reminders.push(newReminder);
-    showReminders(reminders);
+  const content = prompt("Enter the reminder content");
+  if (content === null) {
+    // User cancelled the content prompt
+    return;
   }
+
+  const expDate = prompt("Enter the expiration date (YYYY-MM-DD HH:MM)");
+  if (expDate === null) {
+    // User cancelled the expiration date prompt
+    return;
+  }
+
+  if (!content.trim() || !expDate.trim()) {
+    alert("Content and expiration date are required!");
+    return;
+  }
+
+  // Check if the expiration date is valid and in the future
+  const currentDate = new Date();
+  const expirationDate = new Date(expDate);
+
+  if (expirationDate <= currentDate) {
+    alert("Expiration date must be grater than current date.");
+    return;
+  }
+
+  fetch("reminder_api.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ action: "add", content, exp_date: expDate }),
+  })
+    .then((response) => response.json())
+    .then((data) => {
+      if (data.error) {
+        alert(data.error);
+      } else {
+        fetchReminders(); // Refresh reminders
+      }
+    })
+    .catch((error) => console.error("Error adding reminder:", error));
 });
 
-// sort reminders by date
+// Sort reminders by priority: non-expired first, current admin's reminders first, and by expiration date
+function sortReminders(reminders, sortDirection = "desc") {
+  return reminders.sort((a, b) => {
+    const now = new Date();
+    const aExpired = new Date(a.date) < now;
+    const bExpired = new Date(b.date) < now;
+
+    // Prioritize non-expired reminders
+    if (aExpired && !bExpired) return 1;
+    if (!aExpired && bExpired) return -1;
+
+    // Within expiration status, prioritize current admin's reminders
+    if (a.admin === "You" && b.admin !== "You") return -1;
+    if (a.admin !== "You" && b.admin === "You") return 1;
+
+    // Sort by expiration date (ascending or descending)
+    const aDate = new Date(a.date);
+    const bDate = new Date(b.date);
+    return sortDirection === "desc" ? bDate - aDate : aDate - bDate;
+  });
+}
+
+// Apply sorting on sort icon click
 document.getElementById("sort-icon").addEventListener("click", (event) => {
   const icon = event.target;
   const sortDirection = icon.getAttribute("data-sort");
 
-  reminders.sort((a, b) => {
-    const aDate = new Date(a.date);
-    const bDate = new Date(b.date);
+  // Apply sorting
+  reminders = sortReminders(reminders, sortDirection);
 
-    if (sortDirection === "desc") {
-      return bDate - aDate;
-    } else {
-      return aDate - bDate;
-    }
-  });
-
-  // show reminders after sorting
+  // Show reminders after sorting
   showReminders(reminders);
 
-  // toggle sort direction and icon
+  // Toggle sort direction and icon
   if (sortDirection === "desc") {
     icon.setAttribute("data-sort", "asc");
     icon.classList.remove("fa-sort-down");
@@ -241,29 +373,24 @@ document.getElementById("sort-icon").addEventListener("click", (event) => {
   }
 });
 
-// sort reminders in descending order by default
-reminders.sort((a, b) => {
-  return new Date(b.date) - new Date(a.date);
-});
+// Set default arrow direction and sorting
+document.getElementById("sort-icon").setAttribute("data-sort", "desc");
+document.getElementById("sort-icon").classList.add("fa-sort-down");
 
-// show reminders
+// Apply default sorting on load
+reminders = sortReminders(reminders);
 showReminders(reminders);
 
-
-// show all recent operations 
+// show all recent operations
 const showAllBtn = document.getElementById("show-all-btn");
 const operations = document.getElementById("recent-op");
 
-showAllBtn.addEventListener("click", () =>
-{
-  if (operations.style.overflowY === "hidden")
-  {
+showAllBtn.addEventListener("click", () => {
+  if (operations.style.overflowY === "hidden") {
     operations.style.overflowY = "auto";
     showAllBtn.textContent = "Show less";
-  }
-  else
-  {
+  } else {
     operations.style.overflowY = "hidden";
     showAllBtn.textContent = "Show all";
   }
-})
+});
