@@ -19,6 +19,7 @@ function validateForm($username, $password)
 }
 
 $error = null;
+$success = null;
 
 // Check if the user is already logged in
 if (isset($_SESSION['username'])) {
@@ -43,23 +44,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($conn) {
       try {
         // Check if the username exists in the database
-        $stmt = $conn->prepare("SELECT password, privilege FROM USER WHERE username = :username");
+        $stmt = $conn->prepare("SELECT password, privilege, userid, IS_DEL_BAN FROM USER WHERE username = :username");
         $stmt->bindParam(':username', $username);
         $stmt->execute();
 
         if ($stmt->rowCount() === 1) {
           $user = $stmt->fetch(PDO::FETCH_ASSOC);
-          // Verify the provided password
-          if (password_verify($password, $user['password'])) {
-            // Check if the user has the required privilege level
-            if ($user['privilege'] >= 1) {
 
+          // Check if the account is deleted
+          if ($user['IS_DEL_BAN'] == 1) {
+            $error = "Invalid username or password.";
+          }
+          // Check if the account is banned
+          elseif ($user['IS_DEL_BAN'] == 2) {
+            // Fetch the ban end date and reason
+            $stmtBan = $conn->prepare("SELECT note, ban_end_date FROM banned_users WHERE USER = :userid");
+            $stmtBan->bindParam(':userid', $user['userid']);
+            $stmtBan->execute();
+            $banInfo = $stmtBan->fetch(PDO::FETCH_ASSOC);
+
+            if ($banInfo) {
+              $banEnd = $banInfo['ban_end_date'] ? " until " . date("Y-m-d H:i:s", strtotime($banInfo['ban_end_date'])) : " permanently";
+              $error = "Your account is banned" . $banEnd . ". Reason: " . htmlspecialchars($banInfo['note']);
+            } else {
+              $error = "Your account is banned.";
+            }
+          }
+          // Verify the password and privilege level
+          elseif (password_verify($password, $user['password'])) {
+            if ($user['privilege'] > 0) {
               $_SESSION['username'] = $username;
               $_SESSION['privilege'] = $user['privilege'];
+              $_SESSION['user_id'] = $user['userid'];
               $_SESSION['login_time'] = time();
-              header("Location: main");
-              exit();
+              $success = "Login successful";
+              header("refresh:2;url=main");
             } else {
+              // If user is not an admin, show generic error message
               $error = "Invalid username or password.";
             }
           } else {
@@ -69,11 +90,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
           $error = "Invalid username or password.";
         }
       } catch (PDOException $e) {
-        // Handle database errors
         $error = "An error occurred. Please try again later.";
       }
     } else {
-      // Handle connection errors
       $error = "An error occurred. Please try again later.";
     }
   }
@@ -104,6 +123,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <span><?= htmlspecialchars($error ?? ''); ?></span>
   </div>
 
+  <div id="php-alert" class="txt alert success <?= isset($success) ? 'show' : ''; ?>">
+    <i class="fa-solid fa-check"></i>
+    <span><?= htmlspecialchars($success ?? ''); ?></span>
+  </div>
 
   <form class="login-form" method="post" action="index.php">
     <div class="txt title">Login</div>
