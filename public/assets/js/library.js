@@ -1,3 +1,5 @@
+const overlay = document.querySelector('.no-click-container');
+
 // Function to apply click event listener to modules
 function addModuleListeners() {
   const moduleTitles = document.querySelectorAll(".module-title");
@@ -401,7 +403,6 @@ exitButton.addEventListener('click', () => {
 const addModuleButton = document.querySelector(".add");
 const addModuleContainer = document.querySelector(".add-module");
 const moduleSection = document.querySelector(".moduleSection");
-const overlay = document.querySelector('.no-click-container');
 
 addModuleButton.addEventListener('click', () => {
   addModuleContainer.classList.add("add-module-active");
