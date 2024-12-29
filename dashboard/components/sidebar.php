@@ -1,3 +1,31 @@
+<?php
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+if (!isset($_SESSION['username'])) {
+    header("Location: ../index.php");
+    exit();
+}
+
+$username = $_SESSION['username'];
+$privilege = $_SESSION['privilege'];
+
+switch ($privilege) {
+    case 1:
+        $role = "Admin";
+        break;
+    case 2:
+        $role = "Super Admin";
+        break;
+    default:
+        session_unset();
+        session_destroy();
+        header("Location: ../index.php");
+        exit();
+}
+?>
 <nav class="sidebar" id="sidebar">
     <div class="profile">
         <img src="https://placehold.co/40x40" alt="profile picture">
