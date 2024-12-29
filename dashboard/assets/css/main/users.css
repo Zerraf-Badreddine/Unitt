@@ -2,9 +2,10 @@
   background-color: var(--color-second);
 }
 
-.users-list .role {
+.users-list .role,
+.admins-list .privilege {
   font-size: 0.8rem;
-  font-weight: 600;
+  color: var(--secondary-text);
 }
 
 .users-list .actions {
@@ -12,15 +13,16 @@
   gap: 0.5rem;
 }
 
-.users-list .actions .btn.notification {
+.users-list .actions .btn.set-admin,
+.admins-list .actions .btn.remove-admin {
   background-color: var(--color-blue);
 }
 
-.users-list .actions .btn.ban {
+.actions .btn.ban {
   background-color: var(--color-warning);
 }
 
-.users-list .actions .btn.delete {
+.actions .btn.delete {
   background-color: var(--color-danger);
 }
 
@@ -153,17 +155,27 @@
   color: var(--color-white);
 }
 
-.banned-users-list .user-info .info .email {
+.ban-end-date {
+  font-size: 0.9rem;
+  color: var(--secondary-text);
+}
+
+.banned-users-list .user-info .info .email,
+.deleted-users-list .email {
   font-size: 0.8rem;
   color: var(--color-second);
   display: flex;
   align-items: center;
   gap: 0.3rem;
 }
+.deleted-users-list .email{
+  font-size: 0.9rem;
+}
 
-.banned-users-list .role {
+.banned-users-list .role,
+.deleted-users-list .role {
   font-size: 0.8rem;
-  font-weight: 600;
+  color: var(--secondary-text);
 }
 
 .banned-users-list .notes {
@@ -174,6 +186,17 @@
 .banned-users-list .actions .btn.ban {
   background-color: var(--color-warning);
 }
+
+.deleted-users-list {
+  margin-top: 3rem;
+}
+
+.deleted-users-list table th,
+.deleted-users-list table td {
+  padding: 1rem;
+  border-bottom: 1px solid var(--color-dark-dark);
+}
+
 
 .search-filter {
   display: flex;
@@ -213,7 +236,6 @@
   background-color: transparent;
   transition: 0.2s;
 }
-
 
 @media (max-width: 832px) {
   .sidebar {
