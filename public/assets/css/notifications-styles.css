@@ -1,140 +1,144 @@
 .notifications-sidebar {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    width: 300px;
-    padding: 15px;
-    background-color: var(--color-light-dark);
-    height: 85vh;
-    overflow-y: hidden;
-    color: var(--color-white);
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  width: 300px;
+  padding: 15px;
+  background-color: var(--color-light-dark);
+  height: 85vh;
+  overflow-y: scroll;
+  color: var(--color-white);
+}
+
+.notifications-sidebar::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
 }
 
 .notifications-sidebar a {
-    text-decoration: none;
-    color: var(--color-white);
+  text-decoration: none;
+  color: var(--color-white);
 }
 
 .notifications-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
 }
 
 .notifications-header h2 {
-    font-size: 18px;
+  font-size: 18px;
 }
 
 .mark-all-read {
-    background-color: var(--color-second);
-    border: none;
-    color: white;
-    padding: 5px 10px;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s;
+  background-color: var(--color-second);
+  border: none;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
 }
 
 .mark-all-read:hover {
-    background-color: var(--hover-gray);
+  background-color: var(--hover-gray);
 }
 
 .notifications-section {
-    margin-bottom: 10px;
+  margin-bottom: 10px;
 }
 
 .notifications-section h3 {
-    font-size: 14px;
-    margin-bottom: 10px;
+  font-size: 14px;
+  margin-bottom: 10px;
 }
 
 .notification-item {
-    display: flex;
-    align-items: center;
-    padding: 10px;
-    background-color: var(--hover-gray);
-    margin-bottom: 15px;
-    border-radius: 8px;
-    transition: background-color 0.3s;
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: var(--hover-gray);
+  margin-bottom: 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s;
 }
 
 .notification-item:hover {
-    background-color: var(--color-gray-alt);
+  background-color: var(--color-gray-alt);
 }
 
 .notification-item i {
-    font-size: 20px;
-    margin-right: 10px;
-    color: var(--color-second);
+  font-size: 20px;
+  margin-right: 10px;
+  color: var(--color-second);
 }
 
 .notification-text {
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 .notification-text p {
-    margin: 0;
-    font-size: 14px;
+  margin: 0;
+  font-size: 14px;
 }
 
 .notification-time {
-    font-size: 12px;
-    color: var(--color-gray);
+  font-size: 12px;
+  color: var(--color-gray);
 }
 
-.remove-notification{
-    background: none;
-    border: none;
+.remove-notification {
+  background: none;
+  border: none;
 }
 
-.remove-notification i{
-    height: 10px;
-    width: 10px;
+.remove-notification i {
+  height: 10px;
+  width: 10px;
 }
 
 @media screen and (max-width: 1100px) {
-    .notifications-sidebar {
-        width: 100px;
-        padding: 10px;
-    }
+  .notifications-sidebar {
+    width: 100px;
+    padding: 10px;
+  }
 
-    .notifications-header h2,
-    .notifications-section h3 {
-        display: none;
-    }
+  .notifications-header h2,
+  .notifications-section h3 {
+    display: none;
+  }
 
-    .notification-item {
-        flex-direction: column;
-        padding: auto;
-    }
+  .notification-item {
+    flex-direction: column;
+    padding: auto;
+  }
 
-    .notification-item i {
-        font-size: 18px;
-        margin: 0;
-        margin-bottom: 5px;
-    }
+  .notification-item i {
+    font-size: 18px;
+    margin: 0;
+    margin-bottom: 5px;
+  }
 
-    .notification-text p,
-    .notification-time {
-        display: none;
-    }
+  .notification-text p,
+  .notification-time {
+    display: none;
+  }
 }
 
-
 @media screen and (max-width: 800px) {
-    .container {
-        display: flex;
-        justify-self: center;
-    }
+  .container {
+    display: flex;
+    justify-self: center;
+  }
 
-    .notifications-bar.notifications-sidebar {
-        display: none;
-    }
+  .notifications-bar.notifications-sidebar {
+    display: none;
+  }
 
-    .mark-all-read {
-        background-color: transparent;
-        padding: 0px;
-    }
+  .mark-all-read {
+    background-color: transparent;
+    padding: 0px;
+  }
 }

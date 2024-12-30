@@ -112,3 +112,51 @@ CREATE TABLE
         FOREIGN KEY (ReportedUserID) REFERENCES USER (USERID) ON DELETE CASCADE,
         FOREIGN KEY (Reporter) REFERENCES USER (USERID) ON DELETE CASCADE
     );
+
+-- Insert BanNotice notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('BanNotice', NULL, 3, NULL);
+
+-- Insert NoViolation notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('NoViolation', NULL, 3, NULL);
+
+-- Insert WarningReporter notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('WarningReporter', NULL, 3, 3);
+
+-- Insert WarningReported notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('WarningReported', NULL, 3, 4);
+
+-- Insert registerAccept notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('registerAccept', NULL, 3, 5);
+
+-- Insert registerReject notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('registerReject', NULL, 3, 6);
+
+-- Insert uploadAccept notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('uploadAccept', 103, 3, 7);
+
+-- Insert uploadReject notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('uploadReject', 104, 3, 8);
