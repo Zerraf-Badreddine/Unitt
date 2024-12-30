@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connection.php';
+require 'db_connection.php';
 
 if (isset($_SESSION['USERID']) && (isset($_GET['post_id']) || isset($_GET['comment_id']) || isset($_GET['reply_id']))) {
     $userId = $_SESSION['USERID'];

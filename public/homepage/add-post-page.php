@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="en">
 
@@ -9,7 +10,6 @@
     <link rel="stylesheet" href="../assets/css/generalStyle.css">
     <link rel="stylesheet" href="../assets/css/homepage.css">
     <link rel="stylesheet" href="../assets/css/uni-noti-resp.css">
-    <link rel="stylesheet" href="../assets/css/posts-general-homepage.css">
     <link rel="stylesheet" href="../assets/css/sidebar-styles.css">
     <link rel="stylesheet" href="../assets/css/notifications-styles.css">
     <link rel="stylesheet" href="../assets/css/add-post-styles.css">

@@ -77,25 +77,86 @@ CREATE TABLE
 
 ALTER TABLE VOTE ADD UNIQUE INDEX unique_vote (VotedOnID, Owner, Type);
 
-
 CREATE TABLE
     NOTIFICATIONS (
         ID INT PRIMARY KEY AUTO_INCREMENT,
-        Type ENUM ('validate upload', 'comment', 'reply', 'report') NOT NULL,
+        Type ENUM (
+            'Comment',
+            'Reply',
+            'BanNotice',
+            'NoViolation',
+            'WarningReporter',
+            'WarningReported',
+            'registerAccept',
+            'registerReject',
+            'uploadAccept',
+            'uploadReject'
+        ) NOT NULL,
+        ContentId INT,
         Receiver INT NOT NULL,
         Sender INT,
+        NotificationTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
         FOREIGN KEY (Receiver) REFERENCES USER (USERID) ON DELETE CASCADE,
         FOREIGN KEY (Sender) REFERENCES USER (USERID) ON DELETE CASCADE
     );
 
-CREATE TABLE REPORT (
-    ID INT PRIMARY KEY AUTO_INCREMENT,
-    Type ENUM ('Post', 'Comment', 'Reply', 'User') NOT NULL,
-    Reason TEXT NOT NULL,
-    ReportedContentID INT,
-    ReportedUserID INT NOT NULL,
-    Reporter INT NOT NULL,
-    ReportTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    FOREIGN KEY (ReportedUserID) REFERENCES USER (USERID) ON DELETE CASCADE,
-    FOREIGN KEY (Reporter) REFERENCES USER (USERID) ON DELETE CASCADE
-);
+CREATE TABLE
+    REPORT (
+        ID INT PRIMARY KEY AUTO_INCREMENT,
+        Type ENUM ('Post', 'Comment', 'Reply', 'User') NOT NULL,
+        Reason TEXT NOT NULL,
+        ReportedContentID INT,
+        ReportedUserID INT NOT NULL,
+        Reporter INT NOT NULL,
+        ReportTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        FOREIGN KEY (ReportedUserID) REFERENCES USER (USERID) ON DELETE CASCADE,
+        FOREIGN KEY (Reporter) REFERENCES USER (USERID) ON DELETE CASCADE
+    );
+
+-- Insert BanNotice notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('BanNotice', NULL, 3, NULL);
+
+-- Insert NoViolation notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('NoViolation', NULL, 3, NULL);
+
+-- Insert WarningReporter notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('WarningReporter', NULL, 3, 3);
+
+-- Insert WarningReported notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('WarningReported', NULL, 3, 4);
+
+-- Insert registerAccept notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('registerAccept', NULL, 3, 5);
+
+-- Insert registerReject notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('registerReject', NULL, 3, 6);
+
+-- Insert uploadAccept notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('uploadAccept', 103, 3, 7);
+
+-- Insert uploadReject notification
+INSERT INTO
+    NOTIFICATIONS (Type, ContentId, Receiver, Sender)
+VALUES
+    ('uploadReject', 104, 3, 8);

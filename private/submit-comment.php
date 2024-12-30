@@ -1,7 +1,7 @@
 <?php
 session_start();
 
-include 'db_connection.php';
+require 'db_connection.php';
 
 header('Content-Type: application/json');
 
@@ -17,21 +17,53 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['comment_content'], $_P
     }
 
     if (!empty($comment_content)) {
-        $insert_comment_query = "
-            INSERT INTO POST_COMMENT (Content, UploadTime, PostID, Owner)
-            VALUES (?, NOW(), ?, ?)
-        ";
+        $conn->begin_transaction();
 
-        if ($stmt = $conn->prepare($insert_comment_query)) {
-            $stmt->bind_param('sii', $comment_content, $post_id, $user_id);
-            if ($stmt->execute()) {
-                echo json_encode(['success' => true, 'message' => 'Comment submitted successfully.']);
+        try {
+            $insert_comment_query = "
+                INSERT INTO POST_COMMENT (Content, UploadTime, PostID, Owner)
+                VALUES (?, NOW(), ?, ?)
+            ";
+
+            if ($stmt = $conn->prepare($insert_comment_query)) {
+                $stmt->bind_param('sii', $comment_content, $post_id, $user_id);
+                $stmt->execute();
+                $stmt->close();
             } else {
-                echo json_encode(['success' => false, 'message' => 'Failed to submit the comment.']);
+                throw new Exception('Failed to prepare comment query.');
             }
-            $stmt->close();
-        } else {
-            echo json_encode(['success' => false, 'message' => 'Database query error.']);
+
+            $post_owner_query = "SELECT Owner FROM POST WHERE ID = ?";
+            $post_owner = null;
+            if ($stmt = $conn->prepare($post_owner_query)) {
+                $stmt->bind_param('i', $post_id);
+                $stmt->execute();
+                $stmt->bind_result($post_owner);
+                $stmt->fetch();
+                $stmt->close();
+            } else {
+                throw new Exception('Failed to prepare post owner query.');
+            }
+
+            if ($post_owner && $post_owner != $user_id) {
+                $insert_notification_query = "
+                    INSERT INTO NOTIFICATIONS (Type, ContentId, Receiver, Sender, NotificationTime)
+                    VALUES ('Comment', ?, ?, ?, NOW())
+                ";
+                if ($stmt = $conn->prepare($insert_notification_query)) {
+                    $stmt->bind_param('iii', $post_id, $post_owner, $user_id);
+                    $stmt->execute();
+                    $stmt->close();
+                } else {
+                    throw new Exception('Failed to prepare notification query.');
+                }
+            }
+
+            $conn->commit();
+            echo json_encode(['success' => true, 'message' => 'Comment submitted successfully.']);
+        } catch (Exception $e) {
+            $conn->rollback();
+            echo json_encode(['success' => false, 'message' => $e->getMessage()]);
         }
     } else {
         echo json_encode(['success' => false, 'message' => 'Comment content cannot be empty.']);
@@ -39,5 +71,3 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['comment_content'], $_P
 } else {
     echo json_encode(['success' => false, 'message' => 'Invalid request.']);
 }
-?>
-

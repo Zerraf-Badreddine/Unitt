@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../../private/db_connection.php';
+require '../../private/db_connection.php';
 
 if (!isset($_GET['id']) || empty($_GET['id'])) {
     die("Invalid post ID.");
