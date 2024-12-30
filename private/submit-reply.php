@@ -25,14 +25,28 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['reply_content'], $_POS
                 VALUES (?, NOW(), ?, ?)
             ";
 
-            $reply_id = null;
             if ($stmt = $conn->prepare($insert_reply_query)) {
                 $stmt->bind_param('sii', $reply_content, $comment_id, $user_id);
                 $stmt->execute();
-                $reply_id = $stmt->insert_id;
                 $stmt->close();
             } else {
                 throw new Exception('Failed to prepare reply query.');
+            }
+
+            $post_id_query = "SELECT PostID FROM POST_COMMENT WHERE ID = ?";
+            $post_id = null;
+            if ($stmt = $conn->prepare($post_id_query)) {
+                $stmt->bind_param('i', $comment_id);
+                $stmt->execute();
+                $stmt->bind_result($post_id);
+                $stmt->fetch();
+                $stmt->close();
+            } else {
+                throw new Exception('Failed to prepare post ID query.');
+            }
+
+            if (!$post_id) {
+                throw new Exception('Post ID not found for the given comment.');
             }
 
             $comment_owner_query = "SELECT Owner FROM POST_COMMENT WHERE ID = ?";
@@ -53,7 +67,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['reply_content'], $_POS
                     VALUES ('Reply', ?, ?, ?, NOW())
                 ";
                 if ($stmt = $conn->prepare($insert_notification_query)) {
-                    $stmt->bind_param('iii', $reply_id, $comment_owner, $user_id);
+                    $stmt->bind_param('iii', $post_id, $comment_owner, $user_id);
                     $stmt->execute();
                     $stmt->close();
                 } else {

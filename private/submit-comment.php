@@ -25,11 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['comment_content'], $_P
                 VALUES (?, NOW(), ?, ?)
             ";
 
-            $comment_id = null;
             if ($stmt = $conn->prepare($insert_comment_query)) {
                 $stmt->bind_param('sii', $comment_content, $post_id, $user_id);
                 $stmt->execute();
-                $comment_id = $stmt->insert_id;
                 $stmt->close();
             } else {
                 throw new Exception('Failed to prepare comment query.');
@@ -53,7 +51,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['comment_content'], $_P
                     VALUES ('Comment', ?, ?, ?, NOW())
                 ";
                 if ($stmt = $conn->prepare($insert_notification_query)) {
-                    $stmt->bind_param('iii', $comment_id, $post_owner, $user_id);
+                    $stmt->bind_param('iii', $post_id, $post_owner, $user_id);
                     $stmt->execute();
                     $stmt->close();
                 } else {
