@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connection.php';
+require './db_connection.php';
 if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['action']) && $_POST['action'] == 'vote') {
     $post_id = $_POST['post_id'];
     $vote_value = $_POST['value'];

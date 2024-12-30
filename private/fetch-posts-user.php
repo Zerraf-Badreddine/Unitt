@@ -1,5 +1,5 @@
 <?php
-include 'db_connection.php';
+require './db_connection.php';
 
 $logged_in_user_id = $_SESSION['USERID'];
 $userid = $_GET['userid'];
