@@ -1,6 +1,6 @@
 <?php
 session_start();
-require './db_connection.php';
+require 'db_connection.php';
 
 $userId = isset($_GET['userid']) ? $_GET['userid'] : '';
 

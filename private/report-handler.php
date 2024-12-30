@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connection.php';
+require 'db_connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     if (!isset($_POST['content_id'], $_POST['content_type'], $_POST['reason']) || empty($_POST['reason'])) {

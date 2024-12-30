@@ -1,5 +1,5 @@
 <?php
-require './db_connection.php';
+require 'db_connection.php';
 
 $tag = isset($_GET['tag']) ? $_GET['tag'] : '';
 

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connection.php';
+require 'db_connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $user_id = $_SESSION['USERID'];
