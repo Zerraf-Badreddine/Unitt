@@ -77,25 +77,38 @@ CREATE TABLE
 
 ALTER TABLE VOTE ADD UNIQUE INDEX unique_vote (VotedOnID, Owner, Type);
 
-
 CREATE TABLE
     NOTIFICATIONS (
         ID INT PRIMARY KEY AUTO_INCREMENT,
-        Type ENUM ('validate upload', 'comment', 'reply', 'report') NOT NULL,
+        Type ENUM (
+            'Comment',
+            'Reply',
+            'BanNotice',
+            'NoViolation',
+            'WarningReporter',
+            'WarningReported',
+            'registerAccept',
+            'registerReject',
+            'uploadAccept',
+            'uploadReject'
+        ) NOT NULL,
+        ContentId INT,
         Receiver INT NOT NULL,
         Sender INT,
+        NotificationTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
         FOREIGN KEY (Receiver) REFERENCES USER (USERID) ON DELETE CASCADE,
         FOREIGN KEY (Sender) REFERENCES USER (USERID) ON DELETE CASCADE
     );
 
-CREATE TABLE REPORT (
-    ID INT PRIMARY KEY AUTO_INCREMENT,
-    Type ENUM ('Post', 'Comment', 'Reply', 'User') NOT NULL,
-    Reason TEXT NOT NULL,
-    ReportedContentID INT,
-    ReportedUserID INT NOT NULL,
-    Reporter INT NOT NULL,
-    ReportTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
-    FOREIGN KEY (ReportedUserID) REFERENCES USER (USERID) ON DELETE CASCADE,
-    FOREIGN KEY (Reporter) REFERENCES USER (USERID) ON DELETE CASCADE
-);
+CREATE TABLE
+    REPORT (
+        ID INT PRIMARY KEY AUTO_INCREMENT,
+        Type ENUM ('Post', 'Comment', 'Reply', 'User') NOT NULL,
+        Reason TEXT NOT NULL,
+        ReportedContentID INT,
+        ReportedUserID INT NOT NULL,
+        Reporter INT NOT NULL,
+        ReportTime TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,
+        FOREIGN KEY (ReportedUserID) REFERENCES USER (USERID) ON DELETE CASCADE,
+        FOREIGN KEY (Reporter) REFERENCES USER (USERID) ON DELETE CASCADE
+    );
