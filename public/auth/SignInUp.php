@@ -152,9 +152,9 @@ if(isValidUser() && $conn){
         $activeLink = "http://localhost/Unitt/public/auth/activateAccount.php?token=" . $activateToken . "&userid=" . $newUserId;
         $subject = "Activate Unitt account";
         $htmlContent = "
-            <h1>Ativate tour account</h1>
+            <h1>Ativate your account</h1>
             <p>click at the following link to active your acount</p>
-            <a href='$activeLink'>Activat account</a>
+            <a href='$activeLink'>Activate account</a>
             <p>If you didn't sign up in Unitt, please ignore this email</p>
         ";
         // Send the email
