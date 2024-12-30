@@ -88,8 +88,7 @@
     <div id="background-blur-container" class="background-blur"></div>
   </main>
   <script type="text/javascript" src="../assets/js/unihub_dashboard_sidebar.js" defer></script>
-  <script type="module" src="../../private/pdf_js/build/pdf.worker.mjs"></script>
-<script type="module" src="../../private/pdf_js/build/pdf.mjs"></script>
+
 </body>
 
 </html>
