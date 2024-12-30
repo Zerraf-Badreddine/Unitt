@@ -7,18 +7,23 @@
   color: var(--color-white);
 }
 
-.add-post-container h1 {
+h1 {
   text-align: center;
   color: var(--color-second);
+}
+
+.form-group {
+  margin-bottom: 20px;
 }
 
 .form-group label {
   display: block;
   font-weight: bold;
   color: var(--secondary-text);
+  margin-bottom: 5px;
 }
 
-.form-group input[type="text"],
+.form-group input,
 .form-group textarea,
 .form-group input[type="url"] {
   width: 100%;
@@ -27,15 +32,47 @@
   border: 1px solid var(--color-gray-alt);
   border-radius: 15px;
   color: var(--color-white);
+  outline: none;
+  transition: border-color 0.3s;
 }
 
-.form-group textarea {
+textarea {
   resize: none;
+}
+
+input.valid,
+textarea.valid {
+  border-color: green;
+}
+
+input.invalid,
+textarea.invalid {
+  border-color: red;
+}
+
+.error-message {
+  color: red;
+  font-size: 0.875em;
+  margin-top: 5px;
+  display: none;
+}
+
+.form-group.error .error-message {
+  display: block;
 }
 
 .button-group {
   display: flex;
-  margin-bottom: 15px;
+  border-radius: 50px;
+  margin-bottom: 20px;
+}
+
+#textButton{
+  border-radius: 20px 0 0 20px;
+}
+
+#mediaButton{
+  border-radius: 0 20px 20px 0;
 }
 
 .button-group button {
@@ -64,7 +101,8 @@
   padding: 12px;
   background-color: var(--color-second);
   border: none;
-  border-radius: 0.5rem;
+  border-radius: 15px;
+  font-weight: bold;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
 }
@@ -72,39 +110,6 @@
 .submit-btn:hover {
   background-color: var(--hover-gray);
   color: var(--color-white);
-}
-
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 10px;
-  background-color: var(--color-background);
-  border: 1px solid var(--color-gray-alt);
-  border-radius: 0.5rem;
-  color: var(--color-white);
-  outline: none;
-  transition: border-color 0.3s;
-}
-
-.form-group input.valid,
-.form-group textarea.valid {
-  border-color: green;
-}
-
-.form-group input.invalid,
-.form-group textarea.invalid {
-  border-color: red;
-}
-
-.error-message {
-  color: red;
-  font-size: 0.875em;
-  margin-top: 0.25em;
-  display: none;
-}
-
-.form-group.error .error-message {
-  display: block;
 }
 
 .img-area {
@@ -132,33 +137,14 @@
   border-color: red;
 }
 
-.img-area .icon {
-  font-size: 100px;
-}
-
-.img-area h3 {
-  font-size: 20px;
-  font-weight: 500;
+.img-area h2 {
+  font-size: 1.25em;
   margin-bottom: 6px;
+  text-align: center;
 }
 
 .img-area p {
   color: #999;
-}
-
-.img-area p span {
-  font-weight: 600;
-}
-
-.img-area img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  z-index: 100;
 }
 
 .img-area::before {
@@ -170,61 +156,59 @@
   height: 100%;
   background: rgba(0, 0, 0, 0.5);
   color: #fff;
-  font-weight: 500;
-  text-align: center;
   display: flex;
   justify-content: center;
   align-items: center;
   pointer-events: none;
   opacity: 0;
-  transition: all 0.3s ease;
-  z-index: 200;
+  transition: opacity 0.3s ease;
 }
 
-.img-area.active:hover::before {
+.img-area:hover::before {
   opacity: 1;
-}
-
-.select-image {
-  width: 100%;
-  padding: 12px;
-  background-color: var(--color-second);
-  border: none;
-  border-radius: 0.5rem;
-  cursor: pointer;
-  transition: background-color 0.2s, color 0.2s;
-}
-
-.select-image:hover {
-  background-color: var(--hover-gray);
-  color: var(--color-white);
 }
 
 .tags-container {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   gap: 10px;
   margin-bottom: 20px;
 }
 
+.tag-element,
+.tag-suggestion {
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.875em;
+  cursor: pointer;
+  transition: .3s;
+}
+
 .tag-element {
-  padding: 2px 5px;
   background-color: var(--color-second);
   color: var(--color-white);
-  border-radius: 5px;
-  font-size: small;
-  cursor: pointer;
+}
+
+.tag-element:hover {
+  background-color: var(--color-blue);
 }
 
 .tag-suggestion {
-  padding: 2px 5px;
-  background-color: var(--color-light-dark);
+  background-color: var(--color-blue);
   color: var(--color-white);
-  border-radius: 5px;
-  font-size: small;
-  cursor: pointer;
+}
+
+.tag-suggestion:hover {
+  background-color: var(--color-second);
 }
 
 #tagSearch {
-  resize: none;
+  width: 100%;
+  padding: 10px;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-gray-alt);
+  border-radius: 15px;
+  color: var(--color-white);
+  outline: none;
+  margin-bottom: 10px;
 }

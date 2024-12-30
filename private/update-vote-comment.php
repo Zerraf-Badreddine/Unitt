@@ -1,6 +1,6 @@
 <?php
 session_start();
-include_once 'db_connection.php';
+require 'db_connection.php';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $commentId = $_POST['comment_id'];

@@ -1,6 +1,6 @@
 <?php
 session_start();
-include '../../private/db_connection.php';
+require '../../private/db_connection.php';
 
 $receiverId = $_SESSION['USERID'];
 $sql = "SELECT 

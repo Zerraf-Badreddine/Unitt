@@ -1,5 +1,5 @@
 <?php
-require './db_connection.php';
+require 'db_connection.php';
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -16,7 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tags = array_map('trim', $tags);
     $uploadTime = date('Y-m-d H:i:s');
 
-    $tags = array_filter($tags, fn($tag) => !empty (trim($tag)));
+    $tags = array_filter($tags, fn($tag) => !empty(trim($tag)));
 
     $errors = [];
 
@@ -91,7 +91,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $conn->commit();
 
-            echo "Post uploaded successfully.";
+            header("Location: ../public/homepage/homepage.php");
+            exit;
+            ;
         } catch (Exception $e) {
             $conn->rollback();
             die("Error uploading post: " . $e->getMessage());

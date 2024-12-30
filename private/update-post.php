@@ -1,5 +1,5 @@
 <?php
-require './db_connection.php';
+require 'db_connection.php';
 session_start();
 
 header('Content-Type: application/json');

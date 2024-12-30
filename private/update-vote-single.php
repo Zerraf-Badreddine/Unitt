@@ -1,6 +1,6 @@
 <?php
 session_start();
-include 'db_connection.php';
+require 'db_connection.php';
 
 if (isset($_SESSION['USERID']) && isset($_POST['post_id']) && isset($_POST['vote_type'])) {
     $userId = $_SESSION['USERID'];

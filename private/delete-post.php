@@ -1,5 +1,5 @@
 <?php
-require './db_connection.php';
+require 'db_connection.php';
 
 if (isset($_POST['post_id']) && isset($_POST['user_id'])) {
     $post_id = $_POST['post_id'];
