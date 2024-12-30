@@ -255,3 +255,14 @@ h2 {
   height: 150px;
   display: block;
 }
+
+.selected-university-position {
+  height: 10rem !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+}
+
+.content-wrapper-margin {
+  margin-top: 150px !important;
+}
