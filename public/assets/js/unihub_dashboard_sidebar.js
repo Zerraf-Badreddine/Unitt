@@ -30,6 +30,16 @@ function closeAllSubMenus() {
 
 document.addEventListener("DOMContentLoaded", () => {
   // Handle dynamic button clicks
+  // Check URL parameters on page load
+const urlParams = new URLSearchParams(window.location.search);
+const universityName = urlParams.get('university_name');
+if (universityName) {
+  const universityCard = document.querySelector(`#${universityName}`);
+  if (universityCard) {
+    hideUnselectedCards(universityName);
+    fetchUniversityDetails(universityName);
+  }
+}
   const universityButtons = document.querySelectorAll(
     ".university-card .card__button"
   );
@@ -63,40 +73,39 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function fetchUniversityDetails(universityName) {
-    fetch("./php_req/fetch_university_details.php", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded", // Set content type to URL encoded
-      },
-      body: `university_name=${encodeURIComponent(universityName)}`, // Send university name in the body
+    const encodedName = encodeURIComponent(universityName);
+    
+    // Update URL without page reload
+    window.history.pushState({}, '', `?university_name=${encodedName}`);
+
+    fetch(`./php_req/fetch_university_details.php?university_name=${encodedName}`, {
+      method: "GET"
     })
       .then((response) => response.json())
       .then((data) => {
-        const universityLogo = data.logo; // Assume response contains a base64 string
+        const universityLogo = data.logo;
         const universityFullName = data.full_name;
-        const years = data.years; // Array of years
+        const years = data.years;
         const modules = data.modules;
-
-        // Update the sidebar with the selected university's name and logo
+  
         const sidebarList = document.querySelector("#sidebar ul");
         const thirdListItem = sidebarList.querySelector("li:nth-child(3)");
-
+  
         if (thirdListItem) {
           thirdListItem.innerHTML = `
-          <button class="dropdown-btn">
-            <img src="data:image/png;base64,${universityLogo}" width="24px" height="24px" draggable="false" />
-            <span>${universityName}</span>
-            <i class="reset-university fa-solid fa-xmark"></i>
-          </button>
-        `;
+            <button class="dropdown-btn">
+              <img src="data:image/png;base64,${universityLogo}" width="24px" height="24px" draggable="false" />
+              <span>${universityName}</span>
+              <i class="reset-university fa-solid fa-xmark"></i>
+            </button>
+          `;
         } else {
           console.error("The third item in the list doesn't exist!");
         }
-
-        // Update the fourth item with the years
+  
         const sideBar = document.querySelector("#sidebar ul");
         const fourthListItem_Year = sideBar.querySelector("li:nth-child(4)");
-
+  
         if (fourthListItem_Year) {
           if (years.length != 0) {
             fourthListItem_Year.querySelector("div").innerHTML = "";
@@ -110,11 +119,9 @@ document.addEventListener("DOMContentLoaded", () => {
               "<li><a>No available years</a></li>";
           }
         } else {
-          console.error(
-            "The fourth item of year in the sidebar doesn't exist!"
-          );
+          console.error("The fourth item of year in the sidebar doesn't exist!");
         }
-
+  
         const sixthListItem_Module = sidebar.querySelector("li:nth-child(6)");
         if (sixthListItem_Module) {
           if (modules.length != 0) {
@@ -132,9 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
           console.error("6th item list of module in the sidebar doesnt exist ");
         }
       })
-      .catch((error) =>
-        console.error("Error fetching university details:", error)
-      );
+      .catch((error) => console.error("Error fetching university details:", error));
   }
 });
 
@@ -364,6 +369,7 @@ document.addEventListener("DOMContentLoaded", function () {
       scrollContainers.forEach(container => {
         container.innerHTML = "";
       });
+      window.history.pushState({}, '', window.location.pathname);
     }
     // Check conditions after every interaction
     checkAndToggleContentWrapper();
