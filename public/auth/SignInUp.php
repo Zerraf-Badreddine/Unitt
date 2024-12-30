@@ -2,6 +2,38 @@
 require '../assets/db_cofiguration.php';
 session_start();
 
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
+require '../../vendor/autoload.php';
+
+function sendEmail($recipient, $subject, $htmlContent)
+{
+    $mail = new PHPMailer(true);
+
+    try {
+        $mail->isSMTP();
+        $mail->Host = 'smtp.gmail.com';
+        $mail->SMTPAuth = true;
+        $mail->Username = 'adm.unitt.db@gmail.com'; // Replace with environment variables for security
+        $mail->Password = 'csgkdoeiviogerbw';       // Replace with environment variables for security
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
+        $mail->Port = 587;
+
+        $mail->setFrom('no-reply@unitt.edu', 'UNITT');
+        $mail->addAddress($recipient);
+        $mail->isHTML(true);
+        $mail->Subject = $subject;
+        $mail->Body = $htmlContent;
+
+        $mail->send();
+        error_log("Email sent successfully to $recipient");
+    } catch (Exception $e) {
+        error_log("Failed to send email: " . $mail->ErrorInfo);
+    }
+}
+
+
 //redirect the user to the homepage if it is already login
 if(isset($_SESSION['USERID'])){
     header("Location: ../homepage/homepage.php");
@@ -49,7 +81,7 @@ function isValidUser()
 }
 }
 }
-
+$isActive = true;
 // validate login form
 if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $stmtUser = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
@@ -58,6 +90,7 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $resultUser = $stmtUser->get_result();
     if($resultUser->num_rows == 1){
         $row = $resultUser->fetch_assoc();
+        if($row["ISACTIVE"] == '1'){
         if (password_verify($_POST["loginPassword"], $row["PASSWORD"])) {                                                                
         $_SESSION["USERID"] = $row["USERID"];
         $_SESSION["FNAME"] = $row["FNAME"];
@@ -67,6 +100,10 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         header("Location: ../homepage/homepage.php");
         exit;
         }
+    }
+    else{
+        $isActive = false;
+    }
     }
 }
 
@@ -100,22 +137,30 @@ if(isValidUser() && $conn){
     $newUserId = $rowMax["max_id"] + 1;
     } 
 
+    //token to activate the account
+    $activateToken = bin2hex(random_bytes(32)); // 64-character random string
     // Insert the new user into the USER table using prepare and bind to avoid sql injection
-    $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE , JOIN_DATE , PROFILE_PIC) 
-    VALUES (?, ?, ?, ?, ?, ?, ? , ? , ?)");
-    $stmt->bind_param("isssisssb", $newUserId, $FName, $LName, $email, $universID, $Password, $userType , date("Y-m-d") , $defaultPic);
+    $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE , JOIN_DATE , PROFILE_PIC , ACTIVATETOKEN) 
+    VALUES (?, ?, ?, ?, ?, ?, ? , ? , ? , ?)");
+    $stmt->bind_param("isssisssbs", $newUserId, $FName, $LName, $email, $universID, $Password, $userType , date("Y-m-d") , $defaultPic , $activateToken);
    // Send binary data for the PROFILE_PIC column
    $stmt->send_long_data(8, $defaultPic); // 8 is the index of PROFILE_PIC in the bind_param call
 
-    //store the user information in the session variable
-    $_SESSION["USERID"] = $newUserId;
-    $_SESSION["FNAME"] = $FName;
-    $_SESSION["LNAME"] = $LName;
-    $_SESSION["REGISTER_EMAIL"] = $email;
-    $_SESSION["USER_ROLE"] = $userType;
     //redirect the user to the homepage
     if ($stmt->execute()) {
-        header("Location: ../homepage/homepage.php");
+        // Prepare the email content
+        $activeLink = "http://localhost/Unitt/public/auth/activateAccount.php?token=" . $activateToken . "&userid=" . $newUserId;
+        $subject = "Activate Unitt account";
+        $htmlContent = "
+            <h1>Ativate tour account</h1>
+            <p>click at the following link to active your acount</p>
+            <a href='$activeLink'>Activat account</a>
+            <p>If you didn't sign up in Unitt, please ignore this email</p>
+        ";
+        // Send the email
+        sendEmail($email, $subject, $htmlContent);
+        header("Location: SignInUp.php");
+        $isActive = false;
         exit;
     } 
     ob_end_flush();
@@ -152,6 +197,9 @@ if(isValidUser() && $conn){
                             <label><i class="fa-solid fa-lock"></i> passowrd</label>
                             <div><a href="forgetPassword/forgetPassword.php">forget password?</a></div>
                         </div>
+                        <?php if($isActive == false){
+                            echo '<div class="invalid-in is-active">this account is not active, please check your email</div>';
+                        }?>
                         <div class="invalid-in">Invalid password or email</div>
                         <input type="submit" value="Login" id="open" class="btn solid" />
                     </form>

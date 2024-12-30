@@ -579,3 +579,7 @@ div a:hover {
     background: var(--color-second);
     border-radius: 10px;
 }
+
+.is-active{
+    display: block !important;
+}
