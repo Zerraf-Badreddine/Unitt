@@ -1,5 +1,5 @@
 <?php
-include '../../private/db_connection.php';
+require '../../private/db_connection.php';
 
 $receiverId = $_SESSION['USERID'];
 $sql = "SELECT 
@@ -36,7 +36,8 @@ $conn->close();
 <div class="notifications-sidebar">
     <div class="notifications-header">
         <h2>Notifications</h2>
-        <a id="view-all-btn" class="mark-all-read" href="../homepage/notifications.php">manage</a>
+        <a id="view-all-btn" class="mark-all-read" href="../homepage/notifications.php"
+            onclick="return checkLogin(event);">manage</a>
     </div>
 
     <?php
@@ -63,70 +64,76 @@ $conn->close();
     }
     ?>
 
-    <?php foreach ($groupedNotifications as $header => $notificationsGroup): ?>
-        <?php if (!empty($notificationsGroup)): ?>
-            <div class="notifications-section">
-                <h3><?= htmlspecialchars($header) ?></h3>
-                <?php foreach ($notificationsGroup as $notification): ?>
-                    <div class="notification-item <?= strtolower($notification['Type']) ?>-notification"
-                        id="notification-<?= $notification['ID'] ?>">
-                        <?php
-                        $icon = '';
-                        $message = '';
-                        $postLink = "../posts/post.php?id=" . htmlspecialchars($notification['ContentId']);
+    <?php if (!array_filter($groupedNotifications)): ?>
+        <div class="no-notifications">
+            <p>No notifications available.</p>
+        </div>
+    <?php else: ?>
+        <?php foreach ($groupedNotifications as $header => $notificationsGroup): ?>
+            <?php if (!empty($notificationsGroup)): ?>
+                <div class="notifications-section">
+                    <h3><?= htmlspecialchars($header) ?></h3>
+                    <?php foreach ($notificationsGroup as $notification): ?>
+                        <div class="notification-item <?= strtolower($notification['Type']) ?>-notification"
+                            id="notification-<?= $notification['ID'] ?>">
+                            <?php
+                            $icon = '';
+                            $message = '';
+                            $postLink = "../posts/post.php?id=" . htmlspecialchars($notification['ContentId']);
 
-                        switch ($notification['Type']) {
-                            case 'Comment':
-                                $icon = 'fas fa-comment';
-                                $message = "<strong>" . htmlspecialchars($notification['Sender']) . "</strong> commented on your post. <a href=\"$postLink\" class=\"notification-link\">View Post</a>";
-                                break;
-                            case 'Reply':
-                                $icon = 'fas fa-comment';
-                                $message = "<strong>" . htmlspecialchars($notification['Sender']) . "</strong> replied to your comment. <a href=\"$postLink\" class=\"notification-link\">View Post</a>";
-                                break;
-                            case 'BanNotice':
-                                $icon = 'fas fa-ban';
-                                $message = "Your account has been banned.";
-                                break;
-                            case 'NoViolation':
-                                $icon = 'fas fa-check-circle';
-                                $message = "No violation was found in your account activity.";
-                                break;
-                            case 'WarningReporter':
-                                $icon = 'fas fa-exclamation-circle';
-                                $message = "Your report was not accepted.";
-                                break;
-                            case 'WarningReported':
-                                $icon = 'fas fa-exclamation-triangle';
-                                $message = "Your activity has been reported for a warning.";
-                                break;
-                            case 'registerAccept':
-                                $icon = 'fas fa-check-circle';
-                                $message = "Your registration has been accepted.";
-                                break;
-                            case 'registerReject':
-                                $icon = 'fas fa-times-circle';
-                                $message = "Your registration has been rejected.";
-                                break;
-                            case 'uploadAccept':
-                                $icon = 'fas fa-check-circle';
-                                $message = "Your upload has been accepted.";
-                                break;
-                            case 'uploadReject':
-                                $icon = 'fas fa-times-circle';
-                                $message = "Your upload has been rejected.";
-                                break;
-                        }
-                        ?>
+                            switch ($notification['Type']) {
+                                case 'Comment':
+                                    $icon = 'fas fa-comment';
+                                    $message = "<strong>" . htmlspecialchars($notification['Sender']) . "</strong> commented on your post. <a href=\"$postLink\" class=\"notification-link\">View Post</a>";
+                                    break;
+                                case 'Reply':
+                                    $icon = 'fas fa-comment';
+                                    $message = "<strong>" . htmlspecialchars($notification['Sender']) . "</strong> replied to your comment. <a href=\"$postLink\" class=\"notification-link\">View Post</a>";
+                                    break;
+                                case 'BanNotice':
+                                    $icon = 'fas fa-ban';
+                                    $message = "Your account has been banned.";
+                                    break;
+                                case 'NoViolation':
+                                    $icon = 'fas fa-check-circle';
+                                    $message = "No violation was found in your account activity.";
+                                    break;
+                                case 'WarningReporter':
+                                    $icon = 'fas fa-exclamation-circle';
+                                    $message = "Your report was not accepted.";
+                                    break;
+                                case 'WarningReported':
+                                    $icon = 'fas fa-exclamation-triangle';
+                                    $message = "Your activity has been reported for a warning.";
+                                    break;
+                                case 'registerAccept':
+                                    $icon = 'fas fa-check-circle';
+                                    $message = "Your registration has been accepted.";
+                                    break;
+                                case 'registerReject':
+                                    $icon = 'fas fa-times-circle';
+                                    $message = "Your registration has been rejected.";
+                                    break;
+                                case 'uploadAccept':
+                                    $icon = 'fas fa-check-circle';
+                                    $message = "Your upload has been accepted.";
+                                    break;
+                                case 'uploadReject':
+                                    $icon = 'fas fa-times-circle';
+                                    $message = "Your upload has been rejected.";
+                                    break;
+                            }
+                            ?>
 
-                        <i class="<?= $icon ?>"></i>
-                        <div class="notification-text">
-                            <p><?= $message ?></p>
-                            <span class="notification-time"><?= htmlspecialchars($notification['NotificationTime']) ?></span>
+                            <i class="<?= $icon ?>"></i>
+                            <div class="notification-text">
+                                <p><?= $message ?></p>
+                                <span class="notification-time"><?= htmlspecialchars($notification['NotificationTime']) ?></span>
+                            </div>
                         </div>
-                    </div>
-                <?php endforeach; ?>
-            </div>
-        <?php endif; ?>
-    <?php endforeach; ?>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        <?php endforeach; ?>
+    <?php endif; ?>
 </div>

@@ -97,8 +97,8 @@ if ($result->num_rows > 0) {
                         <div class="modal-content">
                             <span class="close-btn" onclick="closeReportModal()">&times;</span>
                             <h2>Report Post</h2>
-                            <form id="reportForm" method="POST" action="../../private/report-post.php">
-                                <input type="hidden" name="post_id" id="reportPostId">
+                            <form action="../../private/report-post.php" method="POST">
+                                <input type="hidden" name="post_id" id="reportPostId" value="">
                                 <label for="reason">Reason:</label>
                                 <textarea name="reason" id="reason" rows="4" required></textarea>
                                 <button type="submit">Submit Report</button>

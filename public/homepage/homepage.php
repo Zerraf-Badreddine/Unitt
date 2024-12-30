@@ -29,6 +29,14 @@
 </head>
 
 <body>
+    <div class="popup-overlay" id="loginPopup">
+        <div class="popup">
+            <p>You need to log in to perform this action. Would you like to log in or continue as a guest?</p>
+            <button class="login-btn" onclick="redirectToLogin()">Log In</button>
+            <button class="guest-btn" onclick="closePopup()">Continue as Guest</button>
+        </div>
+    </div>
+
     <div class="container">
         <div class="header-section">
             <?php include '../components/navbar.php'; ?>
@@ -49,21 +57,42 @@
         <?php include '../components/uni-noti-resp.php'; ?>
     </div>
     <script src="../assets/js/homeSearch.js"></script>
-    <script src="../assets/js/voting.js"></script>
     <script src="../assets/js/username_hover.js"></script>
     <script src="../assets/js/user_post.js"></script>
     <script src="../assets/js/scroll-image-home.js"></script>
+    <?php if (isset($_SESSION['USERID'])) {
+        echo '<script src="../assets/js/voting.js"></script>';
+        echo '<script src="../assets/js/report-post.js"></script>';
+    }
+    ?>
+
+    <script>
+        function checkLogin(event) {
+            <?php if (!isset($_SESSION['USERID'])) { ?>
+                event.preventDefault();
+                event.stopPropagation();
+                document.getElementById('loginPopup').style.display = 'flex';
+                return false;
+            <?php } ?>
+            return true;
+        }
+
+        function redirectToLogin() {
+            window.location.href = '../auth/SignInUp.php';
+        }
+
+        function closePopup() {
+            document.getElementById('loginPopup').style.display = 'none';
+        }
+
+        document.querySelectorAll('.vote-btn, .create-post-btn, .menu-item').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                if (!checkLogin(e)) {
+                    e.preventDefault();
+                }
+            });
+        });
+    </script>
 </body>
-
-<script>
-    function openReportModal(postId) {
-        document.getElementById('reportModal').style.display = 'flex';
-        document.getElementById('reportPostId').value = postId;
-    }
-
-    function closeReportModal() {
-        document.getElementById('reportModal').style.display = 'none';
-    }
-</script>
 
 </html>
