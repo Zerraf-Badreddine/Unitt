@@ -111,7 +111,6 @@ function showPopup() {
     popup.classList.add("upload-popup-show");
     blurBackground.classList.add("background-blur-show");
     document.body.style.overflow = 'hidden';
-
   }
   
   function closePopup() {
