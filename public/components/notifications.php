@@ -14,7 +14,7 @@ $sql = "SELECT
             USER ON NOTIFICATIONS.Sender = USER.USERID
         WHERE 
             NOTIFICATIONS.Receiver = ? 
-            AND NOTIFICATIONS.Type IN ('Comment', 'Reply', 'BanNotice', 'NoViolation', 'WarningReporter', 'WarningReported', 'registerAccept', 'registerReject', 'uploadAccept', 'uploadReject')
+            AND NOTIFICATIONS.Type IN ('Comment', 'Reply', 'BanNotice', 'NoViolation', 'ThankReporter', 'WarningReported', 'registerAccept', 'registerReject', 'uploadAccept', 'uploadReject')
         ORDER BY 
             NOTIFICATIONS.NotificationTime DESC";
 
@@ -52,13 +52,13 @@ $conn->close();
     foreach ($notifications as $notification) {
         if (in_array($notification['Type'], ['Comment', 'Reply'])) {
             $groupedNotifications['Comments & Replies'][] = $notification;
-        } elseif ($notification['Type'] === 'BanNotice' || $notification['Type'] === 'NoViolation') {
+        } elseif (in_array($notification['Type'], ['BanNotice', 'NoViolation'])) {
             $groupedNotifications['Account Warnings'][] = $notification;
-        } elseif ($notification['Type'] === 'WarningReporter' || $notification['Type'] === 'WarningReported') {
+        } elseif ($notification['Type'] === 'ThankReporter' || $notification['Type'] === 'WarningReported') {
             $groupedNotifications['Warnings'][] = $notification;
-        } elseif ($notification['Type'] === 'registerAccept' || $notification['Type'] === 'registerReject') {
+        } elseif (in_array($notification['Type'], ['registerAccept', 'registerReject'])) {
             $groupedNotifications['Account Updates'][] = $notification;
-        } elseif ($notification['Type'] === 'uploadAccept' || $notification['Type'] === 'uploadReject') {
+        } elseif (in_array($notification['Type'], ['uploadAccept', 'uploadReject'])) {
             $groupedNotifications['Upload Status'][] = $notification;
         }
     }
@@ -92,19 +92,19 @@ $conn->close();
                                     break;
                                 case 'BanNotice':
                                     $icon = 'fas fa-ban';
-                                    $message = "Your account has been banned.";
+                                    $message = "The account you reported has been banned.";
                                     break;
                                 case 'NoViolation':
                                     $icon = 'fas fa-check-circle';
-                                    $message = "No violation was found in your account activity.";
+                                    $message = "No violation was found in the activity you reported.";
                                     break;
-                                case 'WarningReporter':
-                                    $icon = 'fas fa-exclamation-circle';
-                                    $message = "Your report was not accepted.";
+                                case 'ThankReporter':
+                                    $icon = 'fas fa-handshake';
+                                    $message = "Thank you for your report. We appreciate your efforts.";
                                     break;
                                 case 'WarningReported':
                                     $icon = 'fas fa-exclamation-triangle';
-                                    $message = "Your activity has been reported for a warning.";
+                                    $message = "Your activity has been found to violate our guidelines.";
                                     break;
                                 case 'registerAccept':
                                     $icon = 'fas fa-check-circle';
