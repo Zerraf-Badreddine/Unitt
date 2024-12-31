@@ -65,7 +65,15 @@
     pointer-events: all !important;
     user-select: all !important;
   }
-
+  #sidebar ul li:nth-child(3) svg {
+    pointer-events: all !important;
+    user-select: all !important;
+  }
+  #sidebar ul li:nth-child(3) svg.pin-university-not-selectable {
+    /* pointer-events: none !important; */
+    user-select: none !important;
+    opacity: 0.5;
+  }
   
   
   #sidebar a, #sidebar .dropdown-btn, #sidebar .logo{
@@ -233,4 +241,79 @@
   }
   .show-inline {
     display: inline;
+  }
+
+
+  .pin-succeed,.pin-fails {
+    width: 293px;
+    height: 303px;
+    border-radius: 20px;
+    background: rgba(140, 140, 140, 0.68);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    justify-content: center;
+    align-items: center;
+    display: none;
+    z-index: 120;
+  }
+  .exit-container {
+    position: absolute;
+    right: 12px;
+    top: 4px;
+    font-size: 20px;
+    cursor: pointer;
+  }
+  
+  .pin-container {
+    display: flex;
+    width: 244px;
+    flex-direction: column;
+    align-items: center;
+    gap: 21px;
+  }
+  .pin-container i {
+    font-size: 41px;
+    color: #7a5cfb; /* The blue secondary color used on the page */
+  }
+  .triangle {
+    color: #972222 !important;
+  }
+  #pin-black-text {
+    color: rgba(0, 0, 0, 0.70);
+  text-align: center;
+  font-family: Poppins;
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: normal;
+  }
+  #pin-white-text {
+    color: var(--Grays-White, #FFF);
+  text-align: center;
+  font-family: Poppins;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  width: 163px;
+  }
+  
+  .pin-popup-show {
+    display: flex;
+  }
+  .background-blur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: none;
+  }
+  .background-blur-show {
+    display: block;
   }

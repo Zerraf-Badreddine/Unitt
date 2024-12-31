@@ -43,7 +43,6 @@
         </div>
         <div class="univerces-bar sidebar">
             <?php include '../components/sidebar.php'; ?>
-
         </div>
         <div class="notifications-bar notifications-sidebar">
             <?php include '../components/notifications.php'; ?>
@@ -90,6 +89,12 @@
                 if (!checkLogin(e)) {
                     e.preventDefault();
                 }
+            });
+        });
+
+        document.addEventListener('click', function () {
+            document.querySelectorAll('.menu-popup').forEach(popup => {
+                popup.style.display = 'none';
             });
         });
     </script>

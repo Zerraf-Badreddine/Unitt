@@ -12,7 +12,6 @@ function deletePost(post_id) {
         .then(data => {
             alert(data);
             if (data === "Post deleted successfully.") {
-                // Optionally, you can remove the post from the DOM without reloading the page
                 document.getElementById('post-' + post_id).remove();
             }
         })

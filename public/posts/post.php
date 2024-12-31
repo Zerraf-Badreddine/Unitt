@@ -290,11 +290,16 @@ if ($comment_result->num_rows > 0) {
                                                     <div class="menu-wrapper">
                                                         <button class="three-dots-btn"><i class="fa-solid fa-ellipsis"></i></button>
                                                         <div class="menu-popup" style="display: none;">
-                                                            <?php if ($logged_in_user_id == $reply['reply_owner_id']): ?>
-                                                                <button class="menu-item"
-                                                                    onclick="enableReplyEdit(<?= $reply['reply_id'] ?>)">Edit</button>
-                                                                <button class="menu-item"
-                                                                    onclick="deleteReply(<?= $reply['reply_id'] ?>)">Delete</button>
+                                                            <?php if (isset($_SESSION['USERID'])): ?>
+                                                                <?php if ($logged_in_user_id == $reply['reply_owner_id']): ?>
+                                                                    <button class="menu-item"
+                                                                        onclick="enableReplyEdit(<?= $reply['reply_id'] ?>)">Edit</button>
+                                                                    <button class="menu-item"
+                                                                        onclick="deleteReply(<?= $reply['reply_id'] ?>)">Delete</button>
+                                                                <?php else: ?>
+                                                                    <button class="menu-item"
+                                                                        onclick="openReportModal(<?= $reply['reply_id'] ?>, 'Reply')">Report</button>
+                                                                <?php endif; ?>
                                                             <?php else: ?>
                                                                 <button class="menu-item"
                                                                     onclick="openReportModal(<?= $reply['reply_id'] ?>, 'Reply')">Report</button>
@@ -376,7 +381,7 @@ if ($comment_result->num_rows > 0) {
 
             if (btn.classList.contains('comment')) {
                 if (btn.classList.contains('rep')) {
-                    toggleReplyBox(e.target); 
+                    toggleReplyBox(e.target);
                 } else {
                     togglePostCommentBox(e.target);
                 }
@@ -387,6 +392,12 @@ if ($comment_result->num_rows > 0) {
         button.addEventListener('click', function () {
             const menuPopup = this.nextElementSibling;
             menuPopup.style.display = menuPopup.style.display === 'none' || menuPopup.style.display === '' ? 'block' : 'none';
+        });
+    });
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.menu-popup').forEach(popup => {
+            popup.style.display = 'none';
         });
     });
 </script>
