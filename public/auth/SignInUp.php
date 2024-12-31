@@ -82,6 +82,7 @@ function isValidUser()
 }
 }
 $isActive = true;
+$isBanned = false;
 // validate login form
 if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $stmtUser = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
@@ -90,7 +91,7 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $resultUser = $stmtUser->get_result();
     if($resultUser->num_rows == 1){
         $row = $resultUser->fetch_assoc();
-        if($row["ISACTIVE"] == '1'){
+        if($row["ISACTIVE"] == '1' && $row["IS_DEL_BAN"] == '0'){
         if (password_verify($_POST["loginPassword"], $row["PASSWORD"])) {                                                                
         $_SESSION["USERID"] = $row["USERID"];
         $_SESSION["FNAME"] = $row["FNAME"];
@@ -102,7 +103,12 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         }
     }
     else{
+        if($row["ISACTIVE"] == '0'){
         $isActive = false;
+        }
+        if($row["IS_DEL_BAN"] == '1'){
+            $isBanned = true;
+        }
     }
     }
 }
@@ -142,7 +148,7 @@ if(isValidUser() && $conn){
     // Insert the new user into the USER table using prepare and bind to avoid sql injection
     $stmt = $conn->prepare("INSERT INTO USER (FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE , JOIN_DATE , PROFILE_PIC , ACTIVATETOKEN) 
     VALUES (?, ?, ?, ?, ?, ? , ? , ? , ?)");
-    $stmt->bind_param("sssisssbs", $FName, $LName, $email, $universID, $Password, $userType , date("Y-m-d") , $defaultPic , $activateToken);
+    $stmt->bind_param("sssisssbs", $FName, $LName, $email, $universID, $Password, $userType , date("Y-m-d h:i:s") , $defaultPic , $activateToken);
    // Send binary data for the PROFILE_PIC column
    $stmt->send_long_data(7, $defaultPic); // 8 is the index of PROFILE_PIC in the bind_param call
 
@@ -206,6 +212,9 @@ if(isValidUser() && $conn){
                         </div>
                         <?php if($isActive == false){
                             echo '<div class="invalid-in is-active">this account is not active, please check your email</div>';
+                        }?>
+                        <?php if($isBanned == true){
+                            echo '<div class="invalid-in is-active">this account is banned</div>';
                         }?>
                         <div class="invalid-in">Invalid password or email</div>
                         <input type="submit" value="Login" id="open" class="btn solid" />
