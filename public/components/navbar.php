@@ -1,6 +1,6 @@
 <?php
 // Include the database connection file
-
+require '../../private/db_connection.php';
 // Start session
 
 $userId = isset($_SESSION["USERID"]) ? $_SESSION["USERID"] : null;
@@ -37,7 +37,8 @@ if ($userId) {
                 <a href="/Unitt/public/About_us/about_us.php" class="nav-link">About Us</a>
             </li>
             <li class="nav-item">
-                <a href="/Unitt/public/profile/Profile.php<?php echo isset($_SESSION["USERID"]) ? "?userid=" . $_SESSION["USERID"] : "" ?>">
+                <a
+                    href="/Unitt/public/profile/Profile.php<?php echo isset($_SESSION["USERID"]) ? "?userid=" . $_SESSION["USERID"] : "" ?>">
                     <img src="<?php echo $profilePic; ?>" alt="Profile Picture">
                 </a>
             </li>
