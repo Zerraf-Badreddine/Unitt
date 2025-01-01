@@ -1,7 +1,6 @@
 <?php
-// Include the database connection file
-require '../../private/db_connection.php';
-// Start session
+require_once __DIR__ . '/../../config.php';
+require ROOT_PATH . '/private/db_connection.php';
 
 $userId = isset($_SESSION["USERID"]) ? $_SESSION["USERID"] : null;
 
@@ -22,23 +21,22 @@ if ($userId) {
 ?>
 <header class="header">
     <nav class="navbar">
-        <a href="/Unitt/public/homepage/homepage.php" class="nav-logo">UNITT</a>
+        <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-logo">UNITT</a>
         <ul class="nav-menu">
             <li class="nav-item active">
-                <a href="/Unitt/public/homepage/homepage.php" class="nav-link">Feeds</a>
+                <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-link">Feeds</a>
             </li>
             <li class="nav-item">
-                <a href="/Unitt/public/UniHub/unihub.php" class="nav-link">UniHub</a>
+                <a href="<?php echo BASE_URL . '/UniHub/unihub.php'; ?>" class="nav-link">UniHub</a>
             </li>
             <li class="nav-item">
-                <a href="/Unitt/public/Contact_Us/contact.php" class="nav-link">Contact US</a>
+                <a href="<?php echo BASE_URL . '/Contact_Us/contact.php'; ?>" class="nav-link">Contact US</a>
             </li>
             <li class="nav-item">
-                <a href="/Unitt/public/About_us/about_us.php" class="nav-link">About Us</a>
+                <a href="<?php echo BASE_URL . '/About_us/about_us.php'; ?>" class="nav-link">About Us</a>
             </li>
             <li class="nav-item">
-                <a
-                    href="/Unitt/public/profile/Profile.php<?php echo isset($_SESSION["USERID"]) ? "?userid=" . $_SESSION["USERID"] : "" ?>">
+                <a href="<?php echo BASE_URL . '/profile/Profile.php' . (isset($_SESSION["USERID"]) ? '?userid=' . $_SESSION["USERID"] : ''); ?>">
                     <img src="<?php echo $profilePic; ?>" alt="Profile Picture">
                 </a>
             </li>
