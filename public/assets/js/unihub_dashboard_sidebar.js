@@ -231,7 +231,7 @@ document.addEventListener("DOMContentLoaded", function () {
               const cardElement = document.createElement("div");
               cardElement.classList.add("card");
               cardElement.setAttribute("data-id", card.cardId);
-              cardElement.setAttribute("data-file", card.pinedFile);
+              cardElement.setAttribute("data-file", card.uploadedFile);
               cardElement.setAttribute("data-type", card.contentType);
               const imgElement = document.createElement("img");
               imgElement.classList.add(
