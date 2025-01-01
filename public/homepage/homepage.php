@@ -1,4 +1,6 @@
-<?php session_start(); ?>
+<?php 
+include '../../private/db_connection.php';
+session_start(); ?>
 
 <!DOCTYPE html>
 <html lang="en">
