@@ -53,6 +53,9 @@ document.querySelector(".textarea-field").addEventListener("input", (e) => {
 // Form submission with AJAX
 document.getElementById('formpost').addEventListener("submit", async function(event) {
   event.preventDefault();
+  const submitButton = document.querySelector(".submit-btn"); // Assuming you have a submit button with id 'submit-btn'
+  submitButton.style.pointerEvents = "none"; // Disable clicks on the button
+  submitButton.style.opacity = "0.5"; // Apply opacity to indicate it's disabled
   
   const firstName = document.querySelector(".name-fields input:nth-child(1)");
   const lastName = document.querySelector(".name-fields input:nth-child(2)");
@@ -120,6 +123,7 @@ try {
       } else {
           console.log('Server reported failure:', jsonResult.message);
           showPopupFail();
+
       }
   } catch (jsonError) {
       console.log('Failed to parse JSON response:', result);
@@ -128,6 +132,9 @@ try {
 } catch (error) {
   console.error('Fetch Error:', error);
   showPopupFail();
+} finally {
+  submitButton.style.pointerEvents = "auto"; // Re-enable clicks on the button
+submitButton.style.opacity = "1"; // Restore the original opacity
 }
 });
 
