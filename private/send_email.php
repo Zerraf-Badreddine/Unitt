@@ -1,4 +1,5 @@
 <?php
+
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
@@ -15,7 +16,8 @@ header('Content-Type: application/json');
 // Debug received data
 error_log("Received POST data: " . print_r($_POST, true));
 
-function sendJsonResponse($success, $message) {
+function sendJsonResponse($success, $message)
+{
     $response = json_encode(['success' => $success, 'message' => $message]);
     error_log("Sending response: " . $response);
     echo $response;
@@ -25,7 +27,7 @@ function sendJsonResponse($success, $message) {
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Log the received data
     error_log("Processing POST request");
-    
+
     // Sanitize form data
     $first_name = isset($_POST['first_name']) ? htmlspecialchars($_POST['first_name']) : '';
     $last_name = isset($_POST['last_name']) ? htmlspecialchars($_POST['last_name']) : '';
@@ -61,11 +63,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // Content
         $mail->isHTML(true);
         $mail->Subject = 'Contact Form Submission';
-        $mail->Body    = "You have received a new message from:<br>
-                          Name: $first_name $last_name<br>
-                          Phone: $phone_number<br>
-                          Email: $email<br>
-                          Message: $message";
+        $mail->Body = "
+        <div style='font-family: \"Poppins\", Arial, sans-serif; line-height: 1.6; color: #333; padding: 20px; background-color: #f9f9f9; border-radius: 10px; border: 1px solid #ddd;'>
+            <h2 style='color: #7a5cfb; font-weight: 600; text-align: center; margin-bottom: 20px;'>📩 Unitt support</h2>
+            <p style='font-size: 16px; margin: 10px 0;'><strong>Name:</strong> $first_name $last_name</p>
+            <p style='font-size: 16px; margin: 10px 0;'><strong>Phone:</strong> $phone_number</p>
+            <p style='font-size: 16px; margin: 10px 0;'><strong>Email:</strong> 
+                <a href='mailto:$email' style='color: #7a5cfb; text-decoration: none;'>$email</a>
+            </p>
+            <p style='font-size: 16px; margin: 10px 0;'><strong>Message:</strong></p>
+            <div style='background: #fff; border: 1px solid #ddd; border-left: 4px solid #7a5cfb; padding: 15px; margin: 15px 0; border-radius: 5px;'>
+                $message
+            </div>
+        </div>";
+    
+
 
         // Send email
         if ($mail->send()) {
@@ -75,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             mysqli_stmt_bind_param($stmt, "sssss", $first_name, $last_name, $phone_number, $email, $message);
             mysqli_stmt_execute($stmt);
             mysqli_stmt_close($stmt);
-            
+
             sendJsonResponse(true, 'Message has been sent successfully!');
         } else {
             error_log("PHPMailer failed to send but didn't throw exception");
@@ -88,4 +100,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 } else {
     sendJsonResponse(false, 'Invalid request method.');
 }
-?>
