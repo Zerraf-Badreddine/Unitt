@@ -73,34 +73,34 @@ document.addEventListener("DOMContentLoaded", () => {
   async function checkIfPinnable(universityName) {
     try {
       // Sending a request to check_is_pinnable.php with the university name
-      const response = await fetch('./php_req/check_is_pinnable.php', {
-        method: 'POST',
+      const response = await fetch("./php_req/check_is_pinnable.php", {
+        method: "POST",
         headers: {
-          'Content-Type': 'application/json',
+          "Content-Type": "application/json",
         },
-        body: JSON.stringify({ universityName }) // Send the university name in the request body
+        body: JSON.stringify({ universityName }), // Send the university name in the request body
       });
-  
+
       const result = await response.json(); // Assuming the server returns a JSON response
       if (result.success) {
-        console.log('University is pinnable.');
-        return true;  // Success
+        console.log("University is pinnable.");
+        return true; // Success
       } else {
-        console.log('University cannot be pinned:', result.message);
+        console.log("University cannot be pinned:", result.message);
         return false; // Failure
       }
     } catch (error) {
-      console.error('Error:', error);
+      console.error("Error:", error);
       return false; // Failure due to error
     }
   }
-  
+
   async function fetchUniversityDetails(universityName) {
     const encodedName = encodeURIComponent(universityName);
-  
+
     // Update URL without page reload
     window.history.pushState({}, "", `?university_name=${encodedName}`);
-  
+
     try {
       const response = await fetch(
         `./php_req/fetch_university_details.php?university_name=${encodedName}`,
@@ -109,17 +109,16 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       );
       const data = await response.json();
-  
+
       const universityLogo = data.logo;
       const universityFullName = data.full_name;
       const years = data.years;
       const modules = data.modules;
-  
+
       const sidebarList = document.querySelector("#sidebar ul");
       const thirdListItem = sidebarList.querySelector("li:nth-child(3)");
       const isPinnable = await checkIfPinnable(universityName);
 
-  
       if (thirdListItem && isPinnable) {
         thirdListItem.innerHTML = `
           <button class="dropdown-btn">
@@ -146,10 +145,10 @@ document.addEventListener("DOMContentLoaded", () => {
       } else {
         console.error("The third item in the list doesn't exist!");
       }
-  
+
       const sideBar = document.querySelector("#sidebar ul");
       const fourthListItem_Year = sideBar.querySelector("li:nth-child(4)");
-  
+
       if (fourthListItem_Year) {
         if (years.length !== 0) {
           fourthListItem_Year.querySelector("div").innerHTML = "";
@@ -163,11 +162,9 @@ document.addEventListener("DOMContentLoaded", () => {
             "<li><a>No available years</a></li>";
         }
       } else {
-        console.error(
-          "The fourth item of year in the sidebar doesn't exist!"
-        );
+        console.error("The fourth item of year in the sidebar doesn't exist!");
       }
-  
+
       const sixthListItem_Module = sidebar.querySelector("li:nth-child(6)");
       if (sixthListItem_Module) {
         if (modules.length !== 0) {
@@ -188,7 +185,6 @@ document.addEventListener("DOMContentLoaded", () => {
       console.error("Error fetching university details:", error);
     }
   }
-  
 });
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -233,26 +229,23 @@ document.addEventListener("DOMContentLoaded", function () {
               cardElement.setAttribute("data-id", card.cardId);
               cardElement.setAttribute("data-file", card.uploadedFile);
               cardElement.setAttribute("data-type", card.contentType);
-              const imgElement = document.createElement("img");
-              imgElement.classList.add(
+
+              const canvas = document.createElement("canvas");
+              canvas.classList.add(
                 card.title.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_]/g, "")
               );
-              imgElement.src = `../assets/img/${card.title
-                .toLowerCase()
-                .replace(" ", "_")}.png`;
-              imgElement.alt = card.title;
+
               const textHolder = document.createElement("div");
               textHolder.classList.add("text-holder");
               const textElement = document.createElement("p");
               textElement.textContent = card.title;
               textHolder.appendChild(textElement);
 
-              cardElement.appendChild(imgElement);
+              cardElement.appendChild(canvas);
               cardElement.appendChild(textHolder);
               const midtermscrollContainer = document.querySelector(
                 "#midterms-section-id .scroll-container"
               );
-              console.log(midtermscrollContainer);
               const lecturescrollContainer = document.querySelector(
                 "#lectures-section-id .scroll-container"
               );
@@ -285,38 +278,61 @@ document.addEventListener("DOMContentLoaded", function () {
                 default:
                   console.error("Unknown content type:", card.contentType);
               }
-              // Add click event listener to open the PDF when the card is clicked
-              cardElement.addEventListener("click", function () {
-                const pinedFileBase64 =
-                  cardElement.getAttribute("data-file");
+                // Specify the workerSrc for pdfjsLib
+                pdfjsLib.GlobalWorkerOptions.workerSrc = '../../../private/pdf_js/build/pdf.worker.mjs';
+              // Render PDF first page to canvas
+              const pinedFileBase64 = cardElement.getAttribute("data-file");
+              const byteCharacters = atob(pinedFileBase64);
+              const byteArrays = new Uint8Array(byteCharacters.length);
 
-                // Decode the base64 file content directly into binary data
-                const byteCharacters = atob(pinedFileBase64);
-                const byteArrays = new Uint8Array(byteCharacters.length);
+              for (let i = 0; i < byteCharacters.length; i++) {
+                byteArrays[i] = byteCharacters.charCodeAt(i);
+              }
 
-                // Convert the base64 string into a byte array
-                for (let i = 0; i < byteCharacters.length; i++) {
-                  byteArrays[i] = byteCharacters.charCodeAt(i);
-                }
-
-                // Create a Blob with the proper MIME type for PDF
-                const blob = new Blob([byteArrays], {
-                  type: "application/pdf",
-                });
-
-                // Create a link to open the PDF in a new window
-                const link = document.createElement("a");
-                link.href = URL.createObjectURL(blob);
-                link.target = "_blank";
-                link.click();
+              const pdfBlob = new Blob([byteArrays], {
+                type: "application/pdf",
               });
+              const pdfUrl = URL.createObjectURL(pdfBlob);
+
+              pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
+                pdf.getPage(1).then((page) => {
+                  const context = canvas.getContext("2d");
+                  const viewport = page.getViewport({ scale: 1 });
+
+                  canvas.width = viewport.width;
+                  canvas.height = viewport.height;
+
+                  page.render({
+                    canvasContext: context,
+                    viewport: viewport,
+                  });
+                });
+              });
+
+              // Add click event listener to open the PDF in the pdf.js viewer
+              cardElement.addEventListener("click", function () {
+                const viewerUrl = `../../private/pdf_js/web/viewer.html?file=${encodeURIComponent(pdfUrl)}`;
+                window.open(viewerUrl, "_blank");
+              });
+              
             });
+            scrollContainers.forEach((container) => {
+              if (container.innerHTML === "") {
+                container.innerHTML += `
+                  <div class="empty-container">
+                  <svg aria-hidden="true" width="180px" height="180px" data-prefix="fas" data-icon="empty-set" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="svg-inline--fa fa-empty-set fa-w-16 fa-7x"><path fill="currentColor" d="M507.31 27.31L484.69 4.69c-6.25-6.25-16.38-6.25-22.63 0l-72.09 72.09C352.57 48.78 306.31 32 256 32 132.29 32 32 132.29 32 256c0 50.3 16.78 96.57 44.78 133.96l-72.09 72.1c-6.25 6.25-6.25 16.38 0 22.63l22.63 22.63c6.25 6.25 16.38 6.25 22.63 0l72.09-72.09C159.43 463.22 205.7 480 256 480c123.71 0 224-100.29 224-224 0-50.3-16.78-96.57-44.78-133.96l72.09-72.09c6.25-6.26 6.25-16.39 0-22.64zM112 256c0-79.4 64.6-144 144-144 28.11 0 54.16 8.41 76.35 22.39L134.39 332.35C120.41 310.16 112 284.11 112 256zm288 0c0 79.4-64.6 144-144 144-28.11 0-54.16-8.41-76.35-22.39L377.6 179.65C391.59 201.84 400 227.89 400 256z" class=""></path></svg>
+                  <p>We are working to fill all the modules.<br> Make sure to contribute <a href="../Contribute/contribute.php">here.</a> </p>
+                  </div>
+                `;
+              }
+              
+            });
+            contentWrapper.classList.add("show-flex");
           }
         })
         .catch((error) => {
           console.log("failed to fetch cards:", error);
         });
-      contentWrapper.classList.add("show-flex");
     } else {
       contentWrapper.classList.remove("show-flex");
     }
@@ -429,57 +445,59 @@ document.addEventListener("DOMContentLoaded", function () {
       });
       window.history.pushState({}, "", window.location.pathname);
     } else if (e.target && e.target.classList.contains("pin-university")) {
-      e.target.addEventListener("click", async function(e) {
+      e.target.addEventListener("click", async function (e) {
         // Get the university name from the sidebar
         const sidebarList = document.querySelector("#sidebar ul");
         const thirdListItem = sidebarList.querySelector("li:nth-child(3)");
         const university_name_pin = thirdListItem.querySelector("span");
         const universityName = university_name_pin.textContent.trim(); // Extract the university name
-    
+
         try {
           // Send a request to the PHP script to pin the university
-          const response = await fetch('./php_req/update_pinned_university.php', {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ universityName }) // Send university name in the request body
-          });
-    
+          const response = await fetch(
+            "./php_req/update_pinned_university.php",
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({ universityName }), // Send university name in the request body
+            }
+          );
+
           const result = await response.json(); // Assuming the server returns a JSON response
           if (result.success) {
-            console.log('University successfully pinned!');
-            alert('University successfully pinned!');
+            console.log("University successfully pinned!");
+            alert("University successfully pinned!");
           } else {
-            console.log('Error pinning university:', result.message);
-            alert('Error pinning university: ' + result.message);
+            console.log("Error pinning university:", result.message);
+            alert("Error pinning university: " + result.message);
           }
         } catch (error) {
-          console.error('Error:', error);
-          alert('An error occurred while pinning the university.');
+          console.error("Error:", error);
+          alert("An error occurred while pinning the university.");
         }
       });
     }
-    
+
     // Check conditions after every interaction
     checkAndToggleContentWrapper();
   });
 });
-
 
 function showPopupFailPin() {
   const popup = document.querySelector(".pin-fails");
   const blurBackground = document.querySelector(".background-blur");
   popup.classList.add("pin-popup-show");
   blurBackground.classList.add("background-blur-show");
-  document.body.style.overflow = 'hidden';
+  document.body.style.overflow = "hidden";
 }
 function closePopupFail() {
   const popup = document.querySelector(".pin-fails");
   const blurBackground = document.querySelector(".background-blur");
   popup.classList.remove("pin-popup-show");
   blurBackground.classList.remove("background-blur-show");
-  document.body.style.overflow = '';
+  document.body.style.overflow = "";
   console.log("Popup closed");
 }
 document.querySelector(".close-fail-popup").addEventListener("click", () => {
