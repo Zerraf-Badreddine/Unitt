@@ -15,7 +15,7 @@ $sql = "SELECT
             USER ON NOTIFICATIONS.Sender = USER.USERID
         WHERE 
             NOTIFICATIONS.Receiver = ? 
-            AND NOTIFICATIONS.Type IN ('Comment', 'Reply', 'BanNotice', 'NoViolation', 'ThankReporter', 'WarningReported', 'registerAccept', 'registerReject', 'uploadAccept', 'uploadReject')
+            AND NOTIFICATIONS.Type IN ('Comment', 'Reply', 'BanNotice', 'NoViolation', 'ThankReporter', 'WarningReported', 'registerAccept', 'registerReject', 'uploadAccept', 'uploadReject', 'newUser')
         ORDER BY 
             NOTIFICATIONS.NotificationTime DESC";
 
@@ -71,10 +71,11 @@ $conn->close();
                     <?php
                     $groupedNotifications = [
                         'Comments & Replies' => [],
-                        'Account Warnings' => [],
+                        'Report Updates' => [],
                         'Account Updates' => [],
                         'Upload Status' => [],
-                        'Gratitude Notices' => []
+                        'Gratitude Notices' => [],
+                        'Warnings' => []
                     ];
 
                     foreach ($notifications as $notification) {
@@ -82,12 +83,14 @@ $conn->close();
                             $groupedNotifications['Comments & Replies'][] = $notification;
                         } elseif (in_array($notification['Type'], ['BanNotice', 'NoViolation'])) {
                             $groupedNotifications['Account Warnings'][] = $notification;
-                        } elseif (in_array($notification['Type'], ['registerAccept', 'registerReject'])) {
+                        } elseif (in_array($notification['Type'], ['registerAccept', 'registerReject', 'newUser'])) {
                             $groupedNotifications['Account Updates'][] = $notification;
                         } elseif (in_array($notification['Type'], ['uploadAccept', 'uploadReject'])) {
                             $groupedNotifications['Upload Status'][] = $notification;
                         } elseif ($notification['Type'] === 'ThankReporter') {
                             $groupedNotifications['Gratitude Notices'][] = $notification;
+                        } elseif ($notification['Type'] === 'WarningReported') {
+                            $groupedNotifications['Warnings'][] = $notification;
                         }
                     }
                     ?>
@@ -143,6 +146,11 @@ $conn->close();
                                         case 'uploadReject':
                                             $icon = 'fas fa-times-circle';
                                             $message = "Your upload has been rejected.";
+                                            break;
+                                        case 'newUser':
+                                            $icon = 'fas fa-user-plus';
+                                            $profileLink = "../profile/Profile.php?id=" . htmlspecialchars($receiverId);
+                                            $message = "Welcome to Unitt, please finish customizing your profile. <a href=\"$profileLink\" class=\"notification-link\">View Profile</a>";
                                             break;
                                     }
                                     ?>

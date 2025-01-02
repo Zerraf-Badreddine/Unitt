@@ -388,12 +388,30 @@ if ($comment_result->num_rows > 0) {
             }
         });
     });
+
     document.querySelectorAll('.three-dots-btn').forEach(button => {
-        button.addEventListener('click', function () {
+        button.addEventListener('click', function (event) {
+            event.stopPropagation();
             const menuPopup = this.nextElementSibling;
-            menuPopup.style.display = menuPopup.style.display === 'none' || menuPopup.style.display === '' ? 'block' : 'none';
+            menuPopup.style.display = menuPopup.style.display === 'block' ? 'none' : 'block';
+            hideOtherMenus(menuPopup);
         });
     });
+
+    function hideOtherMenus(currentMenu) {
+        document.querySelectorAll('.menu-popup').forEach(menu => {
+            if (menu !== currentMenu) {
+                menu.style.display = 'none';
+            }
+        });
+    }
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.menu-popup').forEach(menu => {
+            menu.style.display = 'none';
+        });
+    });
+
 
     document.addEventListener('click', function () {
         document.querySelectorAll('.menu-popup').forEach(popup => {
