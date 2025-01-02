@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../../vendor/autoload.php';
+include "../../private/db_connection.php";
 
 use Ilovepdf\CompressTask;
 // Enable error reporting for debugging
