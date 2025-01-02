@@ -188,9 +188,19 @@ require_once '../conn.php';
                                         $lname = $row['LNAME'];
                                         $join_date = $row['JOIN_DATE'];
                                         $time_ago = timeAgo($join_date);
-
+                                        $username = strtolower(str_replace(' ', '', $fname . $lname));
+                                        $stmtPic = $conn->prepare("SELECT PROFILE_PIC FROM USER WHERE USERNAME = :username");
+                                        $stmtPic->bindParam(':username', $username);
+                                        $stmtPic->execute();
+                                        $profilePic = $stmtPic->fetch(PDO::FETCH_ASSOC);
                                         echo '<div class="user">';
-                                        echo '<img src="https://placehold.co/60x60" alt="User-img">';
+                                        if ($profilePic && $profilePic['PROFILE_PIC']) {
+                                            $profilePicBase64 = base64_encode($profilePic['PROFILE_PIC']);
+                                            echo '<img src="data:image/jpeg;base64,' . $profilePicBase64 . '" alt="User-img">';
+                                        } else {
+                                            echo '<img src="https://placehold.co/60x60" alt="User-img">';
+                                        }
+
                                         echo '<p class="user-name">' . htmlspecialchars($fname . ' ' . $lname) . '</p>';
                                         echo '<span class="duration">' . htmlspecialchars($time_ago) . '</span>';
                                         echo '</div>';
@@ -205,6 +215,7 @@ require_once '../conn.php';
                             ?>
                         </div>
                     </section>
+
 
                     <section class="recent-operations">
                         <table>
@@ -242,7 +253,7 @@ require_once '../conn.php';
                     FROM recent_operations ro
                     ORDER BY ro.op_date DESC
                     LIMIT 10"; // Limit to 10 recent operations for performance
-                                
+
                                     $stmt = $conn->prepare($query);
                                     $stmt->execute();
                                     $recentOperations = $stmt->fetchAll(PDO::FETCH_ASSOC);
