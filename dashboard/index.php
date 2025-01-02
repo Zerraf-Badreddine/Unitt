@@ -11,7 +11,7 @@ function validateForm($username, $password)
     return "Please enter a valid username.";
   }
 
-  if (!preg_match('/^[a-zA-Z0-9!@#$%^&*]{6,20}$/', $password)) {
+if (!preg_match('/.{8,}/', $password)) {
     return "Please enter a valid password.";
   }
 
