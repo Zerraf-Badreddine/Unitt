@@ -24,13 +24,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_FILES['file'])) {
     }
 
     // Collect form data
-    $user_id = $_SESSION['USERID'] ?? null; // Get user ID if logged in
-    $university_name = $_POST['university'] ?? '';
-    $year_name = $_POST['year'] ?? '';
-    $module_name = $_POST['module'] ?? '';
-    $content_type = $_POST['type'] ?? '';
-    $description = $_POST['description'] ?? '';
-    $uploaded_file = $_FILES['file'];
+    try {
+        // Check if the user is logged in
+        $user_id = $_SESSION['USERID'] ?? null;
+        if ($user_id === null) {
+            throw new Exception('You must be logged in to contribute.');
+        }
+    
+        // If user is logged in, proceed with other logic
+        $university_name = $_POST['university'] ?? '';
+        $year_name = $_POST['year'] ?? '';
+        $module_name = $_POST['module'] ?? '';
+        $content_type = $_POST['type'] ?? '';
+        $description = $_POST['description'] ?? '';
+        $uploaded_file = $_FILES['file'];
+        $title = $_POST['title'] ?? '';
+    
+        // Continue with the rest of the form validation and processing logic...
+        
+    } catch (Exception $e) {
+        // Handle the exception, e.g., return a specific error message
+        $response['error'] = $e->getMessage();
+        echo json_encode($response);
+        exit;  // Optional: Stop the script after sending the response
+    }
+    
     $title = $_POST['title'] ?? '';
 
     // Validate inputs

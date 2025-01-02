@@ -153,7 +153,7 @@ function showPopup() {
 
   document.querySelector('.upload-form').addEventListener('submit', function (e) {
     e.preventDefault(); // Prevent default form submission
-  
+
     const form = e.target; // Reference the form
     const formData = new FormData(form); // Collect all form data
     // Show uploading spinner
@@ -161,28 +161,34 @@ function showPopup() {
     const uploadStatus = document.getElementById('uploadStatus');
 
     uploadSpinner.style.display = 'block';
-  
+
     // Send the form data to PHP
     fetch('./contribute_submission.php', {
-      method: 'POST',
-      body: formData, // Send form data
+        method: 'POST',
+        body: formData, // Send form data
     })
-      .then((response) => response.json()) // Parse JSON response
-      .then((data) => {
+    .then((response) => response.json()) // Parse JSON response
+    .then((data) => {
         uploadSpinner.style.display = 'none'; // Hide spinner
         uploadStatus.style.display = 'block';
+        
         if (data.success) {
-          uploadStatus.textContent = 'Upload successful!';
-          showPopup();
+            uploadStatus.textContent = 'Upload successful!';
+            showPopup();
+        } else if (data.error === 'You must be logged in to contribute.') {
+            // If the error message is about not being logged in
+            uploadStatus.textContent = 'You must be logged in to contribute.';
+            alert('Please log in to contribute.');
         } else {
-          uploadStatus.textContent = 'Error: ' + data.error;
-          showPopupFail();
+            uploadStatus.textContent = 'Error: ' + data.error;
+            showPopupFail();
         }
-      })
-      .catch((error) => {
+    })
+    .catch((error) => {
         uploadSpinner.style.display = 'none';
         uploadStatus.style.display = 'block';
         uploadStatus.textContent = 'An error occurred: ' + error.message;
-      });
-  });
+    });
+});
+
   
