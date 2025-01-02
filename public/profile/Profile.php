@@ -48,7 +48,7 @@ if (!isset($_GET["userid"])) {
         $UserInfo["CONTACT_EMAIL"] = $row["CONTACT_EMAIL"];
         $UserInfo["PHONE_NUM"] = $row["PHONE_NUM"];
         $UserInfo["PROFILE_PIC"] = $row["PROFILE_PIC"];
-        $profilePic = "data:image/jpeg;base64," . base64_encode($UserInfo["PROFILE_PIC"]);
+        $profilePicture = "data:image/jpeg;base64," . base64_encode($UserInfo["PROFILE_PIC"]);
 
         $userLinks = $conn->prepare("SELECT * FROM PROFILE_LINKS WHERE USER_ID = ?");
         $userLinks->bind_param("i", $_GET["userid"]);
@@ -151,7 +151,7 @@ if (!isset($_GET["userid"])) {
     </header>
     <div class="container">
         <div class="profile-info">
-            <img src="<?php echo $profilePic; ?>" alt="profile-pic" id="profile-pic" />
+            <img src="<?php echo $profilePicture; ?>" alt="profile-pic" id="profile-pic" />
             <div class="info-section">
                 <div class="user-name">
                     <div class="name-container">
