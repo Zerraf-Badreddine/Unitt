@@ -75,6 +75,24 @@ if (!isset($_GET["userid"])) {
             }
         }
     }
+    else{
+        header("Location: ../homepage/homepage.php");
+        exit;
+    }
+
+    //report user
+    if($_SERVER["REQUEST_METHOD"] == "POST"){
+        if(isset($_POST["userReport"]) && isset($_POST["reason"])){
+            $stmtReport = $conn->prepare("INSERT INTO REPORT (Type , Reason , ReportedUserID , Reporter , ReportTime) VALUES (? , ? , ? , ? , ?)");
+            $reportType = "User";
+            $currentDate = date("Y-m-d H:i:s");
+            $stmtReport->bind_param("ssiis" , $reportType , $_POST["reason"] ,  $_GET["userid"] , $_SESSION["USERID"] , $currentDate);
+            $stmtReport->execute();
+            // Redirect to the same page to prevent resubmission
+            header("Location: " . $_SERVER["PHP_SELF"] . "?userid=" . $_GET["userid"]);
+            exit;
+        }
+    }
 }
 
 ?>
@@ -164,9 +182,9 @@ if (!isset($_GET["userid"])) {
                             <div class="menu-wrapper">
                                 <i class="fa-solid fa-ellipsis-vertical three-dots-btn"></i>
                                 <div class="menu-popup">
-                                    <button class="menu-item"><i class="fa-solid fa-triangle-exclamation"></i>
+                                    <button class="menu-item report-user"><i class="fa-solid fa-triangle-exclamation"></i>
                                         Report</button>
-                                    <button class="menu-item"><i class="fa-solid fa-link"></i> Share</button>
+                                    <button class="menu-item share-profile"><i class="fa-solid fa-link"></i> Share</button>
                                 </div>
                             </div>
                         <?php } ?>
@@ -244,6 +262,7 @@ if (!isset($_GET["userid"])) {
 
     <?php include '../components/footer.php' ?>
 </body>
+<script src="../assets/js/profile.js"></script>
 <script src="../assets/js/user_post.js"></script>
 <?php if (isset($_SESSION['USERID'])) {
     echo '<script src="../assets/js/voting.js"></script>';

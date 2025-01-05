@@ -76,7 +76,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $FNAME = $_POST["FNAME"] ?? null;
     $LNAME = $_POST["LNAME"] ?? null;
     $ContactEmail = $_POST["ContactEmail"] ?? null;
-    $Phon_Num = $_POST["Phon_Num"] ?? 1111111111;
+    if($ContactEmail == ""){
+        $ContactEmail = null;
+    }
+    $Phon_Num = $_POST["Phon_Num"] ?? null;
+    if (!preg_match('/^0\d{9,14}$/', $Phon_Num)) {
+        $Phon_Num = null; // Invalid phone number
+    }
+    
     $links = [
         "facebook" => $_POST["facebook"] ?? null,
         "instagram" => $_POST["instagram"] ?? null,
@@ -97,7 +104,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     // Validate mandatory fields
     if (empty($FNAME) || empty($LNAME)) {
-        header("Location: ../index.php"); // Redirect if required fields are missing
+        header("Location: editProfile.php"); // Redirect if required fields are missing
         exit;
     }
 
@@ -108,7 +115,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         WHERE USERID = ?
     ");
     $stmtUpdate->bind_param(
-        "ssissi",
+        "sssssi",
         $FNAME,
         $LNAME,
         $Phon_Num,
@@ -283,7 +290,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     </div>
                     <div class="checking">
                         <div class="input-field">
-                            <input type="number" placeholder="" name="Phon_Num"
+                            <input type="text" placeholder="" name="Phon_Num"
                                 value="<?php echo isset($UserInfo["PHONE_NUM"]) ? $UserInfo["PHONE_NUM"] : ""?>" />
                             <label><i class="fa-solid fa-phone"></i><span>Phone Number</span></label>
                         </div>
