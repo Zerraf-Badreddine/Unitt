@@ -1,3 +1,5 @@
+document.addEventListener("DOMContentLoaded", () => {
+
 //copy the url of the page
 const copyUrl = document.querySelector(".share-profile");
 
@@ -26,3 +28,5 @@ reportUser.addEventListener('click' , ()=>{
     modalContentForm.setAttribute("action" , "");
     modalContentForm.querySelector("input[type='hidden']").setAttribute("name" , "userReport");
 })
+
+});
