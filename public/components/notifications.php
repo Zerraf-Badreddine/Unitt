@@ -14,7 +14,7 @@ $sql = "SELECT
             USER ON NOTIFICATIONS.Sender = USER.USERID
         WHERE 
             NOTIFICATIONS.Receiver = ? 
-            AND NOTIFICATIONS.Type IN ('Comment', 'Reply', 'BanNotice', 'NoViolation', 'WarningReporter', 'WarningReported', 'registerAccept', 'registerReject', 'uploadAccept', 'uploadReject')
+            AND NOTIFICATIONS.Type IN ('Comment','Reply','BanNotice','NoViolation','ThankReporter','WarningReported','registerAccept','registerReject','uploadAccept','uploadReject','newUser')
         ORDER BY 
             NOTIFICATIONS.NotificationTime DESC";
 
@@ -45,21 +45,24 @@ $conn->close();
         'Comments & Replies' => [],
         'Account Warnings' => [],
         'Account Updates' => [],
-        'Warnings' => [],
-        'Upload Status' => []
+        'Upload Status' => [],
+        'Gratitude Notices' => [],
+        'Warnings' => []
     ];
 
     foreach ($notifications as $notification) {
         if (in_array($notification['Type'], ['Comment', 'Reply'])) {
             $groupedNotifications['Comments & Replies'][] = $notification;
-        } elseif ($notification['Type'] === 'BanNotice' || $notification['Type'] === 'NoViolation') {
-            $groupedNotifications['Account Warnings'][] = $notification;
-        } elseif ($notification['Type'] === 'WarningReporter' || $notification['Type'] === 'WarningReported') {
-            $groupedNotifications['Warnings'][] = $notification;
-        } elseif ($notification['Type'] === 'registerAccept' || $notification['Type'] === 'registerReject') {
+        } elseif (in_array($notification['Type'], ['BanNotice', 'NoViolation'])) {
+            $groupedNotifications['Report Updates'][] = $notification;
+        } elseif (in_array($notification['Type'], ['registerAccept', 'registerReject', 'newUser'])) {
             $groupedNotifications['Account Updates'][] = $notification;
-        } elseif ($notification['Type'] === 'uploadAccept' || $notification['Type'] === 'uploadReject') {
+        } elseif (in_array($notification['Type'], ['uploadAccept', 'uploadReject'])) {
             $groupedNotifications['Upload Status'][] = $notification;
+        } elseif ($notification['Type'] === 'ThankReporter') {
+            $groupedNotifications['Gratitude Notices'][] = $notification;
+        } elseif ($notification['Type'] === 'WarningReported') {
+            $groupedNotifications['Warnings'][] = $notification;
         }
     }
     ?>
@@ -92,19 +95,19 @@ $conn->close();
                                     break;
                                 case 'BanNotice':
                                     $icon = 'fas fa-ban';
-                                    $message = "Your account has been banned.";
+                                    $message = "The account you reported has been banned.";
                                     break;
                                 case 'NoViolation':
                                     $icon = 'fas fa-check-circle';
-                                    $message = "No violation was found in your account activity.";
+                                    $message = "No violation was found in the activity you reported.";
                                     break;
-                                case 'WarningReporter':
-                                    $icon = 'fas fa-exclamation-circle';
-                                    $message = "Your report was not accepted.";
+                                case 'ThankReporter':
+                                    $icon = 'fas fa-handshake';
+                                    $message = "Thank you for your report. We appreciate your efforts.";
                                     break;
                                 case 'WarningReported':
                                     $icon = 'fas fa-exclamation-triangle';
-                                    $message = "Your activity has been reported for a warning.";
+                                    $message = "Your activity has been found to violate our guidelines.";
                                     break;
                                 case 'registerAccept':
                                     $icon = 'fas fa-check-circle';
@@ -122,9 +125,14 @@ $conn->close();
                                     $icon = 'fas fa-times-circle';
                                     $message = "Your upload has been rejected.";
                                     break;
+                                case 'newUser':
+                                    $icon = 'fas fa-user-plus';
+                                    $receiverId = $_SESSION['USERID'];
+                                    $profileLink = "../profile/Profile.php?id=" . htmlspecialchars($receiverId);
+                                    $message = "Welcome to Unitt, finish customizing your profile here: <a href=\"$profileLink\" class=\"notification-link\">View Profile</a>";
+                                    break;
                             }
                             ?>
-
                             <i class="<?= $icon ?>"></i>
                             <div class="notification-text">
                                 <p><?= $message ?></p>

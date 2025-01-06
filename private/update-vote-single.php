@@ -17,6 +17,23 @@ if (isset($_SESSION['USERID']) && isset($_POST['post_id']) && isset($_POST['vote
             $stmt = $conn->prepare($query);
             $stmt->bind_param("ii", $postId, $userId);
             $stmt->execute();
+
+            $tagQuery = "SELECT TagID FROM POST_TAG WHERE PostID = ?";
+            $tagStmt = $conn->prepare($tagQuery);
+            $tagStmt->bind_param("i", $postId);
+            $tagStmt->execute();
+            $tagResult = $tagStmt->get_result();
+
+            while ($tagRow = $tagResult->fetch_assoc()) {
+                $tagId = $tagRow['TagID'];
+                $prefQuery = "INSERT INTO UserPreferences (UserID, TagID, Weight)
+                      VALUES (?, ?, 1)
+                      ON DUPLICATE KEY UPDATE Weight = Weight + 1";
+                $prefStmt = $conn->prepare($prefQuery);
+                $prefStmt->bind_param("ii", $userId, $tagId);
+                $prefStmt->execute();
+            }
+            
         } elseif ($voteType === 'downvote') {
             $query = "INSERT INTO VOTE (Type, Value, VotedOnID, Owner) 
                       VALUES ('Post', -1, ?, ?) 

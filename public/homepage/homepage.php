@@ -1,4 +1,6 @@
-<?php session_start(); ?>
+<?php 
+include '../../private/db_connection.php';
+session_start(); ?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -43,7 +45,6 @@
         </div>
         <div class="univerces-bar sidebar">
             <?php include '../components/sidebar.php'; ?>
-
         </div>
         <div class="notifications-bar notifications-sidebar">
             <?php include '../components/notifications.php'; ?>
@@ -63,6 +64,7 @@
     <?php if (isset($_SESSION['USERID'])) {
         echo '<script src="../assets/js/voting.js"></script>';
         echo '<script src="../assets/js/report-post.js"></script>';
+        echo '<script src="../assets/js/report-modal.js"></script>';
     }
     ?>
 
@@ -90,6 +92,12 @@
                 if (!checkLogin(e)) {
                     e.preventDefault();
                 }
+            });
+        });
+
+        document.addEventListener('click', function () {
+            document.querySelectorAll('.menu-popup').forEach(popup => {
+                popup.style.display = 'none';
             });
         });
     </script>

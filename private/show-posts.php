@@ -1,42 +1,82 @@
 <?php
 require 'db_connection.php';
 
-$query = "
-SELECT
-    p.ID AS post_id,
-    p.Title AS post_title,
-    p.TextContent AS post_desc,
-    p.UploadTime AS post_upload_time,
-    GROUP_CONCAT(DISTINCT t.Name SEPARATOR ', ') AS tags,
-    CONCAT(u.fname, ' ', u.lname) AS post_owner,
-    u.USERID AS userid,
-    u.bio AS user_bio,
-    u.university_id AS university_id,
-    un.university_name AS university_name,
-    pl.URL AS post_link,
-    (
-        SELECT COALESCE(SUM(v.Value), 0)
-        FROM VOTE v
-        WHERE v.VotedOnID = p.ID AND v.Type = 'Post'
-    ) AS vote_count
-FROM
-    POST p
-LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
-LEFT JOIN TAG t ON pt.TagID = t.ID
-LEFT JOIN USER u ON p.Owner = u.USERID
-LEFT JOIN UNIVERSITY un ON u.university_id = un.university_ID
-LEFT JOIN POST_LINK pl ON p.ID = pl.PostID
-GROUP BY
-    p.ID, p.Title, p.TextContent, p.UploadTime, u.USERID, u.fname, u.lname, 
-    u.bio, u.university_id, un.university_name, pl.URL
-ORDER BY
-    p.UploadTime DESC;
-";
+$userId = $_SESSION['USERID'] ?? null;
 
+if ($userId) {
+    $query = "
+    SELECT
+        p.ID AS post_id,
+        p.Title AS post_title,
+        p.TextContent AS post_desc,
+        p.UploadTime AS post_upload_time,
+        GROUP_CONCAT(DISTINCT t.Name SEPARATOR ', ') AS tags,
+        CONCAT(u.fname, ' ', u.lname) AS post_owner,
+        u.USERID AS userid,
+        u.bio AS user_bio,
+        u.university_id AS university_id,
+        un.university_name AS university_name,
+        pl.URL AS post_link,
+        (
+            SELECT COALESCE(SUM(v.Value), 0)
+            FROM VOTE v
+            WHERE v.VotedOnID = p.ID AND v.Type = 'Post'
+        ) AS vote_count,
+        COALESCE(SUM(up.Weight), 0) AS tag_priority
+    FROM
+        POST p
+    LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
+    LEFT JOIN TAG t ON pt.TagID = t.ID
+    LEFT JOIN USER u ON p.Owner = u.USERID
+    LEFT JOIN UNIVERSITY un ON u.university_id = un.university_ID
+    LEFT JOIN POST_LINK pl ON p.ID = pl.PostID
+    LEFT JOIN UserPreferences up ON up.TagID = t.ID AND up.UserID = ?
+    GROUP BY
+        p.ID, p.Title, p.TextContent, p.UploadTime, u.USERID, u.fname, u.lname, 
+        u.bio, u.university_id, un.university_name, pl.URL
+    ORDER BY
+        tag_priority DESC, p.UploadTime DESC;
+    ";
 
-
-
-$result = $conn->query($query);
+    $stmt = $conn->prepare($query);
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $result = $stmt->get_result();
+} else {
+    // Default query for non-logged-in users
+    $query = "
+    SELECT
+        p.ID AS post_id,
+        p.Title AS post_title,
+        p.TextContent AS post_desc,
+        p.UploadTime AS post_upload_time,
+        GROUP_CONCAT(DISTINCT t.Name SEPARATOR ', ') AS tags,
+        CONCAT(u.fname, ' ', u.lname) AS post_owner,
+        u.USERID AS userid,
+        u.bio AS user_bio,
+        u.university_id AS university_id,
+        un.university_name AS university_name,
+        pl.URL AS post_link,
+        (
+            SELECT COALESCE(SUM(v.Value), 0)
+            FROM VOTE v
+            WHERE v.VotedOnID = p.ID AND v.Type = 'Post'
+        ) AS vote_count
+    FROM
+        POST p
+    LEFT JOIN POST_TAG pt ON p.ID = pt.PostID
+    LEFT JOIN TAG t ON pt.TagID = t.ID
+    LEFT JOIN USER u ON p.Owner = u.USERID
+    LEFT JOIN UNIVERSITY un ON u.university_id = un.university_ID
+    LEFT JOIN POST_LINK pl ON p.ID = pl.PostID
+    GROUP BY
+        p.ID, p.Title, p.TextContent, p.UploadTime, u.USERID, u.fname, u.lname, 
+        u.bio, u.university_id, un.university_name, pl.URL
+    ORDER BY
+        p.UploadTime DESC;
+    ";
+    $result = $conn->query($query);
+}
 
 if ($result->num_rows > 0) {
     while ($row = $result->fetch_assoc()) {
@@ -91,7 +131,7 @@ if ($result->num_rows > 0) {
                 <div class="menu-wrapper">
                     <button class="three-dots-btn">•••</button>
                     <div class="menu-popup">
-                        <button class="menu-item" onclick="openReportModal('. $post_id .')">Report</button>
+                        <button class="menu-item" onclick="openReportModal(' . $post_id . ')">Report</button>
                     </div>
                     <div id="reportModal" class="modal" style="display: none;">
                         <div class="modal-content">

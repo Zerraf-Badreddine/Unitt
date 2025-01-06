@@ -86,8 +86,26 @@
       <!-- Repeat the structure for worksheets, exams, and tests -->
     </div>
     <div id="background-blur-container" class="background-blur"></div>
+    <div class="pin-fails">
+        <div class="exit-container">
+            <i class="close-fail-popup fa-solid fa-xmark"></i>
+        </div>
+        <div class="pin-container">
+            <i class="triangle fa-solid fa-triangle-exclamation"></i>
+            <p id="pin-black-text">Pin failed</p>
+            <p id="pin-white-text">You must be logged in to pin a university. <a href="../auth/SignInUp.php">Login In.</a></p>
+        </div>
+    </div>
+
   </main>
   <script type="text/javascript" src="../assets/js/unihub_dashboard_sidebar.js" defer></script>
+  <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.js"></script> -->
+<script type="module" src="../../private/pdf_js/build/pdf.mjs"></script>
+<script type="module" src="../../private/pdf_js/web/viewer.mjs"></script>
+<script type="module" src="../../private/pdf_js/web/debugger.mjs"></script>
+
+
 
 </body>
 

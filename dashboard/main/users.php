@@ -1,5 +1,8 @@
 <?php
 
+use PHPMailer\PHPMailer\PHPMailer;
+use PHPMailer\PHPMailer\Exception;
+
 require_once '../conn.php';
 require_once './notify_unbanned.php';
 require_once './shared_func.php';
@@ -80,7 +83,7 @@ function fetchUsers()
     }
 
     $stmt = $conn->prepare("
-        SELECT USERID, FNAME, LNAME, REGISTER_EMAIL, USER_ROLE, PRIVILEGE 
+        SELECT USERID, FNAME, PROFILE_PIC,  LNAME, REGISTER_EMAIL, USER_ROLE, PRIVILEGE 
         FROM USER 
         WHERE IS_DEL_BAN = 0
     ");
@@ -96,7 +99,7 @@ function fetchBannedUsers()
     }
 
     $stmt = $conn->prepare("
-        SELECT u.USERID, u.FNAME, u.LNAME, u.REGISTER_EMAIL, u.USER_ROLE, b.note, b.ban_end_date 
+        SELECT u.USERID, u.PROFILE_PIC, u.FNAME, u.LNAME, u.REGISTER_EMAIL, u.USER_ROLE, b.note, b.ban_end_date 
         FROM USER u
         INNER JOIN banned_users b ON u.USERID = b.USER
         WHERE u.IS_DEL_BAN = 2
@@ -113,7 +116,7 @@ function fetchAdmins()
     }
 
     $stmt = $conn->prepare("
-        SELECT USERID, FNAME, LNAME, REGISTER_EMAIL, PRIVILEGE 
+        SELECT USERID, PROFILE_PIC, FNAME, LNAME, REGISTER_EMAIL, PRIVILEGE 
         FROM USER 
         WHERE PRIVILEGE > 0 AND IS_DEL_BAN = 0
     ");
@@ -130,7 +133,7 @@ function fetchDeletedUsers()
         return [];
     }
 
-    $query = "SELECT USERID, FNAME, LNAME, REGISTER_EMAIL, USER_ROLE FROM USER WHERE IS_DEL_BAN = 1";
+    $query = "SELECT USERID, PROFILE_PIC, FNAME, LNAME, REGISTER_EMAIL, USER_ROLE FROM USER WHERE IS_DEL_BAN = 1";
 
     $stmt = $conn->prepare($query);
     $stmt->execute();
@@ -506,7 +509,14 @@ function getUserName($userId)
                                         </td>
                                         <td>
                                             <div class="user-info">
-                                                <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                                <?php
+                                                if ($user['PROFILE_PIC']) {
+                                                    $profilePicBase64 = base64_encode($user['PROFILE_PIC']);
+                                                    echo '<img class="profile-pic" src="data:image/jpeg;base64,' . $profilePicBase64 . '" alt="User Image">';
+                                                } else {
+                                                    echo '<img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">';
+                                                }
+                                                ?>
                                                 <div class="info">
                                                     <div class="info-name"><?= $user['FNAME'] . ' ' . $user['LNAME'] ?></div>
                                                     <div class="email">
@@ -521,18 +531,17 @@ function getUserName($userId)
                                         </td>
                                         <td>
                                             <div class="actions">
-                                                <button class="btn delete"
-                                                    onclick="deleteUser(<?= $user['USERID'] ?>);">Delete</button>
+                                                <button class="btn delete" onclick="deleteUser(<?= $user['USERID'] ?>);">Delete</button>
                                                 <button class="btn ban" onclick="banUser(<?= $user['USERID'] ?>);">Ban</button>
                                                 <?php if ($_SESSION['privilege'] == 2): ?>
-                                                    <button class="btn set-admin" onclick="setAdmin(<?= $user['USERID'] ?>);">Set
-                                                        Admin</button>
+                                                    <button class="btn set-admin" onclick="setAdmin(<?= $user['USERID'] ?>);">Set Admin</button>
                                                 <?php endif; ?>
                                             </div>
                                         </td>
                                     </tr>
                                 <?php endif; ?>
                             <?php endforeach; ?>
+
                         </tbody>
                     </table>
                 </div>
@@ -566,7 +575,14 @@ function getUserName($userId)
                                     <td><?= $admin['USERID'] ?></td>
                                     <td>
                                         <div class="user-info">
-                                            <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                            <?php
+                                            if ($admin['PROFILE_PIC']) {
+                                                $profilePicBase64 = base64_encode($admin['PROFILE_PIC']);
+                                                echo '<img class="profile-pic" src="data:image/jpeg;base64,' . $profilePicBase64 . '" alt="User Image">';
+                                            } else {
+                                                echo '<img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">';
+                                            }
+                                            ?>
                                             <div class="info">
                                                 <div class="info-name"><?= $admin['FNAME'] . ' ' . $admin['LNAME'] ?></div>
                                                 <div class="email">
@@ -577,22 +593,20 @@ function getUserName($userId)
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="privilege"><?= $admin['PRIVILEGE'] == 1 ? 'Admin' : 'Super Admin' ?>
-                                        </div>
+                                        <div class="privilege"><?= $admin['PRIVILEGE'] == 1 ? 'Admin' : 'Super Admin' ?></div>
                                     </td>
                                     <td>
                                         <div class="actions">
-                                            <button class="btn delete"
-                                                onclick="deleteUser(<?= $admin['USERID'] ?>);">Delete</button>
+                                            <button class="btn delete" onclick="deleteUser(<?= $admin['USERID'] ?>);">Delete</button>
                                             <button class="btn ban" onclick="banUser(<?= $admin['USERID'] ?>);">Ban</button>
                                             <?php if ($admin['PRIVILEGE'] == 1): ?>
-                                                <button class="btn remove-admin"
-                                                    onclick="removeAdmin(<?= $admin['USERID'] ?>);">Remove Admin</button>
+                                                <button class="btn remove-admin" onclick="removeAdmin(<?= $admin['USERID'] ?>);">Remove Admin</button>
                                             <?php endif; ?>
                                         </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
+
                         </tbody>
                     </table>
                 </div>
@@ -633,11 +647,16 @@ function getUserName($userId)
                                     <td><?= $bannedUser['USERID'] ?></td>
                                     <td>
                                         <div class="user-info">
-                                            <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                            <?php
+                                            if ($bannedUser['PROFILE_PIC']) {
+                                                $profilePicBase64 = base64_encode($bannedUser['PROFILE_PIC']);
+                                                echo '<img class="profile-pic" src="data:image/jpeg;base64,' . $profilePicBase64 . '" alt="User Image">';
+                                            } else {
+                                                echo '<img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">';
+                                            }
+                                            ?>
                                             <div class="info">
-                                                <div class="info-name">
-                                                    <?= $bannedUser['FNAME'] . ' ' . $bannedUser['LNAME'] ?>
-                                                </div>
+                                                <div class="info-name"><?= $bannedUser['FNAME'] . ' ' . $bannedUser['LNAME'] ?></div>
                                                 <div class="email">
                                                     <i class="fas fa-envelope"></i>
                                                     <a href="mailto:<?= $bannedUser['REGISTER_EMAIL'] ?>">Send Mail</a>
@@ -646,30 +665,24 @@ function getUserName($userId)
                                         </div>
                                     </td>
                                     <td>
-                                        <div class="role">
-                                            <?= ucfirst($bannedUser['USER_ROLE']) ?>
-                                        </div>
+                                        <div class="role"><?= ucfirst($bannedUser['USER_ROLE']) ?></div>
                                     </td>
                                     <td>
-                                        <div class="notes">
-                                            <?= $bannedUser['note'] ?>
-                                        </div>
+                                        <div class="notes"><?= $bannedUser['note'] ?></div>
                                     </td>
                                     <td>
                                         <div class="ban-end-date">
                                             <?= $bannedUser['ban_end_date'] ? date("Y-m-d H:i:s", strtotime($bannedUser['ban_end_date'])) : "Permanent" ?>
                                         </div>
                                     </td>
-
-
                                     <td>
                                         <div class="actions">
-                                            <button class="btn ban"
-                                                onclick="unbanUser(<?= $bannedUser['USERID'] ?>)">Unban</button>
+                                            <button class="btn ban" onclick="unbanUser(<?= $bannedUser['USERID'] ?>)">Unban</button>
                                         </div>
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
+
                         </tbody>
                     </table>
                 </div>
@@ -712,6 +725,14 @@ function getUserName($userId)
                                     </td>
                                     <td>
                                         <div class="user-info">
+                                            <?php
+                                            if ($deletedUser['PROFILE_PIC']) {
+                                                $profilePicBase64 = base64_encode($deletedUser['PROFILE_PIC']);
+                                                echo '<img class="profile-pic" src="data:image/jpeg;base64,' . $profilePicBase64 . '" alt="User Image">';
+                                            } else {
+                                                echo '<img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">';
+                                            }
+                                            ?>
                                             <div class="info-name">
                                                 <?= $deletedUser['FNAME'] . ' ' . $deletedUser['LNAME'] ?>
                                             </div>
@@ -731,6 +752,7 @@ function getUserName($userId)
                                     </td>
                                 </tr>
                             <?php endforeach; ?>
+
                         </tbody>
                     </table>
                 </div>

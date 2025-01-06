@@ -57,7 +57,7 @@ function usernameValidation() {
 }
 
 function passwordValidation() {
-  const passwordPattern = /^[a-zA-Z0-9!@#$%^&*]{6,20}$/;
+  const passwordPattern = /.{8,}/;
   return passwordPattern.test(password.value.trim());
 }
 

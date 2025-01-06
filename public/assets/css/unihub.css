@@ -207,6 +207,13 @@ h2 {
   margin-bottom: 8px;
   object-fit: cover;
 }
+.card canvas {
+  width: 200px;
+  height: 180px;
+  border-radius: 4px;
+  margin-bottom: 8px;
+  object-fit: cover;
+}
 .card .text-holder {
   text-align: center;
   display: flex;
@@ -265,4 +272,22 @@ h2 {
 
 .content-wrapper-margin {
   margin-top: 150px !important;
+}
+
+.empty-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 220px;
+  gap: 80px;
+}
+.empty-container svg {
+  opacity: 0.4;
+}
+.empty-container p {
+  text-align: center;
+}
+
+.empty-container a {
+  color: var(--color-second);
 }

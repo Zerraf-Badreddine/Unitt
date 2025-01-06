@@ -54,8 +54,9 @@ if ($result->num_rows > 0) {
     $university_name = htmlspecialchars($row['university_name']);
     $post_link = $row['post_link'];
     $vote_count = $row['vote_count'] ?? 0;
-    $logged_in_user_id = $_SESSION['USERID'];
-
+    if (isset($_SESSION['USERID'])) {
+        $logged_in_user_id = $_SESSION['USERID'];
+    }
     $image_query = "SELECT File FROM POST_IMAGE WHERE PostID = $post_id";
     $image_result = $conn->query($image_query);
     $images = [];
@@ -153,6 +154,13 @@ if ($comment_result->num_rows > 0) {
 </head>
 
 <body>
+    <div class="popup-overlay" id="loginPopup">
+        <div class="popup">
+            <p>You need to log in to perform this action. Would you like to log in or continue as a guest?</p>
+            <button class="login-btn" onclick="redirectToLogin()">Log In</button>
+            <button class="guest-btn" onclick="closePopup()">Continue as Guest</button>
+        </div>
+    </div>
     <div class="container">
         <div class="header-section">
             <?php include '../components/navbar.php'; ?>
@@ -195,8 +203,7 @@ if ($comment_result->num_rows > 0) {
                                 <span class="vote-count"><?= $vote_count ?></span>
                                 <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
                             </div>
-                            <button class="comment" onclick="togglePostCommentBox(this)"><i
-                                    class="fa-solid fa-comment"></i></button>
+                            <button class="comment"><i class="fa-solid fa-comment"></i></button>
                             <div class="comment-textarea-container" style="display: none;">
                                 <textarea id="comment-textarea-<?= $post_id ?>" class="comment-textarea"></textarea>
                                 <button class="post-comment-btn" onclick="submitPostComment(this)">Submit</button>
@@ -223,16 +230,20 @@ if ($comment_result->num_rows > 0) {
                                             <span class="vote-count"><?= $comment['comment_vote_count'] ?></span>
                                             <button class="vote-btn downvote"><i class="fa-solid fa-arrow-down"></i></button>
                                         </div>
-                                        <button class="comment" onclick="toggleReplyBox(this)"><i
-                                                class="fa-solid fa-comment"></i></button>
+                                        <button class="comment rep"><i class="fa-solid fa-comment"></i></button>
                                         <div class="menu-wrapper">
                                             <button class="three-dots-btn"><i class="fa-solid fa-ellipsis"></i></button>
                                             <div class="menu-popup" style="display: none;">
-                                                <?php if ($logged_in_user_id == $comment['comment_owner_id']): ?>
-                                                    <button class="menu-item"
-                                                        onclick="enableCommentEdit(<?= $comment['comment_id'] ?>)">Edit</button>
-                                                    <button class="menu-item"
-                                                        onclick="deleteComment(<?= $comment['comment_id'] ?>)">Delete</button>
+                                                <?php if (isset($_SESSION['USERID'])): ?>
+                                                    <?php if ($logged_in_user_id == $comment['comment_owner_id']): ?>
+                                                        <button class="menu-item"
+                                                            onclick="enableCommentEdit(<?= $comment['comment_id'] ?>)">Edit</button>
+                                                        <button class="menu-item"
+                                                            onclick="deleteComment(<?= $comment['comment_id'] ?>)">Delete</button>
+                                                    <?php else: ?>
+                                                        <button class="menu-item"
+                                                            onclick="openReportModal(<?= $comment['comment_id'] ?>, 'Comment')">Report</button>
+                                                    <?php endif; ?>
                                                 <?php else: ?>
                                                     <button class="menu-item"
                                                         onclick="openReportModal(<?= $comment['comment_id'] ?>, 'Comment')">Report</button>
@@ -279,11 +290,16 @@ if ($comment_result->num_rows > 0) {
                                                     <div class="menu-wrapper">
                                                         <button class="three-dots-btn"><i class="fa-solid fa-ellipsis"></i></button>
                                                         <div class="menu-popup" style="display: none;">
-                                                            <?php if ($logged_in_user_id == $reply['reply_owner_id']): ?>
-                                                                <button class="menu-item"
-                                                                    onclick="enableReplyEdit(<?= $reply['reply_id'] ?>)">Edit</button>
-                                                                <button class="menu-item"
-                                                                    onclick="deleteReply(<?= $reply['reply_id'] ?>)">Delete</button>
+                                                            <?php if (isset($_SESSION['USERID'])): ?>
+                                                                <?php if ($logged_in_user_id == $reply['reply_owner_id']): ?>
+                                                                    <button class="menu-item"
+                                                                        onclick="enableReplyEdit(<?= $reply['reply_id'] ?>)">Edit</button>
+                                                                    <button class="menu-item"
+                                                                        onclick="deleteReply(<?= $reply['reply_id'] ?>)">Delete</button>
+                                                                <?php else: ?>
+                                                                    <button class="menu-item"
+                                                                        onclick="openReportModal(<?= $reply['reply_id'] ?>, 'Reply')">Report</button>
+                                                                <?php endif; ?>
                                                             <?php else: ?>
                                                                 <button class="menu-item"
                                                                     onclick="openReportModal(<?= $reply['reply_id'] ?>, 'Reply')">Report</button>
@@ -334,77 +350,148 @@ if ($comment_result->num_rows > 0) {
         <?php include '../components/uni-noti-resp.php'; ?>
     </div>
 </body>
-<script src="../assets/js/single-voting.js"></script>
-<script src="../assets/js/notification_popup.js"></script>
 <script src="../assets/js/comments.js"></script>
 <script src="../assets/js/reply.js"></script>
 <script src="../assets/js/scroll-image-home.js"></script>
 <script>
-    function submitPostComment(button) {
-        const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
-        const commentContent = textarea.value.trim();
-
-        if (!commentContent) {
-            alert('Please enter a comment.');
-            return;
-        }
-
-        const postId = <?php echo $post_id; ?>;
-
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', '../../private/submit-comment.php', true);
-        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-        xhr.onload = function () {
-            if (xhr.status === 200) {
-                const response = JSON.parse(xhr.responseText);
-                if (response.success) {
-                    location.reload();
-                } else {
-                    alert(response.message);
-                }
-            }
-        };
-
-        xhr.send(`post_id=${postId}&comment_content=${encodeURIComponent(commentContent)}`);
+    function checkLogin(event) {
+        <?php if (!isset($_SESSION['USERID'])) { ?>
+            event.preventDefault();
+            event.stopPropagation();
+            document.getElementById('loginPopup').style.display = 'flex';
+            return false;
+        <?php } ?>
+        return true;
     }
 
-    function submitReply(commentId, button) {
-        const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
-        const replyContent = textarea.value.trim();
+    function redirectToLogin() {
+        window.location.href = '../auth/SignInUp.php';
+    }
 
-        if (!replyContent) {
-            alert('Please enter a reply.');
-            return;
-        }
+    function closePopup() {
+        document.getElementById('loginPopup').style.display = 'none';
+    }
 
-        const xhr = new XMLHttpRequest();
-        xhr.open('POST', '../../private/submit-reply.php', true);
-        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-        xhr.onload = function () {
-            if (xhr.status === 200) {
-                const response = JSON.parse(xhr.responseText);
-                if (response.success) {
-                    location.reload();
+    document.querySelectorAll('.vote-btn, .create-post-btn, .menu-item, .comment').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if (!checkLogin(e)) {
+                e.preventDefault();
+                return;
+            }
+
+            if (btn.classList.contains('comment')) {
+                if (btn.classList.contains('rep')) {
+                    toggleReplyBox(e.target);
                 } else {
-                    alert(response.message);
+                    togglePostCommentBox(e.target);
                 }
             }
-        };
-
-        xhr.send(`comment_id=${commentId}&reply_content=${encodeURIComponent(replyContent)}`);
-    }
+        });
+    });
 
     document.querySelectorAll('.three-dots-btn').forEach(button => {
-        button.addEventListener('click', function () {
+        button.addEventListener('click', function (event) {
+            event.stopPropagation();
             const menuPopup = this.nextElementSibling;
-            menuPopup.style.display = menuPopup.style.display === 'none' || menuPopup.style.display === '' ? 'block' : 'none';
+            const isVisible = menuPopup.style.display === 'block';
+
+            document.querySelectorAll('.menu-popup').forEach(menu => menu.style.display = 'none');
+
+            if (!isVisible) {
+                menuPopup.style.display = 'block';
+            }
+        });
+    });
+
+
+    function hideOtherMenus(currentMenu) {
+        document.querySelectorAll('.menu-popup').forEach(menu => {
+            if (menu !== currentMenu) {
+                menu.style.display = 'none';
+            }
+        });
+    }
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.menu-popup').forEach(menu => {
+            menu.style.display = 'none';
+        });
+    });
+
+
+    document.addEventListener('click', function () {
+        document.querySelectorAll('.menu-popup').forEach(popup => {
+            popup.style.display = 'none';
+        });
+    });
+
+    document.querySelectorAll('.menu-popup, .modal-content').forEach(el => {
+        el.addEventListener('click', function (event) {
+            event.stopPropagation();
         });
     });
 
 </script>
 
-<script src="../assets/js/update-comment.js"></script>
-<script src="../assets/js/update-reply.js"></script>
-<script src="../assets/js/report-comments-replies.js"></script>
+<?php if (isset($_SESSION['USERID'])): ?>
+    <script>
+        function submitPostComment(button) {
+            const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
+            const commentContent = textarea.value.trim();
 
-</html>
+            if (!commentContent) {
+                alert('Please enter a comment.');
+                return;
+            }
+
+            const postId = <?php echo $post_id; ?>;
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '../../private/submit-comment.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            };
+
+            xhr.send(`post_id=${postId}&comment_content=${encodeURIComponent(commentContent)}`);
+        }
+
+        function submitReply(commentId, button) {
+            const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
+            const replyContent = textarea.value.trim();
+
+            if (!replyContent) {
+                alert('Please enter a reply.');
+                return;
+            }
+
+            const xhr = new XMLHttpRequest();
+            xhr.open('POST', '../../private/submit-reply.php', true);
+            xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+            xhr.onload = function () {
+                if (xhr.status === 200) {
+                    const response = JSON.parse(xhr.responseText);
+                    if (response.success) {
+                        location.reload();
+                    } else {
+                        alert(response.message);
+                    }
+                }
+            };
+
+            xhr.send(`comment_id=${commentId}&reply_content=${encodeURIComponent(replyContent)}`);
+        }
+    </script>
+    <script src="../assets/js/single-voting.js"></script>
+    <script src="../assets/js/update-comment.js"></script>
+    <script src="../assets/js/update-reply.js"></script>
+    <script src="../assets/js/report-comments-replies.js"></script>
+<?php endif; ?>
+

@@ -82,6 +82,8 @@ function isValidUser()
 }
 }
 $isActive = true;
+$isBanned = false;
+$isCorrectUeser = true;
 // validate login form
 if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $stmtUser = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
@@ -90,7 +92,7 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $resultUser = $stmtUser->get_result();
     if($resultUser->num_rows == 1){
         $row = $resultUser->fetch_assoc();
-        if($row["ISACTIVE"] == '1'){
+        if($row["ISACTIVE"] == '1' && $row["IS_DEL_BAN"] == '0'){
         if (password_verify($_POST["loginPassword"], $row["PASSWORD"])) {                                                                
         $_SESSION["USERID"] = $row["USERID"];
         $_SESSION["FNAME"] = $row["FNAME"];
@@ -100,18 +102,40 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         header("Location: ../homepage/homepage.php");
         exit;
         }
+        if($row["IS_DEL_BAN"] == '1'){
+            $isCorrectUeser = false;
+        }
     }
     else{
+        if($row["ISACTIVE"] == '0'){
         $isActive = false;
+        }
+        if($row["IS_DEL_BAN"] == '2'){
+            $isBanned = true;
+        }
     }
+    }
+    else{
+        $isCorrectUeser = false;
     }
 }
 
+$isEmailTaken = false;
+
 // validate sign up form
 if(isValidUser() && $conn){
-    $FName = $_POST["FName"];
-    $LName = $_POST["LName"];
     $email = $_POST["email"];
+
+    $stmtEmail = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
+    $stmtEmail->bind_param("s" , $email);
+    $stmtEmail->execute();
+    if($stmtEmail->get_result()->num_rows == 1){
+        $isEmailTaken = true;
+    }
+    else{
+    $isEmailTaken = false;
+    $FName = $_POST["FName"];
+    $LName = $_POST["LName"];  
     $University = $_POST["University"];
     $Password = password_hash($_POST["Password"], PASSWORD_DEFAULT); // Hash the password
     $userType = strtolower($_POST["userType"]);
@@ -125,29 +149,24 @@ if(isValidUser() && $conn){
     $resultUni = $stmtUni->get_result();
     $row = $resultUni->fetch_assoc();
     $universID = $row["UNIVERSITY_ID"];
-    
-    // Fetch the current maximum USERID and increment it
-    $stmtMax = $conn->prepare("SELECT MAX(USERID) AS max_id FROM USER");
-    $stmtMax->execute();
-    $resultMax = $stmtMax->get_result();
-
-    $newUserId = 1; // Default ID if the table is empty
-    if ($resultMax->num_rows > 0) {
-    $rowMax = $resultMax->fetch_assoc();
-    $newUserId = $rowMax["max_id"] + 1;
-    } 
 
     //token to activate the account
     $activateToken = bin2hex(random_bytes(32)); // 64-character random string
     // Insert the new user into the USER table using prepare and bind to avoid sql injection
-    $stmt = $conn->prepare("INSERT INTO USER (USERID, FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE , JOIN_DATE , PROFILE_PIC , ACTIVATETOKEN) 
-    VALUES (?, ?, ?, ?, ?, ?, ? , ? , ? , ?)");
-    $stmt->bind_param("isssisssbs", $newUserId, $FName, $LName, $email, $universID, $Password, $userType , date("Y-m-d") , $defaultPic , $activateToken);
+    $stmt = $conn->prepare("INSERT INTO USER (FNAME, LNAME, REGISTER_EMAIL, UNIVERSITY_ID, PASSWORD, USER_ROLE , JOIN_DATE , PROFILE_PIC , ACTIVATETOKEN) 
+    VALUES (?, ?, ?, ?, ?, ? , ? , ? , ?)");
+    $stmt->bind_param("sssisssbs", $FName, $LName, $email, $universID, $Password, $userType , date("Y-m-d H:i:s") , $defaultPic , $activateToken);
    // Send binary data for the PROFILE_PIC column
-   $stmt->send_long_data(8, $defaultPic); // 8 is the index of PROFILE_PIC in the bind_param call
+   $stmt->send_long_data(7, $defaultPic); // 8 is the index of PROFILE_PIC in the bind_param call
 
     //redirect the user to the homepage
     if ($stmt->execute()) {
+        $stmtUserId = $conn->prepare("SELECT USERID FROM USER WHERE REGISTER_EMAIL = ?");
+        $stmtUserId->bind_param("s", $email);
+        $stmtUserId->execute();
+        $resultUserId = $stmtUserId->get_result();
+        $newUserId = $resultUserId->fetch_assoc()["USERID"];
+
         // Prepare the email content
         $activeLink = "http://localhost/Unitt/public/auth/activateAccount.php?token=" . $activateToken . "&userid=" . $newUserId;
         $subject = "Activate Unitt account";
@@ -159,10 +178,19 @@ if(isValidUser() && $conn){
         ";
         // Send the email
         sendEmail($email, $subject, $htmlContent);
-        header("Location: SignInUp.php");
         $isActive = false;
+
+        //add notification to the new user 
+        $stmtNotif = $conn->prepare("INSERT INTO NOTIFICATIONS (Type  , Receiver , NotificationTime) VALUES (? ,? ,?)");
+        $notifType = "newUser";
+        $stmtNotif->bind_param("sis" , $notifType , $newUserId , date("Y-m-d H:i:s"));
+        $stmtNotif->execute();
+
+
+        header("Location: SignInUp.php");
         exit;
     } 
+    }
     ob_end_flush();
 }
 
@@ -200,6 +228,12 @@ if(isValidUser() && $conn){
                         <?php if($isActive == false){
                             echo '<div class="invalid-in is-active">this account is not active, please check your email</div>';
                         }?>
+                        <?php if($isBanned == true){
+                            echo '<div class="invalid-in is-active">this account is banned</div>';
+                        }?>
+                        <?php if($isCorrectUeser == false){
+                            echo '<div class="invalid-in is-active">Invalid password or email</div>';
+                        }?>
                         <div class="invalid-in">Invalid password or email</div>
                         <input type="submit" value="Login" id="open" class="btn solid" />
                     </form>
@@ -227,9 +261,12 @@ if(isValidUser() && $conn){
                             <div class="input-field educational-email">
                                 <input type="email" placeholder="" name="email">
                                 <label><i class="fa-solid fa-envelope"></i> email</label>
-                                <div>Don't have educational email? <span>Contact Us</span></div>
+                                <div>Don't have educational email? <a href="../Contact_Us/contact.php"><span> Contact Us</span></a></div>
                             </div>
                             <p>invalid email</p>
+                            <?php if($isEmailTaken){?>
+                            <p style="display: block !important" id = "isEmailTaken">This email is already taken</p>
+                            <?php }?>
                         </div>
                         <div class="input-field dropdown">
                             <input type="text" placeholder="" name="University">

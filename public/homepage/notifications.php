@@ -15,7 +15,7 @@ $sql = "SELECT
             USER ON NOTIFICATIONS.Sender = USER.USERID
         WHERE 
             NOTIFICATIONS.Receiver = ? 
-            AND NOTIFICATIONS.Type IN ('Comment', 'Reply', 'BanNotice', 'NoViolation', 'WarningReporter', 'WarningReported', 'registerAccept', 'registerReject', 'uploadAccept', 'uploadReject')
+            AND NOTIFICATIONS.Type IN ('Comment', 'Reply', 'BanNotice', 'NoViolation', 'ThankReporter', 'WarningReported', 'registerAccept', 'registerReject', 'uploadAccept', 'uploadReject', 'newUser')
         ORDER BY 
             NOTIFICATIONS.NotificationTime DESC";
 
@@ -51,7 +51,7 @@ $conn->close();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900&display=swap"
         rel="stylesheet">
 
     <title>Notifications</title>
@@ -71,23 +71,26 @@ $conn->close();
                     <?php
                     $groupedNotifications = [
                         'Comments & Replies' => [],
-                        'Account Warnings' => [],
+                        'Report Updates' => [],
                         'Account Updates' => [],
-                        'Warnings' => [],
-                        'Upload Status' => []
+                        'Upload Status' => [],
+                        'Gratitude Notices' => [],
+                        'Warnings' => []
                     ];
 
                     foreach ($notifications as $notification) {
                         if (in_array($notification['Type'], ['Comment', 'Reply'])) {
                             $groupedNotifications['Comments & Replies'][] = $notification;
-                        } elseif ($notification['Type'] === 'BanNotice' || $notification['Type'] === 'NoViolation') {
+                        } elseif (in_array($notification['Type'], ['BanNotice', 'NoViolation'])) {
                             $groupedNotifications['Account Warnings'][] = $notification;
-                        } elseif ($notification['Type'] === 'WarningReporter' || $notification['Type'] === 'WarningReported') {
-                            $groupedNotifications['Warnings'][] = $notification;
-                        } elseif ($notification['Type'] === 'registerAccept' || $notification['Type'] === 'registerReject') {
+                        } elseif (in_array($notification['Type'], ['registerAccept', 'registerReject', 'newUser'])) {
                             $groupedNotifications['Account Updates'][] = $notification;
-                        } elseif ($notification['Type'] === 'uploadAccept' || $notification['Type'] === 'uploadReject') {
+                        } elseif (in_array($notification['Type'], ['uploadAccept', 'uploadReject'])) {
                             $groupedNotifications['Upload Status'][] = $notification;
+                        } elseif ($notification['Type'] === 'ThankReporter') {
+                            $groupedNotifications['Gratitude Notices'][] = $notification;
+                        } elseif ($notification['Type'] === 'WarningReported') {
+                            $groupedNotifications['Warnings'][] = $notification;
                         }
                     }
                     ?>
@@ -109,24 +112,24 @@ $conn->close();
                                             $message = "<strong>" . htmlspecialchars($notification['Sender']) . "</strong> commented on your post. <a href=\"$postLink\" class=\"notification-link\">View Post</a>";
                                             break;
                                         case 'Reply':
-                                            $icon = 'fas fa-comment';
+                                            $icon = 'fas fa-reply';
                                             $message = "<strong>" . htmlspecialchars($notification['Sender']) . "</strong> replied to your comment. <a href=\"$postLink\" class=\"notification-link\">View Post</a>";
                                             break;
                                         case 'BanNotice':
                                             $icon = 'fas fa-ban';
-                                            $message = "Your account has been banned.";
+                                            $message = "The account you reported has been banned.";
                                             break;
                                         case 'NoViolation':
                                             $icon = 'fas fa-check-circle';
-                                            $message = "No violation was found in your account activity.";
+                                            $message = "No violation was found in the activity you reported.";
                                             break;
-                                        case 'WarningReporter':
-                                            $icon = 'fas fa-exclamation-circle';
-                                            $message = "Your report was not accepted.";
+                                        case 'ThankReporter':
+                                            $icon = 'fas fa-handshake';
+                                            $message = "Thank you for your report. We appreciate your efforts.";
                                             break;
                                         case 'WarningReported':
                                             $icon = 'fas fa-exclamation-triangle';
-                                            $message = "Your activity has been reported for a warning.";
+                                            $message = "Your activity has been found to violate our guidelines.";
                                             break;
                                         case 'registerAccept':
                                             $icon = 'fas fa-check-circle';
@@ -143,6 +146,11 @@ $conn->close();
                                         case 'uploadReject':
                                             $icon = 'fas fa-times-circle';
                                             $message = "Your upload has been rejected.";
+                                            break;
+                                        case 'newUser':
+                                            $icon = 'fas fa-user-plus';
+                                            $profileLink = "../profile/Profile.php?id=" . htmlspecialchars($receiverId);
+                                            $message = "Welcome to Unitt, please finish customizing your profile. <a href=\"$profileLink\" class=\"notification-link\">View Profile</a>";
                                             break;
                                     }
                                     ?>

@@ -1,3 +1,8 @@
+<?php 
+include "../../private/db_connection.php";
+session_start();
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -54,7 +59,7 @@
               <li>Select university and department</li>
               <li>Choose course and material type (Lecture notes, Exams, Study guides)</li>
               <li>Add title and description</li>
-              <li>Upload files (PDF, DOC, PPT supported)</li>
+              <li>Upload files (Only PDF supported currently)</li>
             </ul>
           </div>
         </div>
@@ -118,22 +123,21 @@
                 </div>
 
                 <button type="submit" id="uploadButton">Upload</button>
-                <div id="uploadSpinner" style="display:none;">Uploading...</div>
+                <div id="uploadSpinner" style="display:none; color:#ff0060;">Uploading...</div>
 
               </form>
-              <div id="uploadStatus" style="display:none;"></div>
+              <div id="uploadStatus" style="display:none; color:#ff0060;"></div>
 
               <?php
               // Close the statement and the connection
               $stmt->close();
-              $conn->close();
               ?>
             </div>
           </div>
         </div>
       </div>
     </div>
-    <p class="helper-text">Can't find your university? <a href="../Contact_Us/contact.php" class="contact-link">Contact us</a> to add it.</p>
+    <p class="helper-text">If you have a zip file or you can't find your university? <a href="../Contact_Us/contact.php" class="contact-link">Contact us</a> to add it.</p>
     <div id="background-blur-container" class="background-blur"></div>
     <div class="upload-succeed">
       <div class="exit-container">
