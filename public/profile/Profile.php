@@ -17,14 +17,18 @@ $UserInfo = array(
 );
 
 if (!isset($_GET["userid"])) {
-    header("Location: ../index.php");
+    header("Location: ../homepage/homepage.php");
     exit;
 } else {
     $isOwner = false;
+    $isGuest = false;
     if (isset($_SESSION["USERID"])) {
         if ($_SESSION["USERID"] == $_GET["userid"]) {
             $isOwner = true;
         }
+    }
+    else{
+        $isGuest = true;
     }
     $stmtUser = $conn->prepare("SELECT * FROM USER WHERE USERID = ?");
     $stmtUser->bind_param("i", $_GET["userid"]);
@@ -174,7 +178,9 @@ if (!isset($_GET["userid"])) {
                 <div class="user-name">
                     <div class="name-container">
                         <?php echo $UserInfo["FNAME"] . " " . $UserInfo["LNAME"] ?>
-                        <?php if ($isOwner) { ?>
+                        <?php 
+                        if(!$isGuest){
+                        if ($isOwner) { ?>
                             <a href="editProfile.php<?php echo "?userid=" . $UserInfo["USERID"] ?>">
                                 <i class="fa-solid fa-pen-to-square"></i>
                             </a>
@@ -187,7 +193,9 @@ if (!isset($_GET["userid"])) {
                                     <button class="menu-item share-profile"><i class="fa-solid fa-link"></i> Share</button>
                                 </div>
                             </div>
-                        <?php } ?>
+                        <?php }
+                        }
+                        ?>
                     </div>
                     <div class="role">(<?php echo $UserInfo["USER_ROLE"] ?>)</div>
                 </div>
@@ -258,6 +266,20 @@ if (!isset($_GET["userid"])) {
                 <?php include '../../private/fetch-posts-user.php' ?>
             </div>
         </div>
+        <?php if (!$isOwner) { ?>
+            <div id="reportModalUser" class="modal report-user" style="display: none;">
+                        <div class="modal-content">
+                            <span class="close-btn" onclick="closeReportModal()">&times;</span>
+                            <h2>Report User</h2>
+                            <form action="" method="POST">
+                                <input type="hidden" name="userReport">
+                                <label for="reason">Reason:</label>
+                                <textarea name="reason" id="reason" rows="4" required></textarea>
+                                <button type="submit">Submit Report</button>
+                            </form>
+                        </div>
+                    </div>
+        <?php } ?>
     </div>
 
     <?php include '../components/footer.php' ?>
@@ -267,8 +289,8 @@ if (!isset($_GET["userid"])) {
 <?php if (isset($_SESSION['USERID'])) {
     echo '<script src="../assets/js/voting.js"></script>';
     echo '<script src="../assets/js/post-edit.js"></script>';
-    echo '<script src="../assets/js/report-post.js"></script>';
 } ?>
+<script src="../assets/js/report-post.js"></script>
 <script src="../assets/js/scroll-image-home.js"></script>
 <script>
     function checkLogin(event) {
