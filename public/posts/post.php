@@ -393,10 +393,16 @@ if ($comment_result->num_rows > 0) {
         button.addEventListener('click', function (event) {
             event.stopPropagation();
             const menuPopup = this.nextElementSibling;
-            menuPopup.style.display = menuPopup.style.display === 'block' ? 'none' : 'block';
-            hideOtherMenus(menuPopup);
+            const isVisible = menuPopup.style.display === 'block';
+
+            document.querySelectorAll('.menu-popup').forEach(menu => menu.style.display = 'none');
+
+            if (!isVisible) {
+                menuPopup.style.display = 'block';
+            }
         });
     });
+
 
     function hideOtherMenus(currentMenu) {
         document.querySelectorAll('.menu-popup').forEach(menu => {
@@ -418,6 +424,13 @@ if ($comment_result->num_rows > 0) {
             popup.style.display = 'none';
         });
     });
+
+    document.querySelectorAll('.menu-popup, .modal-content').forEach(el => {
+        el.addEventListener('click', function (event) {
+            event.stopPropagation();
+        });
+    });
+
 </script>
 
 <?php if (isset($_SESSION['USERID'])): ?>
