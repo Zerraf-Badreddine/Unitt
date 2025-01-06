@@ -52,7 +52,9 @@ session_start(); ?>
         <div class="posts-section">
             <div class="feed-container" style="width: 100%;">
                 <?php include '../components/search-home.php'; ?>
-                <?php include '../../private/show-posts.php'; ?>
+                <div class="posts-container">
+                    <?php include '../../private/show-posts.php'; ?>
+                </div>
             </div>
         </div>
         <?php include '../components/uni-noti-resp.php'; ?>
@@ -61,10 +63,10 @@ session_start(); ?>
     <script src="../assets/js/username_hover.js"></script>
     <script src="../assets/js/user_post.js"></script>
     <script src="../assets/js/scroll-image-home.js"></script>
+    <script src="../assets/js/posts-filtering.js"></script>
     <?php if (isset($_SESSION['USERID'])) {
         echo '<script src="../assets/js/voting.js"></script>';
         echo '<script src="../assets/js/report-post.js"></script>';
-        echo '<script src="../assets/js/report-modal.js"></script>';
     }
     ?>
 
@@ -100,6 +102,7 @@ session_start(); ?>
                 popup.style.display = 'none';
             });
         });
+        
     </script>
 </body>
 

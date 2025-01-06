@@ -13,26 +13,10 @@
     <div class="filter-posts">
         <div class="filter-options">
             <div class="regular-menu">
-                <button class="filter-btn" data-filter="new">New</button>
-                <button class="filter-btn" data-filter="top">Top</button>
-                <button class="filter-btn" data-filter="controversial">Relevant</button>
+                <button class="filter-btn" data-filter="new" onclick="applyFilter('new')">New</button>
+                <button class="filter-btn" data-filter="top" onclick="applyFilter('top')">Top</button>
+                <button class="filter-btn" data-filter="relevant" onclick="applyFilter('relevant')">Relevant</button>
             </div>
-            <div class="small-menu">
-                <select>
-                    <option value="week">New</option>
-                    <option value="month">Top</option>
-                    <option value="year">Relevant</option>
-                </select>
-            </div>
-        </div>
-        <div class="time-filters">
-            <select id="time-filter">
-                <option value="all">All Time</option>
-                <option value="today">Today</option>
-                <option value="week">This Week</option>
-                <option value="month">This Month</option>
-                <option value="year">This Year</option>
-            </select>
         </div>
     </div>
 </div>
