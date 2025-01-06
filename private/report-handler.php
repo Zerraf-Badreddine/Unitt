@@ -36,8 +36,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $check_stmt->close();
 
     if ($existing_reports > 0) {
-        echo json_encode(['success' => false, 'message' => 'You have already reported this content.']);
         $conn->close();
+        header("Location: ../public/homepage/homepage.php");
         exit();
     }
 
@@ -48,16 +48,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     INNER JOIN $content_table c ON c.ID = ?
     WHERE c.ID = ?
     LIMIT 1
-";
-
+    ";
 
     $stmt = $conn->prepare($query);
     $stmt->bind_param('ssiiii', $content_type, $reason, $content_id, $reporter_id, $content_id, $content_id);
 
     if ($stmt->execute()) {
-        echo json_encode(['success' => true, 'message' => 'Report submitted successfully.']);
+        header("Location: ../public/homepage/homepage.php");
     } else {
-        echo json_encode(['success' => false, 'message' => 'Failed to submit the report.']);
+        header("Location: ../public/homepage/homepage.php");
     }
 
     $stmt->close();
@@ -65,5 +64,3 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 } else {
     die("Invalid request method.");
 }
-
-
