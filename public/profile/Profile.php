@@ -320,7 +320,6 @@ if (!isset($_GET["userid"])) {
     });
 </script>
 
-<!--script for deleting posts-->
 <script>
     function deletePost(post_id) {
         if (confirm("Are you sure you want to delete this post?")) {
@@ -343,5 +342,4 @@ if (!isset($_GET["userid"])) {
         }
     }
 </script>
-<!--script for editing posts-->
 </html>

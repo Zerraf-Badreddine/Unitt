@@ -64,6 +64,7 @@ session_start(); ?>
     <?php if (isset($_SESSION['USERID'])) {
         echo '<script src="../assets/js/voting.js"></script>';
         echo '<script src="../assets/js/report-post.js"></script>';
+        echo '<script src="../assets/js/report-modal.js"></script>';
     }
     ?>
 
