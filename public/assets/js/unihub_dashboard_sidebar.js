@@ -191,203 +191,153 @@ document.addEventListener("DOMContentLoaded", function () {
   const parentContainer = document.querySelector("ul"); // Adjust this selector to match the parent element containing the buttons
   const contentWrapper = document.querySelector(".content-wrapper"); // Adjust this selector to match your content wrapper element
 
-// LRU Cache implementation
-class LRUCache {
-  constructor(capacity) {
-    this.capacity = capacity;
-    this.cache = new Map();
-  }
+  function checkAndToggleContentWrapper() {
+    const selectedYear = parentContainer.querySelector(
+      "a.year-button.selected-button"
+    );
+    const selectedModule = parentContainer.querySelector(
+      "a.module-button.selected-button"
+    );
 
-  get(key) {
-    if (!this.cache.has(key)) return null;
-    const value = this.cache.get(key);
-    this.cache.delete(key);
-    this.cache.set(key, value);
-    return value;
-  }
-
-  set(key, value) {
-    if (this.cache.has(key)) {
-      this.cache.delete(key);
-    } else if (this.cache.size >= this.capacity) {
-      this.cache.delete(this.cache.keys().next().value);
-    }
-    this.cache.set(key, value);
-  }
-}
-
-// Initialize cache with size 10
-const cardsCache = new LRUCache(10);
-const pdfCache = new LRUCache(20);
-
-// Container mapping for optimization
-const containerMap = {
-  Midterm: "#midterms-section-id .scroll-container",
-  Lecture: "#lectures-section-id .scroll-container",
-  Worksheet: "#worksheets-section-id .scroll-container",
-  Test: "#tests-section-id .scroll-container",
-  Exam: "#exams-section-id .scroll-container"
-};
-
-function checkAndToggleContentWrapper() {
-  const selectedYear = parentContainer.querySelector("a.year-button.selected-button");
-  const selectedModule = parentContainer.querySelector("a.module-button.selected-button");
-
-  if (selectedYear && selectedModule) {
-    const selectedYearName = selectedYear.textContent.trim();
-    const selectedModuleName = selectedModule.textContent.trim();
-    const cacheKey = `${selectedYearName}-${selectedModuleName}`;
-
-    const cachedData = cardsCache.get(cacheKey);
-    if (cachedData) {
-      renderCards(cachedData);
-      return;
-    }
-
-    fetch("./php_req/fetch_cards.php", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/x-www-form-urlencoded",
-      },
-      body: `selectedYear=${encodeURIComponent(selectedYearName)}&selectedModule=${encodeURIComponent(selectedModuleName)}`,
-    })
-      .then((response) => response.json())
-      .then((data) => {
-        if (data.error) {
-          console.error(data.error);
-        } else {
-          cardsCache.set(cacheKey, data);
-          renderCards(data);
-        }
+    if (selectedYear && selectedModule) {
+      const selectedYearName = selectedYear.textContent.trim();
+      const selectedModuleName = selectedModule.textContent.trim();
+      fetch("./php_req/fetch_cards.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: `selectedYear=${encodeURIComponent(
+          selectedYearName
+        )}&selectedModule=${encodeURIComponent(selectedModuleName)}`,
       })
-      .catch((error) => {
-        console.log("failed to fetch cards:", error);
-      });
-  } else {
-    contentWrapper.classList.remove("show-flex");
-  }
-}
+        .then((response) => response.json())
+        .then((data) => {
+          if (data.error) {
+            console.error(data.error);
+          } else {
+            const scrollContainers =
+              document.querySelectorAll(".scroll-container");
 
-function renderCards(data) {
-  const scrollContainers = document.querySelectorAll(".scroll-container");
-  scrollContainers.forEach((container) => {
-    container.innerHTML = "";
-  });
+            // Loop through each element and remove its content
+            scrollContainers.forEach((container) => {
+              container.innerHTML = ""; // Clears the inner HTML of the container
+            });
+            data.forEach((card) => {
+              const cardElement = document.createElement("div");
+              cardElement.classList.add("card");
+              cardElement.setAttribute("data-id", card.cardId);
+              cardElement.setAttribute("data-file", card.uploadedFile);
+              cardElement.setAttribute("data-type", card.contentType);
 
-  data.forEach((card) => {
-    const cardElement = createCardElement(card);
-    const containerSelector = containerMap[card.contentType];
-    if (containerSelector) {
-      const container = document.querySelector(containerSelector);
-      container.appendChild(cardElement);
-      lazyLoadPDF(cardElement, card);
+              const canvas = document.createElement("canvas");
+              canvas.classList.add(
+                card.title.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_]/g, "")
+              );
+
+              const textHolder = document.createElement("div");
+              textHolder.classList.add("text-holder");
+              const textElement = document.createElement("p");
+              textElement.textContent = card.title;
+              textHolder.appendChild(textElement);
+
+              cardElement.appendChild(canvas);
+              cardElement.appendChild(textHolder);
+              const midtermscrollContainer = document.querySelector(
+                "#midterms-section-id .scroll-container"
+              );
+              const lecturescrollContainer = document.querySelector(
+                "#lectures-section-id .scroll-container"
+              );
+              const worksheetscrollContainer = document.querySelector(
+                "#worksheets-section-id .scroll-container"
+              );
+              const testscrollContainer = document.querySelector(
+                "#tests-section-id .scroll-container"
+              );
+              const examscrollContainer = document.querySelector(
+                "#exams-section-id .scroll-container"
+              );
+
+              switch (card.contentType) {
+                case "Midterm":
+                  midtermscrollContainer.appendChild(cardElement);
+                  break;
+                case "Lecture":
+                  lecturescrollContainer.appendChild(cardElement);
+                  break;
+                case "Worksheet":
+                  worksheetscrollContainer.appendChild(cardElement);
+                  break;
+                case "Test":
+                  testscrollContainer.appendChild(cardElement);
+                  break;
+                case "Exam":
+                  examscrollContainer.appendChild(cardElement);
+                  break;
+                default:
+                  console.error("Unknown content type:", card.contentType);
+              }
+                // Specify the workerSrc for pdfjsLib
+                pdfjsLib.GlobalWorkerOptions.workerSrc = '../../../private/pdf_js/build/pdf.worker.mjs';
+              // Render PDF first page to canvas
+              const pinedFileBase64 = cardElement.getAttribute("data-file");
+              const byteCharacters = atob(pinedFileBase64);
+              const byteArrays = new Uint8Array(byteCharacters.length);
+
+              for (let i = 0; i < byteCharacters.length; i++) {
+                byteArrays[i] = byteCharacters.charCodeAt(i);
+              }
+
+              const pdfBlob = new Blob([byteArrays], {
+                type: "application/pdf",
+              });
+              const pdfUrl = URL.createObjectURL(pdfBlob);
+
+              pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
+                pdf.getPage(1).then((page) => {
+                  const context = canvas.getContext("2d");
+                  const viewport = page.getViewport({ scale: 1 });
+
+                  canvas.width = viewport.width;
+                  canvas.height = viewport.height;
+
+                  page.render({
+                    canvasContext: context,
+                    viewport: viewport,
+                  });
+                });
+              });
+
+              // Add click event listener to open the PDF in the pdf.js viewer
+              cardElement.addEventListener("click", function () {
+                const viewerUrl = `../../private/pdf_js/web/viewer.html?file=${encodeURIComponent(pdfUrl)}`;
+                window.open(viewerUrl, "_blank");
+              });
+              
+            });
+            scrollContainers.forEach((container) => {
+              if (container.innerHTML === "") {
+                container.innerHTML += `
+                  <div class="empty-container">
+                  <svg aria-hidden="true" width="180px" height="180px" data-prefix="fas" data-icon="empty-set" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="svg-inline--fa fa-empty-set fa-w-16 fa-7x"><path fill="currentColor" d="M507.31 27.31L484.69 4.69c-6.25-6.25-16.38-6.25-22.63 0l-72.09 72.09C352.57 48.78 306.31 32 256 32 132.29 32 32 132.29 32 256c0 50.3 16.78 96.57 44.78 133.96l-72.09 72.1c-6.25 6.25-6.25 16.38 0 22.63l22.63 22.63c6.25 6.25 16.38 6.25 22.63 0l72.09-72.09C159.43 463.22 205.7 480 256 480c123.71 0 224-100.29 224-224 0-50.3-16.78-96.57-44.78-133.96l72.09-72.09c6.25-6.26 6.25-16.39 0-22.64zM112 256c0-79.4 64.6-144 144-144 28.11 0 54.16 8.41 76.35 22.39L134.39 332.35C120.41 310.16 112 284.11 112 256zm288 0c0 79.4-64.6 144-144 144-28.11 0-54.16-8.41-76.35-22.39L377.6 179.65C391.59 201.84 400 227.89 400 256z" class=""></path></svg>
+                  <p>We are working to fill all the modules.<br> Make sure to contribute <a href="../Contribute/contribute.php">here.</a> </p>
+                  </div>
+                `;
+              }
+              
+            });
+            contentWrapper.classList.add("show-flex");
+          }
+        })
+        .catch((error) => {
+          console.log("failed to fetch cards:", error);
+        });
     } else {
-      console.error("Unknown content type:", card.contentType);
+      contentWrapper.classList.remove("show-flex");
     }
-  });
-
-  handleEmptyContainers(scrollContainers);
-  contentWrapper.classList.add("show-flex");
-}
-
-function createCardElement(card) {
-  const cardElement = document.createElement("div");
-  cardElement.classList.add("card");
-  cardElement.setAttribute("data-id", card.cardId);
-  cardElement.setAttribute("data-file", card.uploadedFile);
-  cardElement.setAttribute("data-type", card.contentType);
-
-  const canvas = document.createElement("canvas");
-  canvas.classList.add(card.title.replace(/\s+/g, "_").replace(/[^a-zA-Z0-9_]/g, ""));
-
-  const textHolder = document.createElement("div");
-  textHolder.classList.add("text-holder");
-  const textElement = document.createElement("p");
-  textElement.textContent = card.title;
-  textHolder.appendChild(textElement);
-
-  cardElement.appendChild(canvas);
-  cardElement.appendChild(textHolder);
-
-  return cardElement;
-}
-
-function lazyLoadPDF(cardElement, card) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        loadPDF(cardElement, card);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    rootMargin: '50px'
-  });
-  
-  observer.observe(cardElement);
-}
-
-function loadPDF(cardElement, card) {
-  const canvas = cardElement.querySelector('canvas');
-  const pdfCacheKey = `pdf-${card.cardId}`;
-  const cachedPdf = pdfCache.get(pdfCacheKey);
-
-  if (cachedPdf) {
-    renderPDFToCanvas(cachedPdf, canvas, cardElement);
-    return;
   }
 
-  pdfjsLib.GlobalWorkerOptions.workerSrc = '../../../private/pdf_js/build/pdf.worker.mjs';
-  
-  const pinedFileBase64 = cardElement.getAttribute("data-file");
-  const byteCharacters = atob(pinedFileBase64);
-  const byteArrays = new Uint8Array(byteCharacters.length);
-
-  for (let i = 0; i < byteCharacters.length; i++) {
-    byteArrays[i] = byteCharacters.charCodeAt(i);
-  }
-
-  const pdfBlob = new Blob([byteArrays], { type: "application/pdf" });
-  const pdfUrl = URL.createObjectURL(pdfBlob);
-
-  pdfjsLib.getDocument(pdfUrl).promise.then((pdf) => {
-    pdfCache.set(pdfCacheKey, {pdf, url: pdfUrl});
-    renderPDFToCanvas(pdfCache.get(pdfCacheKey), canvas, cardElement);
-  });
-}
-
-function renderPDFToCanvas(pdfData, canvas, cardElement) {
-  pdfData.pdf.getPage(1).then((page) => {
-    const context = canvas.getContext("2d");
-    const viewport = page.getViewport({ scale: 1 });
-
-    canvas.width = viewport.width;
-    canvas.height = viewport.height;
-
-    page.render({
-      canvasContext: context,
-      viewport: viewport,
-    });
-  });
-
-  cardElement.addEventListener("click", function () {
-    const viewerUrl = `../../private/pdf_js/web/viewer.html?file=${encodeURIComponent(pdfData.url)}`;
-    window.open(viewerUrl, "_blank");
-  });
-}
-
-function handleEmptyContainers(scrollContainers) {
-  scrollContainers.forEach((container) => {
-    if (container.innerHTML === "") {
-      container.innerHTML = `
-        <div class="empty-container">
-          <svg aria-hidden="true" width="180px" height="180px" data-prefix="fas" data-icon="empty-set" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="svg-inline--fa fa-empty-set fa-w-16 fa-7x"><path fill="currentColor" d="M507.31 27.31L484.69 4.69c-6.25-6.25-16.38-6.25-22.63 0l-72.09 72.09C352.57 48.78 306.31 32 256 32 132.29 32 32 132.29 32 256c0 50.3 16.78 96.57 44.78 133.96l-72.09 72.1c-6.25 6.25-6.25 16.38 0 22.63l22.63 22.63c6.25 6.25 16.38 6.25 22.63 0l72.09-72.09C159.43 463.22 205.7 480 256 480c123.71 0 224-100.29 224-224 0-50.3-16.78-96.57-44.78-133.96l72.09-72.09c6.25-6.26 6.25-16.39 0-22.64zM112 256c0-79.4 64.6-144 144-144 28.11 0 54.16 8.41 76.35 22.39L134.39 332.35C120.41 310.16 112 284.11 112 256zm288 0c0 79.4-64.6 144-144 144-28.11 0-54.16-8.41-76.35-22.39L377.6 179.65C391.59 201.84 400 227.89 400 256z" class=""></path></svg>
-          <p>We are working to fill all the modules.<br> Make sure to contribute <a href="../Contribute/contribute.php">here.</a> </p>
-        </div>
-      `;
-    }
-  });
-}
   parentContainer.addEventListener("click", function (e) {
     // Check if a year button is clicked
     // Check if a year button is clicked
