@@ -35,11 +35,26 @@ if ($userId) {
             <li class="nav-item">
                 <a href="<?php echo BASE_URL . '/About_us/about_us.php'; ?>" class="nav-link">About Us</a>
             </li>
+
+            <?php 
+            if($userId){
+            echo <<< "here"
             <li class="nav-item">
-                <a href="<?php echo BASE_URL . '/profile/Profile.php' . (isset($_SESSION["USERID"]) ? '?userid=' . $_SESSION["USERID"] : ''); ?>">
-                    <img src="<?php echo $profilePic; ?>" alt="Profile Picture">
+                <a href="/Unitt/public/profile/Profile.php?userid=$userId">
+                    <img src="$profilePic" alt="Profile Picture">
                 </a>
             </li>
+            here;
+            }
+            else{
+                echo <<< here
+                <li class="nav-item">
+                    <a href="/auth/SignInUp.php" class="nav-link">Join Us</a>
+                </li>
+            here;
+
+            }
+            ?>
         </ul>
         <div class="bars">
             <span class="bar"></span>
