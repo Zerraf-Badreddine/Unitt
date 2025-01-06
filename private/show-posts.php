@@ -2,6 +2,7 @@
 require 'db_connection.php';
 
 $userId = $_SESSION['USERID'] ?? null;
+$filter = $_GET['filter'] ?? 'relevant'; 
 
 if ($userId) {
     $query = "
@@ -34,16 +35,21 @@ if ($userId) {
     GROUP BY
         p.ID, p.Title, p.TextContent, p.UploadTime, u.USERID, u.fname, u.lname, 
         u.bio, u.university_id, un.university_name, pl.URL
-    ORDER BY
-        tag_priority DESC, p.UploadTime DESC;
     ";
+
+    if ($filter === 'new') {
+        $query .= " ORDER BY p.UploadTime DESC";
+    } elseif ($filter === 'top') {
+        $query .= " ORDER BY vote_count DESC";
+    } else { 
+        $query .= " ORDER BY tag_priority DESC, p.UploadTime DESC";
+    }
 
     $stmt = $conn->prepare($query);
     $stmt->bind_param("i", $userId);
     $stmt->execute();
     $result = $stmt->get_result();
 } else {
-    // Default query for non-logged-in users
     $query = "
     SELECT
         p.ID AS post_id,
@@ -72,9 +78,16 @@ if ($userId) {
     GROUP BY
         p.ID, p.Title, p.TextContent, p.UploadTime, u.USERID, u.fname, u.lname, 
         u.bio, u.university_id, un.university_name, pl.URL
-    ORDER BY
-        p.UploadTime DESC;
     ";
+
+    if ($filter === 'new') {
+        $query .= " ORDER BY p.UploadTime DESC";
+    } elseif ($filter === 'top') {
+        $query .= " ORDER BY vote_count DESC";
+    } else { 
+        $query .= " ORDER BY p.UploadTime DESC";
+    }
+
     $result = $conn->query($query);
 }
 
