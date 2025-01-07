@@ -5,3 +5,5 @@ dashboard/conn.php
 .vscode
 private/db_connection.php
 dashboard/conn.php
+dashboard/conn.php
+private/db_connection.php
