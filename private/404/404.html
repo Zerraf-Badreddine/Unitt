@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found</title>
+    <link rel="stylesheet" href="styles.css"> <!-- Link to your CSS if necessary -->
+    <link rel="stylesheet" href="../../public/assets/css/generalStyle.css"> <!-- Link to your CSS if necessary -->
+
+    <!-- FontAwesome CDN -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --color-second: #716aa4;
+            --color-background: #181a1e;
+            --color-light-dark: #202528;
+            --color-dark-dark: rgba(0, 0, 0, 0.4);
+            --color-white: #f8f6f6;
+            --color-gray: #8c8c8c;
+            --color-gray-alt: #474747;
+            --color-gray-dark: #333333;
+            --color-blue-hover: #404468;
+            --secondary-text: #7d8da1;
+            --card-border-radius: 2rem;
+            --box-shadow: 0 2rem 3rem var(--color-dark-dark);
+            --color-blue: #6c9bcf;
+            --color-danger: #ff0060;
+            --color-success: #1b9c85;
+            --color-warning: #f7d060;
+        }
+
+        body {
+            font-family: poppins, sans-serif;
+            background-color: var(--color-background);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            color: var(--color-white); /* Set text color to white */
+        }
+
+        .error-container {
+            background: var(--color-light-dark);
+            padding: 50px;
+            box-shadow: var(--box-shadow);
+            border-radius: var(--card-border-radius);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .error-container h1 {
+            font-size: 100px;
+            margin: 0;
+            color: var(--color-danger); /* Red color for the error code */
+        }
+
+        .error-container p {
+            font-size: 20px;
+            margin: 10px 0;
+            color: var(--secondary-text); /* Lighter gray for the text */
+        }
+
+        .error-container .go-home {
+            display: inline-block;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: var(--color-second);
+            color: var(--color-white);
+            font-size: 16px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .error-container .go-home:hover {
+            background-color: var(--color-blue-hover);
+        }
+
+        .error-container i {
+            font-size: 100px;
+            color: var(--color-danger);
+        }
+    </style>
+</head>
+<body>
+    <div class="error-container">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h1>404</h1>
+        <p>Oops! The page you are looking for doesn't exist.</p>
+        <a href="../../public/homepage/homepage.php" class="go-home">Go to Home</a>
+    </div>
+</body>
+</html>

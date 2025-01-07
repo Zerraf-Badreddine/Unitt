@@ -47,11 +47,10 @@ if ($userId) {
             here;
             }
             else{
-                echo <<< here
-                <li class="nav-item">
-                    <a href="/auth/SignInUp.php" class="nav-link">Join Us</a>
-                </li>
-            here;
+                echo '<li class="nav-item">
+                <a href="' . BASE_URL . '/auth/SignInUp.php" class="nav-link">Join Us</a>
+            </li>';
+            
 
             }
             ?>

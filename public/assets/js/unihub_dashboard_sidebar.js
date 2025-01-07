@@ -28,6 +28,21 @@ function closeAllSubMenus() {
   });
 }
 
+var spinnerTimeout;
+
+function showSpinner() {
+  clearTimeout(spinnerTimeout); // Clear previous timeout if any
+  const spinner = document.getElementById("loadingSpinner");
+  spinner.style.display = "flex"; // Show spinner
+}
+
+function hideSpinner() {
+  const spinner = document.getElementById("loadingSpinner");
+  spinnerTimeout = setTimeout(() => {
+    spinner.style.display = "none"; // Hide spinner after a slight delay
+  }, 300); // Delay to avoid abrupt hiding
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   // Handle dynamic button clicks
   // Check URL parameters on page load
@@ -202,6 +217,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (selectedYear && selectedModule) {
       const selectedYearName = selectedYear.textContent.trim();
       const selectedModuleName = selectedModule.textContent.trim();
+      showSpinner();
       fetch("./php_req/fetch_cards.php", {
         method: "POST",
         headers: {
@@ -328,6 +344,7 @@ document.addEventListener("DOMContentLoaded", function () {
               
             });
             contentWrapper.classList.add("show-flex");
+            hideSpinner();
           }
         })
         .catch((error) => {
@@ -360,6 +377,7 @@ document.addEventListener("DOMContentLoaded", function () {
           module.parentElement.classList.remove("show-block");
         }
       });
+      checkAndToggleContentWrapper();
     }
 
     // Check if a module button is clicked
@@ -368,6 +386,7 @@ document.addEventListener("DOMContentLoaded", function () {
         parentContainer.querySelectorAll("a.module-button");
       module_buttons.forEach((btn) => btn.classList.remove("selected-button")); // Deselect all buttons
       e.target.classList.add("selected-button"); // Select the clicked button
+      checkAndToggleContentWrapper();
     }
 
     // Check if a type button is clicked
@@ -481,7 +500,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Check conditions after every interaction
-    checkAndToggleContentWrapper();
+    // checkAndToggleContentWrapper();
   });
 });
 

@@ -180,7 +180,8 @@ h2 {
 .card {
   min-width: 200px;
   max-width: 220px;
-  height: 250px;
+  min-height: 250px;
+  max-height: 250px;
   background-color: #252426;
   border-radius: 8px;
   display: flex;
@@ -242,15 +243,23 @@ h2 {
 }
 
 @media (max-width:517px) {
+  .container {
+    width: 90%;
+
+  }
   .card {
-    aspect-ratio: 16/9;
+    /* aspect-ratio: 16/9; */
     min-width: 150px;
-    height: 190px;
+    max-height: 150px;
   }
 
   .card img {
     width: 144px;
     height: 130px;
+  }
+  .card canvas {
+    width: 100%;
+    /* height: 130px; */
   }
   .card p {
     font-size: 13px;
@@ -291,3 +300,43 @@ h2 {
 .empty-container a {
   color: var(--color-second);
 }
+
+
+/* Spinner Container */
+/* Spinner Container */
+.spinner-container {
+  display: none; /* Initially hidden */
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  position: fixed; /* Fixed positioning for proper overlay */
+  top: 0;
+  left: 0;
+  background: rgba(255, 255, 255, 0.3); /* Slightly transparent */
+  backdrop-filter: blur(12px); /* Glassy blur effect */
+  -webkit-backdrop-filter: blur(12px); /* Safari support */
+  z-index: 1000;
+}
+
+/* Spinner */
+.spinner {
+  width: 50px;
+  height: 50px;
+  border: 5px solid rgba(255, 255, 255, 0.5); /* Transparent border */
+  border-top: 5px solid var(--color-second); /* Accent color */
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+/* Spinner Animation */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+
