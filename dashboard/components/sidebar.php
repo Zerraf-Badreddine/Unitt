@@ -25,10 +25,30 @@ switch ($privilege) {
         header("Location: ../index.php");
         exit();
 }
+
+require_once '../conn.php';
+
+$conn = getDbConnection();
+
+if ($conn) {
+    $sql = "SELECT PROFILE_PIC FROM USER WHERE username = :username";
+    $stmt = $conn->prepare($sql);
+    $stmt->bindParam(':username', $username);
+    $stmt->execute();
+    $result = $stmt->fetch(PDO::FETCH_ASSOC);
+}
+
+if ($result) {
+    $profile_pic = "data:image/jpeg;base64," . base64_encode($result['PROFILE_PIC']);
+} else {
+    $profile_pic = "https://placehold.co/40x40";
+}
+
+
 ?>
 <nav class="sidebar" id="sidebar">
     <div class="profile">
-        <img src="https://placehold.co/40x40" alt="profile picture">
+        <img src="<?= htmlspecialchars($profile_pic); ?>" alt="profile picture">
         <div>
             <div class="name"><?= htmlspecialchars($username); ?></div>
             <div class="role"><?= htmlspecialchars($role); ?></div>
