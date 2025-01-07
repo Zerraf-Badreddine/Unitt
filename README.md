@@ -10,7 +10,7 @@ This repository contains a MySQL database backup created using **MySQL Workbench
 
 #### About the Tutorial
 - Although the tutorial is intended for replacing MariaDB with MySQL in XAMPP, it can also be used to update the MySQL version in phpMyAdmin.
-- This update is necessary because the default MariaDB version in XAMPP may not be compatible with some database providers (e.g., Google Cloud).
+- This update is necessary because the default MariaDB version in XAMPP may not be compatible with some database providers (e.g., Google Cloud which was the main provider for our probject database).
 - Follow the tutorial carefully and resolve any errors encountered during the process. For instance:
   - Issues with the **controller user for phpMyAdmin** can be fixed by recreating the user.
   - Other problems can be resolved with the help of AI tools like ChatGPT.
