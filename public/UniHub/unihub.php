@@ -96,6 +96,10 @@
             <p id="pin-white-text">You must be logged in to pin a university. <a href="../auth/SignInUp.php">Login In.</a></p>
         </div>
     </div>
+    <div class="spinner-container" id="loadingSpinner">
+  <div class="spinner"></div>
+</div>
+
 
   </main>
   <script type="text/javascript" src="../assets/js/unihub_dashboard_sidebar.js" defer></script>
