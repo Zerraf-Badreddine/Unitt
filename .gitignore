@@ -3,3 +3,5 @@ dashboard/conn.php
 ./
 /Unitt_sql
 .vscode
+private/db_connection.php
+dashboard/conn.php
