@@ -102,9 +102,6 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         header("Location: ../homepage/homepage.php");
         exit;
         }
-        if($row["IS_DEL_BAN"] == '1'){
-            $isCorrectUeser = false;
-        }
     }
     else{
         if($row["ISACTIVE"] == '0'){
@@ -112,6 +109,9 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         }
         if($row["IS_DEL_BAN"] == '2'){
             $isBanned = true;
+        }
+        if($row["IS_DEL_BAN"] == '1'){
+            $isCorrectUeser = false;
         }
     }
     }

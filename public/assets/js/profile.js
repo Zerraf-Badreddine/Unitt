@@ -20,7 +20,7 @@ copyUrl.addEventListener("click", function () {
 
 
 //report user
-const reportModal = document.getElementById("reportModal");
+const reportModal = document.getElementById("reportModalUser");
 const modalContentForm = document.querySelector(".modal-content form");
 const reportUser = document.querySelector(".report-user");
 reportUser.addEventListener('click' , ()=>{
