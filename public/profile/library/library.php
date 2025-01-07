@@ -1,5 +1,5 @@
 <?php
-require "../../assets/db_cofiguration.php";
+require "../../../private/db_connection.php";
 session_start();
 
 if(!isset($_GET["userid"])){
