@@ -2,7 +2,7 @@
 
 ## SQL Backup Information
 
-This repository contains a MySQL database backup created using **MySQL Workbench**. The backup has been tested and verified to work successfully with **phpMyAdmin**, but with the following considerations:
+This repository contains a MySQL database backup created using **Google Cloud Sql Backup Feature**. The backup has been tested and verified to work successfully with **phpMyAdmin**, but with the following considerations:
 
 ### MySQL Version Compatibility
 - The backup was tested with **MySQL version 8.0.31**. Older versions of MySQL may not be fully compatible.
@@ -16,10 +16,10 @@ This repository contains a MySQL database backup created using **MySQL Workbench
   - Other problems can be resolved with the help of AI tools like ChatGPT.
 
 ### Import Recommendation
-- We suggest using **MySQL Workbench** to import the backup since it was originally created using this tool. The backup has been tested with MySQL Workbench and is confirmed to work seamlessly.
+- We suggest using **MySQL Workbench** to import the backup since it was tested and it worked seamlessly.
 
 ### Safety Verification
-- The backup file has been scanned for potential threats using VirusTotal and confirmed safe. You can view the detailed safety report [here](https://www.virustotal.com/gui/file/ca215c2e14457607cab9e67b05e75a345167d857c64b81ad7b4efdccfbb45dd7).
+- The backup file has been scanned for potential threats using VirusTotal and confirmed safe. You can view the detailed safety report [here](https://www.virustotal.com/gui/file/959e510da09bffa86733016868c054b29644db65fdb49dfc2db6ed8522301b9d).
 
 ## Navbar Configuration
 
