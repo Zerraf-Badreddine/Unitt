@@ -62,8 +62,7 @@ table tbody tr:hover {
   flex-direction: column;
 }
 
-.user-info .info-name
-{
+.user-info .info-name {
   width: 80px;
   white-space: nowrap;
   overflow: hidden;
@@ -175,4 +174,25 @@ table tbody .actions .btn:hover {
 }
 table tbody .actions .btn:active {
   scale: 0.93;
+}
+
+.spinner {
+  margin-left: 10px;
+  font-size: 1rem;
+  color: #007bff; /* Adjust color as needed */
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.fa-spinner {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
 }
