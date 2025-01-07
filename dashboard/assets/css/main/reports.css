@@ -33,69 +33,11 @@ table tbody .date-time {
   width: 110px;
 }
 
-.overlay {
-  display: none;
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  left: 0;
-  background-color: rgba(125, 141, 161, 0.1);
-}
-
-.actions-list-popup {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  background-color: var(--color-light-dark);
-  box-shadow: var(--box-shadow);
-  padding: 1rem;
-  max-width: 400px;
-  min-width: 150px;
-  border-radius: 0.6rem;
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  display: none;
-}
-
-.actions-list-popup i {
-  position: absolute;
-  font-size: 22px;
-  top: -3.5%;
-  right: -3.5%;
-  color: var(--color-second);
-  cursor: pointer;
-}
-
-.actions-list-popup i:hover {
-  color: var(--color-danger);
-  cursor: 1;
-}
-
-.actions-list-popup .alert {
-  border: solid 0.1rem var(--color-warning);
-  padding: 0.3rem;
-  font-size: 0.9rem;
-  color: var(--color-warning);
-  border-radius: 0.4rem;
-  text-align: center;
-}
-
-.actions-list-popup .selections {
-  display: flex;
-  flex-direction: column;
-  font-size: 15px;
-  margin-top: 1.5rem;
-}
-
-.actions-list-popup .selections div {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
+table tbody .reason
+{
+  font-size: 0.8rem;
+  color: var(--secondary-text);
+  font-weight: 600;
 }
 
 .radio-group {
@@ -147,13 +89,13 @@ input[type="radio"]:checked + label::after {
   background-color: var(--color-white);
 }
 
-.actions-list-popup .selections .btn-submit {
+.selections .btn-submit {
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.actions-list-popup .selections button {
+.selections button {
   padding: 0.5rem 1rem;
   background-color: var(--color-second);
   border: none;
@@ -164,11 +106,11 @@ input[type="radio"]:checked + label::after {
   cursor: pointer;
   transition: 0.15s;
 }
-.actions-list-popup .selections button:hover {
+.selections button:hover {
   opacity: 0.85;
 }
 
-.actions-list-popup .selections button:active {
+.selections button:active {
   scale: 0.9;
 }
 
@@ -216,6 +158,11 @@ input[type="radio"]:checked + label::after {
 .reports-recieved
 {
   color: var(--color-danger);
+}
+
+.warnings
+{
+  color: var(--color-warning);
 }
 
 @media (max-width: 832px) {
