@@ -102,6 +102,9 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         header("Location: ../homepage/homepage.php");
         exit;
         }
+        else{
+            $isCorrectUeser = false;
+        }
     }
     else{
         if($row["ISACTIVE"] == '0'){
