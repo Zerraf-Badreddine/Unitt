@@ -1,3 +1,220 @@
+<?php
+
+require_once '../conn.php';
+require_once './shared_func.php';
+
+session_start();
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $data = json_decode(file_get_contents('php://input'), true);
+
+    if (!isset($data['requestId'], $data['action'])) {
+        header('Content-Type: application/json');
+        echo json_encode(["success" => false, "message" => "Invalid request data."]);
+        exit;
+    }
+
+    $requestId = $data['requestId'];
+    $action = $data['action'];
+
+    if (!in_array($action, ['accepted', 'refused'])) {
+        header('Content-Type: application/json');
+        echo json_encode(["success" => false, "message" => "Invalid action specified."]);
+        exit;
+    }
+
+    handleRegisterRequest($requestId, $action);
+    exit;
+}
+function fetchPendingRegisterRequests()
+{
+    $conn = getDbConnection();
+    if (!$conn) {
+        return [];
+    }
+
+    $query = "
+        SELECT 
+            reg_req_ID, 
+            f_name, 
+            l_name, 
+            email, 
+            role, 
+            school, 
+            reg_date, 
+            concern
+        FROM register_requests
+        WHERE status = 'pending'
+        ORDER BY reg_date DESC";
+
+    $stmt = $conn->prepare($query);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function fetchHandledRegisterRequests()
+{
+    $conn = getDbConnection();
+    if (!$conn) {
+        return [];
+    }
+
+    $query = "
+        SELECT 
+            r.reg_req_ID, 
+            r.f_name, 
+            r.l_name, 
+            r.email, 
+            r.role, 
+            r.school, 
+            r.reg_date, 
+            r.concern, 
+            h.handled_date, 
+            h.handling_action, 
+            h.admin_id
+        FROM register_requests r
+        INNER JOIN handled_register_requests h ON r.reg_req_ID = h.request_id
+        ORDER BY h.handled_date DESC";
+
+    $stmt = $conn->prepare($query);
+    $stmt->execute();
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function handleRegisterRequest($requestId, $action)
+{
+    $conn = getDbConnection();
+    if (!$conn) {
+        header('Content-Type: application/json');
+        echo json_encode(["success" => false, "message" => "Database connection error."]);
+        return;
+    }
+
+    try {
+        $conn->beginTransaction();
+
+        // Update the request status
+        $stmt = $conn->prepare("UPDATE register_requests SET status = ? WHERE reg_req_ID = ?");
+        $stmt->execute([$action, $requestId]);
+
+        $adminId = $_SESSION['user_id'];
+        $handledDate = date("Y-m-d H:i:s");
+
+        $stmt = $conn->prepare("
+            INSERT INTO handled_register_requests (request_id, handled_date, handling_action, admin_id)
+            VALUES (?, ?, ?, ?)
+        ");
+        $stmt->execute([$requestId, $handledDate, $action, $adminId]);
+
+        $conn->commit();
+
+        $stmt = $conn->prepare("SELECT email, f_name FROM register_requests WHERE reg_req_ID = ?");
+        $stmt->execute([$requestId]);
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user) {
+            $subject = "Registration Request " . ucfirst($action);
+            $htmlContent = getEmailTemplate($user['f_name'], $action);
+            sendEmail($user['email'], $subject, $htmlContent);
+        }
+
+        header('Content-Type: application/json');
+        echo json_encode(["success" => true, "message" => "Request has been " . ucfirst($action) . "."]);
+    } catch (PDOException $e) {
+        $conn->rollBack();
+        error_log("Error handling request: " . $e->getMessage());
+        header('Content-Type: application/json');
+        echo json_encode(["success" => false, "message" => "Failed to handle request: " . $e->getMessage()]);
+    }
+}
+
+
+function getEmailTemplate($name, $action)
+{
+    $actionMessage = ($action === 'accepted')
+        ? "Congratulations, your registration request has been accepted! You now have full access to our platform."
+        : "We regret to inform you that your registration request has been refused. Please contact support for further assistance.";
+
+    return "
+    <html>
+    <head>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f9;
+                color: #333;
+                margin: 0;
+                padding: 0;
+            }
+            .email-container {
+                max-width: 600px;
+                margin: 20px auto;
+                background: #ffffff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .header {
+                text-align: center;
+                padding: 10px 0;
+                background-color: #6c63ff;
+                color: #ffffff;
+                border-radius: 8px 8px 0 0;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+            .content {
+                padding: 20px;
+                line-height: 1.6;
+            }
+            .content p {
+                margin: 0 0 10px;
+            }
+            .footer {
+                text-align: center;
+                font-size: 14px;
+                color: #888;
+                margin-top: 20px;
+            }
+            .button {
+                display: inline-block;
+                background-color: #6c63ff;
+                color: #ffffff;
+                text-decoration: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                margin-top: 20px;
+                font-weight: bold;
+            }
+            .button:hover {
+                background-color: #5750d3;
+            }
+        </style>
+    </head>
+    <body>
+        <div class='email-container'>
+            <div class='header'>
+                <h1>Registration Request Update</h1>
+            </div>
+            <div class='content'>
+                <p>Dear <strong>$name</strong>,</p>
+                <p>$actionMessage</p>
+                <p>Thank you for your interest in joining our platform. We are here to assist you if you have any questions or concerns.</p>
+                <a href='https://yourplatform.com/support' class='button'>Contact Support</a>
+            </div>
+            <div class='footer'>
+                <p>&copy; " . date("Y") . " Your Platform. All rights reserved.</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    ";
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -60,46 +277,55 @@
                                 <th>Action</th>
                         </thead>
                         <tbody>
-
-                            <tr>
-                                <td>Akram</td>
-                                <td>Belbakhouche</td>
-                                <td>
-                                    <a href="mailto:akram.khaled.belbakhouche@ensia.edu.dz">
-                                        <i class="fas fa-envelope"></i>
-                                        <span>send mail</span>
-                                    </a>
-                                </td>
-                                <td>
-                                    <div class="role student">Student</div>
-                                </td>
-                                <td>
-                                    <div class="school">ENSIA</div>
-                                </td>
-                                <td>
-                                    <div class="date"><span>10/24/2024</span></div>
-                                </td>
-                                <td class="concern">
-                                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                                    Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-                                    unknown printer took a galley of type and scrambled it to make a type specimen book.
-                                    It has survived not only five centuries, but also the
-                                </td>
-                                <td>
-                                    <div class="actions">
-                                        <button class="btn accept">
-                                            <i class="fa-regular fa-circle-check"></i>
-                                            <span>Accept</span>
-                                        </button>
-
-                                        <button class="btn refuse">
-                                            <i class="fa-regular fa-circle-check"></i>
-                                            <span>Refuse</span>
-                                        </button>
-                                    </div>
-                                </td>
-                            </tr>
-
+                            <?php
+                            $pendingRequests = fetchPendingRegisterRequests();
+                            if (!empty($pendingRequests)):
+                                foreach ($pendingRequests as $request):
+                                    ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($request['f_name']); ?></td>
+                                        <td><?= htmlspecialchars($request['l_name']); ?></td>
+                                        <td>
+                                            <a href="mailto:<?= htmlspecialchars($request['email']); ?>">
+                                                <i class="fas fa-envelope"></i>
+                                                <span>Send Mail</span>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <div class="role"><?= htmlspecialchars($request['role']); ?></div>
+                                        </td>
+                                        <td>
+                                            <div class="school"><?= htmlspecialchars($request['school']); ?></div>
+                                        </td>
+                                        <td>
+                                            <div class="date">
+                                                <span><?= htmlspecialchars(date("m/d/Y", strtotime($request['reg_date']))); ?></span>
+                                            </div>
+                                        </td>
+                                        <td class="concern"><?= htmlspecialchars($request['concern']); ?></td>
+                                        <td>
+                                            <div class="actions">
+                                                <button class="btn accept" data-id="<?= $request['reg_req_ID']; ?>"
+                                                    data-action="accepted">
+                                                    <i class="fa-regular fa-circle-check"></i>
+                                                    <span>Accept</span>
+                                                </button>
+                                                <button class="btn refuse" data-id="<?= $request['reg_req_ID']; ?>"
+                                                    data-action="refused">
+                                                    <i class="fa-regular fa-circle-xmark"></i>
+                                                    <span>Refuse</span>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <?php
+                                endforeach;
+                            else:
+                                ?>
+                                <tr>
+                                    <td colspan="8">No pending requests found.</td>
+                                </tr>
+                            <?php endif; ?>
                         </tbody>
                     </table>
 
@@ -146,42 +372,51 @@
                                 <th>Admin</th>
                         </thead>
                         <tbody>
-
-                            <tr>
-                                <td>Akram</td>
-                                <td>Belbakhouche</td>
-                                <td>
-                                    <a href="mailto:akram.khaled.belbakhouche@ensia.edu.dz">
-                                        <i class="fas fa-envelope"></i>
-                                        <span>send mail</span>
-                                    </a>
-                                </td>
-                                <td>
-                                    <div class="role student">Student</div>
-                                </td>
-                                <td>
-                                    <div class="school">ENSIA</div>
-                                </td>
-                                <td>
-                                    <div class="date"><span>10/24/2024</span></d>
-                                </td>
-                                <td class="concern">
-                                    Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem
-                                    Ipsum has been the industry's standard dummy text ever since the 1500s, when an
-                                    unknown printer took a galley of type and scrambled it to make a type specimen book.
-                                    It has survived not only five centuries, but also the
-                                </td>
-                                <td>
-                                    <div class="actions accepted">
-                                        <i class="fa-regular fa-circle-check"></i>
-                                        <span>Accepted</span>
-                                    </div>
-                                </td>
-                                <td>
-                                    <div class="admin">Akram</div>
-                                </td>
-                            </tr>
-
+                            <?php
+                            $handledRequests = fetchHandledRegisterRequests();
+                            if (!empty($handledRequests)):
+                                foreach ($handledRequests as $request):
+                                    ?>
+                                    <tr>
+                                        <td><?= htmlspecialchars($request['f_name']); ?></td>
+                                        <td><?= htmlspecialchars($request['l_name']); ?></td>
+                                        <td>
+                                            <a href="mailto:<?= htmlspecialchars($request['email']); ?>">
+                                                <i class="fas fa-envelope"></i>
+                                                <span>Send Mail</span>
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <div class="role"><?= htmlspecialchars($request['role']); ?></div>
+                                        </td>
+                                        <td>
+                                            <div class="school"><?= htmlspecialchars($request['school']); ?></div>
+                                        </td>
+                                        <td>
+                                            <div class="date">
+                                                <span><?= htmlspecialchars(date("m/d/Y", strtotime($request['reg_date']))); ?></span>
+                                            </div>
+                                        </td>
+                                        <td class="concern"><?= htmlspecialchars($request['concern']); ?></td>
+                                        <td>
+                                            <div class="actions <?= htmlspecialchars($request['handling_action']); ?>">
+                                                <i
+                                                    class="fa-regular <?= ($request['handling_action'] === 'accepted') ? 'fa-circle-check' : 'fa-circle-xmark'; ?>"></i>
+                                                <span><?= ucfirst($request['handling_action']); ?></span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="admin"><?= htmlspecialchars($request['admin_id']); ?></div>
+                                        </td>
+                                    </tr>
+                                    <?php
+                                endforeach;
+                            else:
+                                ?>
+                                <tr>
+                                    <td colspan="9">No handled requests found.</td>
+                                </tr>
+                            <?php endif; ?>
                         </tbody>
                     </table>
 
@@ -194,6 +429,7 @@
 
     <script src="../assets/js/sidebar.js"></script>
     <script src="../assets/js/filter.js"></script>
+    <script src="../assets/js/main/register_requests.js"></script>
 
 </body>
 
