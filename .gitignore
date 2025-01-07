@@ -1,4 +1,4 @@
-private/db_connection.php
-dashboard/conn.php
+# private/db_connection.php
+# dashboard/conn.php
 ./
 /Unitt_sql
