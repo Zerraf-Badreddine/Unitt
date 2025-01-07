@@ -1,5 +1,5 @@
 <?php
-require '../assets/db_cofiguration.php';
+require '../../private/db_connection.php';
 
 if(isset($_GET["token"])  && isset($_GET["userid"])){
     $stmtUser = $conn->prepare("SELECT ACTIVATETOKEN FROM USER WHERE USERID = ?");
