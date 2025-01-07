@@ -8,3 +8,4 @@ dashboard/conn.php
 dashboard/conn.php
 private/db_connection.php
 private/.env
+private/db_connection.php
