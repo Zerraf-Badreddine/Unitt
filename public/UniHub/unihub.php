@@ -1,3 +1,27 @@
+<?php
+session_start();
+  //get the user data if he remember his login in period of 30days
+if (!isset($_SESSION['USERID']) && isset($_COOKIE['rememberMe'])) {
+  $cookieData = json_decode(base64_decode($_COOKIE['rememberMe']), true);
+  if (isset($cookieData['USERID'], $cookieData['REGISTER_EMAIL'])) {
+      $stmt = $conn->prepare("SELECT * FROM USER WHERE USERID = ? AND REGISTER_EMAIL = ?");
+      $stmt->bind_param("is", $cookieData['USERID'], $cookieData['REGISTER_EMAIL']);
+      $stmt->execute();
+      $result = $stmt->get_result();
+
+      if ($result->num_rows === 1) {
+          $user = $result->fetch_assoc();
+          $_SESSION['USERID'] = $user['USERID'];
+          $_SESSION['FNAME'] = $user['FNAME'];
+          $_SESSION['LNAME'] = $user['LNAME'];
+          $_SESSION['REGISTER_EMAIL'] = $user['REGISTER_EMAIL'];
+          $_SESSION['USER_ROLE'] = $user['USER_ROLE'];
+      }
+  }
+}
+ ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -21,6 +45,7 @@
 </head>
 
 <body>
+
   <?php include './components/unihub_sidebar.php'; ?>
   <main>
     <p id="first-warning">Please select a university, year and module to start </p>
