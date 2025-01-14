@@ -9,3 +9,5 @@ dashboard/conn.php
 private/db_connection.php
 private/.env
 private/db_connection.php
+dashboard/conn_copy.php
+private/db_connection_copy.php

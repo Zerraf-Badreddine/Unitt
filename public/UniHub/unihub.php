@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="../assets/css/generalStyle.css" />
   <!-- <link rel="stylesheet" href="../assets/css/upload_file.css" /> -->
   <link rel="stylesheet" href="../assets/css/schools.css">
+  <link rel="icon" href="../assets/img/unitt_logo_white.png" type="image/png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check" />
   <!-- <script type="text/javascript" src="../assets/js/upload_options.js" defer></script> -->
   <script defer type="module" src="https://kit.fontawesome.com/ad3152a4ce.js" crossorigin="anonymous"></script>

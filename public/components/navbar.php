@@ -42,7 +42,7 @@ if ($userId) {
 
 <header class="header">
     <nav class="navbar">
-        <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-logo">UNITT</a>
+        <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-logo"><img width="50px" height="50px"  src="../assets/img/unitt_logo_white.png" /></a>
         <ul class="nav-menu">
             <li class="nav-item active">
                 <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-link">Feeds</a>

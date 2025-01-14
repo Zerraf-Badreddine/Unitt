@@ -13,6 +13,7 @@ session_start();
   <title>Unitt</title>
   <link rel="stylesheet" href="./assets/css/generalStyle.css">
   <link rel="stylesheet" href="./assets/css/navbar.css">
+  <link rel="icon" href="../assets/img/unitt_logo_white.png" type="image/png">
   <link rel="stylesheet" href="./assets/css/footer.css">
   <link rel="stylesheet" href="./assets/css/index.css">
 </head>

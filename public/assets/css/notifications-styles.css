@@ -8,6 +8,7 @@
   height: 85vh;
   overflow-y: scroll;
   color: var(--color-white);
+  border-radius: 20px 0 0 0;
 }
 
 .notifications-sidebar::-webkit-scrollbar {
