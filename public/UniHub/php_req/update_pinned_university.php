@@ -5,12 +5,6 @@ require '../../../private/db_connection.php';
 // Make sure that the incoming request is JSON and parse it
 $inputData = json_decode(file_get_contents('php://input'), true);
 
-// Check if the user is logged in by checking if USERID is set in $_SESSION
-if (!isset($_SESSION['USERID'])) {
-    echo json_encode(['success' => false, 'message' => 'User not logged in']);
-    exit;
-}
-
 // Ensure universityName and tool are passed in the request
 if (!isset($inputData['universityName']) || !isset($inputData['tool'])) {
     echo json_encode(['success' => false, 'message' => 'Required parameters not provided']);
