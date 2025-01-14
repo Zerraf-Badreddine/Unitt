@@ -12,6 +12,8 @@ session_start();
     <link rel="stylesheet" href="../assets/css/about_us.css" />
     <link rel="stylesheet" href="../assets/css/footer.css" />
     <link rel="stylesheet" href="../assets/css/navbar.css" />
+    <link rel="icon" href="../assets/img/unitt_logo_white.png" type="image/png">
+
     <link rel="stylesheet" href="../assets/css/generalStyle.css" />
   </head>
   <body>
