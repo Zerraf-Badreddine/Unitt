@@ -151,7 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
         <button class="dropdown-btn">
           <img src="data:image/png;base64,${universityLogo}" width="24px" height="24px" draggable="false" />
           <span>${universityName}</span>
-          
+              <div class="pin-wrapper" style="padding: 1.5px;">
           ${
             (await isLoggedIn())
               ? `
@@ -160,7 +160,7 @@ document.addEventListener("DOMContentLoaded", () => {
           </svg>`
               : ""
           }
-          
+          </div>
           <i title="Reset" class="reset-university fa-solid fa-xmark"></i>
         </button>
       `;
@@ -169,16 +169,17 @@ document.addEventListener("DOMContentLoaded", () => {
         <button class="dropdown-btn">
           <img src="data:image/png;base64,${universityLogo}" width="20px" height="20px" draggable="false" />
           <span>${universityName}</span>
+          <div class="pin-wrapper" style="padding: 1.5px;">
           ${
             (await isLoggedIn())
               ? `
-<svg fill="#000000" class="pin-university unpin" title="Pin this university" width="18px" height="18px"
- viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
- <path d="M 47.2561 44.3576 C 47.9779 45.0794 49.1191 45.0794 49.7943 44.3576 C 50.4924 43.6591 50.5158 42.5414 49.7943 41.8196 L 8.6498 .6985 C 7.9512 0 6.7870 0 6.0885 .6985 C 5.4132 1.3738 5.4132 2.5613 6.0885 3.2366 Z M 35.9629 24.2162 L 37.3134 14.4599 C 37.3600 13.9476 37.4531 13.6449 37.9188 13.3422 L 43.5770 9.2441 C 44.8577 8.3127 45.3932 7.1717 45.3932 6.1239 C 45.3932 4.5638 44.1591 3.1900 42.3429 3.1900 L 14.9367 3.1900 Z M 13.1670 37.5119 L 25.6011 37.5119 L 25.6011 49.4803 C 25.6011 53.0195 27.0914 56 27.6502 56 C 28.2323 56 29.7226 53.0195 29.7226 49.4803 L 29.7226 37.5119 L 36.2656 37.5119 L 18.7554 20.0016 L 19.1512 22.9588 C 19.2910 23.9135 18.9650 24.2861 18.4993 24.7983 L 11.3741 32.5289 C 10.6988 33.2507 10.3962 33.9493 10.3962 34.9273 C 10.3962 36.4873 11.5371 37.5119 13.1670 37.5119 Z"/></svg>
-              <title>You can't pin ${universityName}, you are either not logged in or you have already pinned this university.</title>
+            <svg fill="#000000" class="pin-university unpin" title="Pin this university" width="18px" height="18px" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+             <path d="M 47.2561 44.3576 C 47.9779 45.0794 49.1191 45.0794 49.7943 44.3576 C 50.4924 43.6591 50.5158 42.5414 49.7943 41.8196 L 8.6498 .6985 C 7.9512 0 6.7870 0 6.0885 .6985 C 5.4132 1.3738 5.4132 2.5613 6.0885 3.2366 Z M 35.9629 24.2162 L 37.3134 14.4599 C 37.3600 13.9476 37.4531 13.6449 37.9188 13.3422 L 43.5770 9.2441 C 44.8577 8.3127 45.3932 7.1717 45.3932 6.1239 C 45.3932 4.5638 44.1591 3.1900 42.3429 3.1900 L 14.9367 3.1900 Z M 13.1670 37.5119 L 25.6011 37.5119 L 25.6011 49.4803 C 25.6011 53.0195 27.0914 56 27.6502 56 C 28.2323 56 29.7226 53.0195 29.7226 49.4803 L 29.7226 37.5119 L 36.2656 37.5119 L 18.7554 20.0016 L 19.1512 22.9588 C 19.2910 23.9135 18.9650 24.2861 18.4993 24.7983 L 11.3741 32.5289 C 10.6988 33.2507 10.3962 33.9493 10.3962 34.9273 C 10.3962 36.4873 11.5371 37.5119 13.1670 37.5119 Z"/></svg>
+              <title>Unpin ${universityName}</title>
             </svg>`
               : ""
           }
+          </div>
           <i title="Reset" class="reset-university fa-solid fa-xmark"></i>
         </button>
       `;
@@ -226,6 +227,72 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 });
+
+
+async function handlePinClick(event, target) {
+  event.stopPropagation();
+
+  // Prevent multiple clicks
+  if (target.style.pointerEvents === "none") {
+    return;
+  }
+
+  // Disable the button while processing
+  target.style.pointerEvents = "none";
+  target.style.opacity = "0.3";
+
+  const sidebarList = document.querySelector("#sidebar ul");
+  const thirdListItem = sidebarList.querySelector("li:nth-child(3)");
+  const university_name_pin = thirdListItem.querySelector("span");
+  const universityName = university_name_pin.textContent.trim();
+
+  const tool = target.classList.contains("unpin") ? "unpin" : "pin";
+
+  try {
+    const response = await fetch("./php_req/update_pinned_university.php", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ universityName, tool }),
+    });
+
+    const result = await response.json();
+    if (result.success) {
+      // Show success message
+      alert(`University successfully ${tool}ned!`);
+
+      // Get the parent SVG element
+      const parentSvg = target.closest("svg");
+
+      if (tool === "pin") {
+        parentSvg.outerHTML = `
+          <svg fill="#000000" class="pin-university unpin" title="Pin this university" width="18px" height="18px" viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
+            <path d="M 47.2561 44.3576 C 47.9779 45.0794 49.1191 45.0794 49.7943 44.3576 C 50.4924 43.6591 50.5158 42.5414 49.7943 41.8196 L 8.6498 .6985 C 7.9512 0 6.7870 0 6.0885 .6985 C 5.4132 1.3738 5.4132 2.5613 6.0885 3.2366 Z M 35.9629 24.2162 L 37.3134 14.4599 C 37.3600 13.9476 37.4531 13.6449 37.9188 13.3422 L 43.5770 9.2441 C 44.8577 8.3127 45.3932 7.1717 45.3932 6.1239 C 45.3932 4.5638 44.1591 3.1900 42.3429 3.1900 L 14.9367 3.1900 Z M 13.1670 37.5119 L 25.6011 37.5119 L 25.6011 49.4803 C 25.6011 53.0195 27.0914 56 27.6502 56 C 28.2323 56 29.7226 53.0195 29.7226 49.4803 L 29.7226 37.5119 L 36.2656 37.5119 L 18.7554 20.0016 L 19.1512 22.9588 C 19.2910 23.9135 18.9650 24.2861 18.4993 24.7983 L 11.3741 32.5289 C 10.6988 33.2507 10.3962 33.9493 10.3962 34.9273 C 10.3962 36.4873 11.5371 37.5119 13.1670 37.5119 Z"/>
+          </svg>`;
+      } else {
+        parentSvg.outerHTML = `
+          <svg class="pin-university" title="Pin this university" width="18px" height="18px" aria-hidden="true" data-prefix="far" data-icon="thumbtack" role="img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512">
+            <path fill="currentColor" d="M306.49 186.64L300.8 144H328c13.25 0 24-10.75 24-24V24c0-13.25-10.75-24-24-24H56C42.75 0 32 10.75 32 24v96c0 13.25 10.75 24 24 24h27.2l-5.69 42.64C29.582 219.397 0 270.66 0 328c0 13.25 10.75 24 24 24h144v104.014a8 8 0 0 0 .411 2.53l16 48c2.423 7.269 12.752 7.281 15.179 0l16-48a8 8 0 0 0 .411-2.53V352h144c13.25 0 24-10.75 24-24-.001-57.306-29.56-108.587-77.511-141.36zM50.54 304c8.253-38.45 35.63-70.048 71.46-87.83L138.02 96H80V48h224v48h-58.02L262 216.17c35.849 17.791 63.212 49.402 71.46 87.83H50.54z"></path>
+          </svg>`;
+      }
+    } else {
+      alert(`Error ${tool}ning university: ${result.message}`);
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    alert(`An error occurred while ${tool}ning the university.`);
+  } finally {
+    // Re-enable the button after processing is complete
+    setTimeout(() => {
+      const newButton = document.querySelector(".pin-university");
+      if (newButton) {
+        newButton.style.pointerEvents = "auto";
+        newButton.style.opacity = "1";
+      }
+    }, 500); // Small delay to prevent rapid re-clicking
+  }
+}
 
 document.addEventListener("DOMContentLoaded", function () {
   const parentContainer = document.querySelector("ul"); // Adjust this selector to match the parent element containing the buttons
@@ -491,71 +558,13 @@ document.addEventListener("DOMContentLoaded", function () {
       window.history.pushState({}, "", window.location.pathname);
     }
     if (e.target && e.target.classList.contains("pin-university")) {
-      e.target.addEventListener("click", async function (e) {
-        // Get the university name from the sidebar
-        const sidebarList = document.querySelector("#sidebar ul");
-        const thirdListItem = sidebarList.querySelector("li:nth-child(3)");
-        const university_name_pin = thirdListItem.querySelector("span");
-        const universityName = university_name_pin.textContent.trim();
-        
-        // Determine if we're pinning or unpinning
-        let tool = "pin";
-        if (e.target.classList.contains("unpin")) {
-          tool = "unpin";
-        }
-    
-        try {
-          const response = await fetch(
-            "./php_req/update_pinned_university.php",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({ universityName, tool }),
-            }
-          );
-    
-          const result = await response.json();
-          if (result.success) {
-            console.log(`University successfully ${tool}ned!`);
-            alert(`University successfully ${tool}ned!`);
-            
-            // Get the parent SVG element
-            const parentSvg = e.target.closest('svg');
-            
-            if (tool === "pin") {
-              // Switch to unpinned state
-              parentSvg.outerHTML = `
-                <svg fill="#000000" class="pin-university unpin" title="Pin this university" width="18px" height="18px"
-                 viewBox="0 0 56 56" xmlns="http://www.w3.org/2000/svg">
-                 <path d="M 47.2561 44.3576 C 47.9779 45.0794 49.1191 45.0794 49.7943 44.3576 C 50.4924 43.6591 50.5158 42.5414 49.7943 41.8196 L 8.6498 .6985 C 7.9512 0 6.7870 0 6.0885 .6985 C 5.4132 1.3738 5.4132 2.5613 6.0885 3.2366 Z M 35.9629 24.2162 L 37.3134 14.4599 C 37.3600 13.9476 37.4531 13.6449 37.9188 13.3422 L 43.5770 9.2441 C 44.8577 8.3127 45.3932 7.1717 45.3932 6.1239 C 45.3932 4.5638 44.1591 3.1900 42.3429 3.1900 L 14.9367 3.1900 Z M 13.1670 37.5119 L 25.6011 37.5119 L 25.6011 49.4803 C 25.6011 53.0195 27.0914 56 27.6502 56 C 28.2323 56 29.7226 53.0195 29.7226 49.4803 L 29.7226 37.5119 L 36.2656 37.5119 L 18.7554 20.0016 L 19.1512 22.9588 C 19.2910 23.9135 18.9650 24.2861 18.4993 24.7983 L 11.3741 32.5289 C 10.6988 33.2507 10.3962 33.9493 10.3962 34.9273 C 10.3962 36.4873 11.5371 37.5119 13.1670 37.5119 Z"/>
-                 <title>You can't pin ${universityName}, you are either not logged in or you have already pinned this university.</title>
-                </svg>`;
-            } else {
-              // Switch to pinned state
-              parentSvg.outerHTML = `
-                <svg class="pin-university" title="Pin this university" width="18px" height="18px" aria-hidden="true" 
-                 data-prefix="far" data-icon="thumbtack" role="img" xmlns="http://www.w3.org/2000/svg" 
-                 viewBox="0 0 384 512" class="svg-inline--fa fa-thumbtack fa-w-12 fa-7x">
-                  <path fill="currentColor" d="M306.49 186.64L300.8 144H328c13.25 0 24-10.75 24-24V24c0-13.25-10.75-24-24-24H56C42.75 0 32 10.75 32 24v96c0 13.25 10.75 24 24 24h27.2l-5.69 42.64C29.582 219.397 0 270.66 0 328c0 13.25 10.75 24 24 24h144v104.014a8 8 0 0 0 .411 2.53l16 48c2.423 7.269 12.752 7.281 15.179 0l16-48a8 8 0 0 0 .411-2.53V352h144c13.25 0 24-10.75 24-24-.001-57.306-29.56-108.587-77.511-141.36zM50.54 304c8.253-38.45 35.63-70.048 71.46-87.83L138.02 96H80V48h224v48h-58.02L262 216.17c35.849 17.791 63.212 49.402 71.46 87.83H50.54z"></path>
-                </svg>`;
-            }
-          } else {
-            console.log(`Error ${tool}ning university:`, result.message);
-            alert(`Error ${tool}ning university: ` + result.message);
-          }
-        } catch (error) {
-          console.error("Error:", error);
-          alert(`An error occurred while ${tool}ning the university.`);
-        }
-      });
+      handlePinClick(e, e.target);
     }
-
     // Check conditions after every interaction
     // checkAndToggleContentWrapper();
   });
 });
+
 
 function showPopupFailPin() {
   const popup = document.querySelector(".pin-fails");

@@ -340,3 +340,12 @@ h2 {
 }
 
 
+
+svg {
+  cursor: pointer;
+  display: inline-block;
+}
+
+svg path {
+  pointer-events: all;
+}
