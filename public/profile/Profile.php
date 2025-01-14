@@ -266,7 +266,7 @@ if (!isset($_GET["userid"])) {
                 <?php include '../../private/fetch-posts-user.php' ?>
             </div>
         </div>
-        <?php if (!$isOwner) { ?>
+        <?php if (!$isOwner && isset($_SESSION["USERID"])) { ?>
             <div id="reportModalUser" class="modal report-user" style="display: none;">
                         <div class="modal-content">
                             <span class="close-btn" onclick="closeReportModal()">&times;</span>
@@ -289,8 +289,8 @@ if (!isset($_GET["userid"])) {
 <?php if (isset($_SESSION['USERID'])) {
     echo '<script src="../assets/js/voting.js"></script>';
     echo '<script src="../assets/js/post-edit.js"></script>';
+    echo '<script src="../assets/js/report-post.js"></script>';
 } ?>
-<script src="../assets/js/report-post.js"></script>
 <script src="../assets/js/scroll-image-home.js"></script>
 <script>
     function checkLogin(event) {

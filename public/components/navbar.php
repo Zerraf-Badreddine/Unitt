@@ -2,6 +2,26 @@
 require_once __DIR__ . '/../../config.php';
 require ROOT_PATH . '/private/db_connection.php';
 
+//get the user data if he remember his login in period of 30days
+if (!isset($_SESSION['USERID']) && isset($_COOKIE['rememberMe'])) {
+    $cookieData = json_decode(base64_decode($_COOKIE['rememberMe']), true);
+    if (isset($cookieData['USERID'], $cookieData['REGISTER_EMAIL'])) {
+        $stmt = $conn->prepare("SELECT * FROM USER WHERE USERID = ? AND REGISTER_EMAIL = ?");
+        $stmt->bind_param("is", $cookieData['USERID'], $cookieData['REGISTER_EMAIL']);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if ($result->num_rows === 1) {
+            $user = $result->fetch_assoc();
+            $_SESSION['USERID'] = $user['USERID'];
+            $_SESSION['FNAME'] = $user['FNAME'];
+            $_SESSION['LNAME'] = $user['LNAME'];
+            $_SESSION['REGISTER_EMAIL'] = $user['REGISTER_EMAIL'];
+            $_SESSION['USER_ROLE'] = $user['USER_ROLE'];
+        }
+    }
+}
+
 $userId = isset($_SESSION["USERID"]) ? $_SESSION["USERID"] : null;
 
 $profilePic = 'https://placehold.co/50x50'; // Default placeholder image
@@ -19,6 +39,7 @@ if ($userId) {
     $stmt->close();
 }
 ?>
+
 <header class="header">
     <nav class="navbar">
         <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-logo">UNITT</a>
