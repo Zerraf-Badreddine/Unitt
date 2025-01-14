@@ -8,6 +8,7 @@
     height: 85vh;
     overflow-y: auto;
     color: var(--color-white);
+    border-radius: 0 20px 0 0;
 }
 
 .hide {
