@@ -8,17 +8,22 @@ function toggleSidebar() {
 }
 
 function toggleSubMenu(button) {
-  if (!button.nextElementSibling.classList.contains("show")) {
-    closeAllSubMenus();
-  }
-
-  button.nextElementSibling.classList.toggle("show");
-  button.classList.toggle("rotate");
-
-  if (sidebar.classList.contains("close")) {
-    sidebar.classList.toggle("close");
-    toggleButton.classList.toggle("rotate");
-  }
+  // Wait for the next sibling to be available
+  setTimeout(() => {
+    if (button && button.nextElementSibling) {
+      if (!button.nextElementSibling.classList.contains("show")) {
+        closeAllSubMenus();
+      }
+      
+      button.nextElementSibling.classList.toggle("show");
+      button.classList.toggle("rotate");
+      
+      if (sidebar.classList.contains("close")) {
+        sidebar.classList.toggle("close");
+        toggleButton.classList.toggle("rotate");
+      }
+    }
+  }, 0);
 }
 
 function closeAllSubMenus() {
@@ -53,6 +58,13 @@ document.addEventListener("DOMContentLoaded", () => {
     if (universityCard) {
       hideUnselectedCards(universityName);
       fetchUniversityDetails(universityName);
+      setTimeout(() => {
+        const yearButton = document.querySelector("#year-button-wanted");
+        if (yearButton) {
+          toggleSubMenu(yearButton);
+          console.log("Year button submenu toggled");
+        }
+      }, 2700);
     }
   }
   const universityButtons = document.querySelectorAll(
@@ -64,6 +76,14 @@ document.addEventListener("DOMContentLoaded", () => {
       const universityName = e.target.id; // Get the university name from the button's id
       hideUnselectedCards(universityName); // Hide other cards
       fetchUniversityDetails(universityName);
+      setTimeout(() => {
+        const yearButton = document.querySelector("#year-button-wanted");
+        if (yearButton) {
+          toggleSubMenu(yearButton);
+          console.log("Year button submenu toggled");
+        }
+      }, 2700);
+      
     });
   });
 
@@ -307,6 +327,7 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     if (selectedYear && selectedModule) {
+            
       const selectedYearName = selectedYear.textContent.trim();
       const selectedModuleName = selectedModule.textContent.trim();
       showSpinner();
@@ -505,6 +526,7 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
 
+
       // Remove content wrapper margin if it exists
       if (Content_wrapper.classList.contains("content-wrapper-margin")) {
         Content_wrapper.classList.remove("content-wrapper-margin");
@@ -546,7 +568,11 @@ document.addEventListener("DOMContentLoaded", function () {
       allButtons.forEach((button) =>
         button.classList.remove("selected-button")
       );
-
+      const yearButton = document.querySelector("#year-button-wanted");
+      if (yearButton) {
+        toggleSubMenu(yearButton);
+        console.log("Year button submenu toggled");
+      }
       // Hide content wrapper
       Content_wrapper.classList.remove("show-flex");
 
