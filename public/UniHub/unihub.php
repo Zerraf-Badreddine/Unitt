@@ -1,4 +1,5 @@
 <?php
+require_once "../../private/db_connection.php";
 session_start();
   //get the user data if he remember his login in period of 30days
 if (!isset($_SESSION['USERID']) && isset($_COOKIE['rememberMe'])) {
