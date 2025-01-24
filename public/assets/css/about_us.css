@@ -272,7 +272,7 @@ line-height: normal;
 .left1 .mission-title,
 .left2 .vision-title,
 .left3 .offer-title {
-  border-bottom: 2px solid #6c63ff;
+  border-bottom: 2px solid var(--color-second);
 }
 
 .left1 .mission-title p,
@@ -308,7 +308,7 @@ line-height: normal;
 .offer-list li::before {
   content: "✔️";
   margin-right: 10px;
-  color: #6c63ff;
+  color: var(--color-second);
   font-weight: bold;
 }
 
@@ -521,7 +521,7 @@ line-height: normal;
 .submit-btn {
   width: auto;
   padding: 15px;
-  background-color: #7a5cfb;
+  background-color: var(--color-second);
   border: none;
   border-radius: 10px;
   color: #fff;
@@ -537,7 +537,7 @@ line-height: normal;
 }
 
 .submit-btn:hover {
-  background-color: #6346d1;
+  background-color: var(--color-blue-hover);
   transition: background-color 0.3s ease;
 }
 .submit-btn:active {

@@ -199,7 +199,7 @@ textarea {
 .submit-btn {
   width: auto;
   padding: 15px;
-  background-color: #7a5cfb;
+  background-color: var(--color-second);
   border: none;
   border-radius: 10px;
   color: #fff;
@@ -215,7 +215,7 @@ textarea {
 }
 
 .submit-btn:hover {
-  background-color: #6346d1;
+  background-color: var(--color-blue-hover);
   transition: background-color 0.3s ease;
 }
 .submit-btn:active {
