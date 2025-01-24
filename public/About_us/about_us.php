@@ -148,7 +148,7 @@ session_start();
             <ul class="sci">
 
               <li style="--i: 2">
-                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="https://github.com/Zerraf-Badreddine"><i class="fa-brands fa-github"></i></a>
               </li>
               <li style="--i: 3">
                 <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
@@ -174,7 +174,7 @@ session_start();
                 <a href="#"><i class="fa-brands fa-github"></i></a>
               </li>
               <li style="--i: 3">
-                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://github.com/keraiyassine"><i class="fa-brands fa-linkedin-in"></i></a>
               </li>
             </ul>
           </div>
@@ -196,7 +196,7 @@ session_start();
                 <a href="#"><i class="fa-brands fa-github"></i></a>
               </li>
               <li style="--i: 3">
-                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://github.com/AB00R"><i class="fa-brands fa-linkedin-in"></i></a>
               </li>
             </ul>
           </div>
@@ -218,7 +218,7 @@ session_start();
                 <a href="#"><i class="fa-brands fa-github"></i></a>
               </li>
               <li style="--i: 3">
-                <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="https://github.com/akrambel2115"><i class="fa-brands fa-linkedin-in"></i></a>
               </li>
             </ul>
           </div>
