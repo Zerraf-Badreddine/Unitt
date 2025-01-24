@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", () => {
           toggleSubMenu(yearButton);
           console.log("Year button submenu toggled");
         }
-      }, 2700);
+      }, 800);
     }
   }
   const universityButtons = document.querySelectorAll(
@@ -82,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
           toggleSubMenu(yearButton);
           console.log("Year button submenu toggled");
         }
-      }, 2700);
+      }, 1500);
       
     });
   });
