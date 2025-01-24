@@ -32,7 +32,9 @@
                             $universityFullName = $university['UNIVERSITY_FULL_NAME'];
                             echo '
             <a href="../UniHub/unihub.php?university_name=' . urlencode($universityName) . '" class="universe-link">
+                <div class="image-container">
                 <img src="' . $universityLogo . '" alt="' . $universityName . '" title="' . $universityFullName . '">
+                </div>
             </a>';
                         }
                     } else {

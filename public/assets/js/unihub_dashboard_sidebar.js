@@ -173,8 +173,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (thirdListItem && isPinnable) {
         thirdListItem.innerHTML = `
+        
         <button class="dropdown-btn">
+        <div class="image-container">
           <img src="data:image/png;base64,${universityLogo}" width="24px" height="24px" draggable="false" />
+          </div>
           <span>${universityName}</span>
               <div class="pin-wrapper" style="padding: 1.5px;">
           ${
@@ -192,7 +195,9 @@ document.addEventListener("DOMContentLoaded", () => {
       } else if (thirdListItem && !isPinnable) {
         thirdListItem.innerHTML = `
         <button class="dropdown-btn">
-          <img src="data:image/png;base64,${universityLogo}" width="20px" height="20px" draggable="false" />
+                <div class="image-container">
+          <img src="data:image/png;base64,${universityLogo}" width="24px" height="24px" draggable="false" />
+          </div>
           <span>${universityName}</span>
           <div class="pin-wrapper" style="padding: 1.5px;">
           ${

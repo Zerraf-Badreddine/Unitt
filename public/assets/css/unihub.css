@@ -32,6 +32,7 @@ body{
 #first-warning {
 font-size: 1.5rem;
 font-weight: bold;
+max-width: 90%;
 }
 main{
     width: 100%; /* Full viewport width */
@@ -147,7 +148,7 @@ h2 {
 
 /* Scrollable Container */
 .scroll-container {
-  max-width: 1300px;
+  max-width: 100%;
   display: flex;
   gap: 10px;
   overflow-x: auto; 
@@ -360,4 +361,16 @@ svg path {
   z-index: 1000; /* Ensure it appears above other elements */
   font-size: 14px; /* Adjust font size */
   pointer-events: none; /* Avoid interference with mouse events */
+}
+
+
+.image-container {
+  display: inline-block; /* Fit to image size */
+  background-color: rgba(255, 255, 255, 0.8); /* Semi-transparent background */
+  padding: 0px; /* Space around the image */
+  border-radius: 5px; /* Optional for rounded corners */
+}
+
+.image-container img {
+  vertical-align: middle; /* Or set to top, bottom, or baseline as needed */
 }
