@@ -79,6 +79,12 @@ document.addEventListener("DOMContentLoaded", () => {
       setTimeout(() => {
         const yearButton = document.querySelector("#year-button-wanted");
         if (yearButton) {
+          // Check if nearest ul has class show
+          const nearestUl = yearButton.nextElementSibling;
+          if (nearestUl && nearestUl.classList.contains('show')) {
+            console.log("Year button submenu already open");
+            return; // Do nothing if ul already has show class
+          }
           toggleSubMenu(yearButton);
           console.log("Year button submenu toggled");
         }
