@@ -143,12 +143,10 @@ session_start();
 
           <div class="content">
             <div class="contentBx">
-              <h3>Zerraf Badreddine<br><span>UI/UX Designer</span></h3>
+              <h3>Zerraf Badreddine<br><span>ENSIA Student</span></h3>
             </div>
             <ul class="sci">
-              <li style="--i: 1">
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-              </li>
+
               <li style="--i: 2">
                 <a href="#"><i class="fa-brands fa-github"></i></a>
               </li>
@@ -168,12 +166,10 @@ session_start();
 
           <div class="content">
             <div class="contentBx">
-              <h3>Kerai Yassine<br><span>Web developper</span></h3>
+              <h3>Kerai Yassine<br><span>ENSIA Student</span></h3>
             </div>
             <ul class="sci">
-              <li style="--i: 1">
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-              </li>
+
               <li style="--i: 2">
                 <a href="#"><i class="fa-brands fa-github"></i></a>
               </li>
@@ -193,13 +189,10 @@ session_start();
 
           <div class="content">
             <div class="contentBx">
-              <h3>Blaha Ibrahim<br><span>Web developper</span></h3>
+              <h3>Blaha Ibrahim<br><span>ENSIA Student</span></h3>
             </div>
             <ul class="sci">
-              <li style="--i: 1">
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-              </li>
-              <li style="--i: 2">
+ <li style="--i: 2">
                 <a href="#"><i class="fa-brands fa-github"></i></a>
               </li>
               <li style="--i: 3">
@@ -218,12 +211,9 @@ session_start();
 
           <div class="content">
             <div class="contentBx">
-              <h3>Akram Khaled Belbakhouche<br><span>UI/UX Designer</span></h3>
+              <h3>Akram Khaled Belbakhouche<br><span>ENSIA Student</span></h3>
             </div>
             <ul class="sci">
-              <li style="--i: 1">
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-              </li>
               <li style="--i: 2">
                 <a href="#"><i class="fa-brands fa-github"></i></a>
               </li>
