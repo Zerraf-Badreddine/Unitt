@@ -14,10 +14,10 @@ function toggleSubMenu(button) {
       if (!button.nextElementSibling.classList.contains("show")) {
         closeAllSubMenus();
       }
-      
+
       button.nextElementSibling.classList.toggle("show");
       button.classList.toggle("rotate");
-      
+
       if (sidebar.classList.contains("close")) {
         sidebar.classList.toggle("close");
         toggleButton.classList.toggle("rotate");
@@ -81,7 +81,7 @@ document.addEventListener("DOMContentLoaded", () => {
         if (yearButton) {
           // Check if nearest ul has class show
           const nearestUl = yearButton.nextElementSibling;
-          if (nearestUl && nearestUl.classList.contains('show')) {
+          if (nearestUl && nearestUl.classList.contains("show")) {
             console.log("Year button submenu already open");
             return; // Do nothing if ul already has show class
           }
@@ -89,7 +89,6 @@ document.addEventListener("DOMContentLoaded", () => {
           console.log("Year button submenu toggled");
         }
       }, 1500);
-      
     });
   });
 
@@ -254,7 +253,6 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 });
 
-
 async function handlePinClick(event, target) {
   event.stopPropagation();
 
@@ -333,7 +331,6 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     if (selectedYear && selectedModule) {
-            
       const selectedYearName = selectedYear.textContent.trim();
       const selectedModuleName = selectedModule.textContent.trim();
       showSpinner();
@@ -358,6 +355,7 @@ document.addEventListener("DOMContentLoaded", function () {
             scrollContainers.forEach((container) => {
               container.innerHTML = ""; // Clears the inner HTML of the container
             });
+            // we have card.description too
             data.forEach((card) => {
               const cardElement = document.createElement("div");
               cardElement.classList.add("card");
@@ -413,6 +411,30 @@ document.addEventListener("DOMContentLoaded", function () {
                 default:
                   console.error("Unknown content type:", card.contentType);
               }
+              // After creating the cardElement
+              cardElement.addEventListener("mouseover", function (event) {
+                const popup = document.createElement("div");
+                popup.classList.add("card-popup");
+                popup.textContent = card.description
+                  ? card.description + " - " + card.contributor
+                  : "No description available.";
+
+                // Position the popup near the mouse
+                popup.style.left = `${event.pageX}px`;
+                popup.style.top = `${event.pageY}px`;
+
+                document.body.appendChild(popup);
+
+                cardElement.addEventListener("mousemove", function (event) {
+                  popup.style.left = `${event.pageX + 10}px`; // Offset for better visibility
+                  popup.style.top = `${event.pageY + 10}px`;
+                });
+
+                cardElement.addEventListener("mouseout", function () {
+                  popup.remove();
+                });
+              });
+
               // Specify the workerSrc for pdfjsLib
               pdfjsLib.GlobalWorkerOptions.workerSrc =
                 "../../../private/pdf_js/build/pdf.worker.mjs";
@@ -532,7 +554,6 @@ document.addEventListener("DOMContentLoaded", function () {
         }
       });
 
-
       // Remove content wrapper margin if it exists
       if (Content_wrapper.classList.contains("content-wrapper-margin")) {
         Content_wrapper.classList.remove("content-wrapper-margin");
@@ -597,7 +618,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 
-
 function showPopupFailPin() {
   const popup = document.querySelector(".pin-fails");
   const blurBackground = document.querySelector(".background-blur");
@@ -616,28 +636,3 @@ function closePopupFail() {
 document.querySelector(".close-fail-popup").addEventListener("click", () => {
   closePopupFail();
 });
-
-// this is to save state of previous elected year and module if we change session will come back to this soon
-// // Check if a year is already selected from sessionStorage and apply the selected class
-// const selectedYear = sessionStorage.getItem('selected_year');
-// if (selectedYear) {
-//   const year_buttons = parentContainer.querySelectorAll("a.year-button");
-//   year_buttons.forEach(btn => {
-//     if (btn.textContent === selectedYear) {
-//       btn.classList.add("selected-button"); // Reapply the selected class if the button matches
-//     }
-//   });
-//   console.log("Previously selected year:", selectedYear);
-// }
-
-// // Check if a module is already selected from sessionStorage and apply the selected class
-// const selectedModule = sessionStorage.getItem('selected_module');
-// if (selectedModule) {
-//   const module_buttons = parentContainer.querySelectorAll("a.module-button");
-//   module_buttons.forEach(btn => {
-//     if (btn.textContent === selectedModule) {
-//       btn.classList.add("selected-button"); // Reapply the selected class if the button matches
-//     }
-//   });
-//   console.log("Previously selected module:", selectedModule);
-// }
