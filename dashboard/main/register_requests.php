@@ -202,10 +202,10 @@ function getEmailTemplate($name, $action)
                 <p>Dear <strong>$name</strong>,</p>
                 <p>$actionMessage</p>
                 <p>Thank you for your interest in joining our platform. We are here to assist you if you have any questions or concerns.</p>
-                <a href='https://yourplatform.com/support' class='button'>Contact Support</a>
+                <a href='http://localhost/Unitt/public/Contact_Us/contact.php' class='button'>Contact Support</a>
             </div>
             <div class='footer'>
-                <p>&copy; " . date("Y") . " Your Platform. All rights reserved.</p>
+                <p>&copy; " . date("Y") . " UNITT. All rights reserved.</p>
             </div>
         </div>
     </body>
@@ -399,7 +399,7 @@ function getEmailTemplate($name, $action)
                                         </td>
                                         <td class="concern"><?= htmlspecialchars($request['concern']); ?></td>
                                         <td>
-                                            <div class="actions <?= htmlspecialchars($request['handling_action']); ?>">
+                                            <div class="actions <?= htmlspecialchars($request['handling_action'] === 'accepted' ? 'accepted' : 'refused'); ?>">
                                                 <i
                                                     class="fa-regular <?= ($request['handling_action'] === 'accepted') ? 'fa-circle-check' : 'fa-circle-xmark'; ?>"></i>
                                                 <span><?= ucfirst($request['handling_action']); ?></span>
