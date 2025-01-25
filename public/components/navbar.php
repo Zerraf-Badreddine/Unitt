@@ -39,7 +39,9 @@ if ($userId) {
     $stmt->close();
 }
 ?>
-
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Langar&family=Squada+One&display=swap');
+</style>
 <header class="header">
     <nav class="navbar">
         <div class="logo-text-container">
