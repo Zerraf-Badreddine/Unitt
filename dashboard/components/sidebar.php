@@ -63,12 +63,6 @@ if ($result) {
             </a>
         </li>
         <li>
-            <a href="feeds.php" id="feeds">
-                <i class="fa-solid fa-rss"></i>
-                <span>Feeds</span>
-            </a>
-        </li>
-        <li>
             <a href="users.php" id="users">
                 <i class="fa-solid fa-user"></i>
                 <span>Users</span>
