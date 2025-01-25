@@ -71,6 +71,7 @@ function fetchPendingContributions()
             CONCAT(u.FNAME, ' ', u.LNAME) AS user_name,
             u.REGISTER_EMAIL, 
             u.USER_ROLE,
+            u.profile_pic,
             un.university_name, 
             y.year_name, 
             m.module_name, 
@@ -106,6 +107,7 @@ function fetchHandledContributions()
             CONCAT(u.FNAME, ' ', u.LNAME) AS user_name,
             u.REGISTER_EMAIL, 
             u.USER_ROLE,
+            u.profile_pic,
             un.university_name, 
             y.year_name, 
             m.module_name, 
@@ -194,7 +196,9 @@ function fetchHandledContributions()
                             <tr>
                                 <td>
                                     <div class="user-info">
-                                        <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                        <img class="profile-pic"
+                                            src="data:image/jpeg;base64,<?= base64_encode($contribution['profile_pic']); ?>"
+                                            alt="User Image">
                                         <div class="info">
                                             <div class="info-name">
                                                 <a target="_blank" href="../../public/profile/Profile.php"
@@ -310,7 +314,9 @@ function fetchHandledContributions()
                                 <tr>
                                     <td>
                                         <div class="user-info">
-                                            <img class="profile-pic" src="https://placehold.co/60x60" alt="User Image">
+                                            <img class="profile-pic"
+                                                src="data:image/jpeg;base64,<?= base64_encode($contribution['profile_pic']); ?>"
+                                                alt="User Image">
                                             <div class="info">
                                                 <div class="info-name">
                                                     <a target="_blank" href="../../public/profile/Profile.php" class="name">
