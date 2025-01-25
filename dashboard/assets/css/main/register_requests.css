@@ -46,11 +46,12 @@ table tbody tr .actions .btn i {
 }
 
 table tbody tr td .actions.accepted,
-table tbody tr td .actions i {
+table tbody tr td .actions.accepted i {
   color: var(--color-success);
 }
 
-table tbody tr td .actions.refused {
+table tbody tr td .actions.refused,
+table tbody tr td .actions.refused i {
   color: var(--color-danger);
 }
 
@@ -64,6 +65,7 @@ table tbody tr td .actions.refused {
 .requests-list {
   margin-bottom: 3rem;
 }
+
 
 @media (max-width: 1364px) {
   table tbody tr .concern {
