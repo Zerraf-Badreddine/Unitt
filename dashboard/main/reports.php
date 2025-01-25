@@ -6,13 +6,10 @@ require_once './shared_func.php';
 session_start();
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    error_log("POST request received."); // Debug: Log POST request
 
     $data = json_decode(file_get_contents('php://input'), true);
-    error_log("Parsed data: " . print_r($data, true)); // Debug: Log parsed input data
 
     if (!isset($data['action'], $data['reportId'], $data['reporterId'], $data['violatorId'])) {
-        error_log("Invalid request data: Missing required fields."); // Debug: Log missing fields
         echo json_encode(["success" => false, "message" => "Invalid request."]);
         exit;
     }
@@ -21,29 +18,23 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $reportId = $data['reportId'];
     $reporterId = $data['reporterId'];
     $violatorId = $data['violatorId'];
-    $reason = $data['banReason'] ?? ''; // Correct field for ban reason
-    $duration = $data['banDuration'] ?? null; // Correct field for ban duration
-
-    error_log("Action: $action, Report ID: $reportId, Reporter ID: $reporterId, Violator ID: $violatorId, Reason: $reason, Duration: $duration"); // Debug: Log all fields
+    $reason = $data['banReason'] ?? '';
+    $duration = $data['banDuration'] ?? null;
 
     switch ($action) {
         case 'noViolation':
-            error_log("No Violation action triggered."); // Debug: Log action
             handleNoViolation($reportId, $reporterId);
             break;
 
         case 'warning':
-            error_log("Warning action triggered."); // Debug: Log action
             handleWarning($reportId, $reporterId, $violatorId);
             break;
 
         case 'ban':
-            error_log("Ban action triggered."); // Debug: Log action
-            handleBan($reportId, $reporterId, $violatorId, $reason, $duration); // Pass reason and duration
+            handleBan($reportId, $reporterId, $violatorId, $reason, $duration);
             break;
 
         default:
-            error_log("Invalid action: $action"); // Debug: Log invalid action
             echo json_encode(["success" => false, "message" => "Invalid action."]);
             break;
     }
@@ -60,34 +51,32 @@ function fetchReports()
 
     try {
         $query = "
-            SELECT 
-                r.ID AS report_id,
-                r.type AS report_type,
-                r.reporter AS reporter_id,
-                CONCAT(reporter.FNAME, ' ', reporter.LNAME) AS reporter_name,
-                reporter.REGISTER_EMAIL AS reporter_email,
-                r.reporteduserid AS violator_id,
-                CONCAT(violator.FNAME, ' ', violator.LNAME) AS violator_name,
-                violator.REGISTER_EMAIL AS violator_email,
-                r.reportedcontentid AS content_id,
-                r.reason AS report_reason,
-                r.reporttime AS report_time
-            FROM REPORT r
-            LEFT JOIN USER reporter ON r.reporter = reporter.USERID
-            LEFT JOIN USER violator ON r.reporteduserid = violator.USERID
-            WHERE r.isHandled = 0 -- Filter for unhandled reports
-            ORDER BY r.reporttime DESC";
+        SELECT 
+            r.ID AS report_id,
+            r.type AS report_type,
+            r.reporter AS reporter_id,
+            CONCAT(reporter.FNAME, ' ', reporter.LNAME) AS reporter_name,
+            reporter.REGISTER_EMAIL AS reporter_email,
+            reporter.profile_pic AS reporter_profile_pic,
+            r.reporteduserid AS violator_id,
+            CONCAT(violator.FNAME, ' ', violator.LNAME) AS violator_name,
+            violator.REGISTER_EMAIL AS violator_email,
+            violator.profile_pic AS violator_profile_pic,
+            r.reportedcontentid AS content_id,
+            r.reason AS report_reason,
+            r.reporttime AS report_time
+        FROM REPORT r
+        LEFT JOIN USER reporter ON r.reporter = reporter.USERID
+        LEFT JOIN USER violator ON r.reporteduserid = violator.USERID
+        WHERE r.isHandled = 0
+        ORDER BY r.reporttime DESC";
 
         $stmt = $conn->prepare($query);
         $stmt->execute();
         $reports = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        // Debugging: Log query results
-        error_log("Fetched reports (isHandled = 0): " . print_r($reports, true));
-
         return $reports;
     } catch (PDOException $e) {
-        error_log("Failed to fetch reports: " . $e->getMessage());
         return [];
     }
 }
@@ -96,7 +85,6 @@ function fetchHandledReports()
 {
     $conn = getDbConnection();
     if (!$conn) {
-        error_log("Database connection failed.");
         return [];
     }
 
@@ -108,9 +96,11 @@ function fetchHandledReports()
                 r.reporter AS reporter_id,
                 CONCAT(reporter.FNAME, ' ', reporter.LNAME) AS reporter_name,
                 reporter.REGISTER_EMAIL AS reporter_email,
+                reporter.profile_pic AS reporter_profile_pic,
                 r.reporteduserid AS violator_id,
                 CONCAT(violator.FNAME, ' ', violator.LNAME) AS violator_name,
                 violator.REGISTER_EMAIL AS violator_email,
+                violator.profile_pic AS violator_profile_pic,
                 r.reportedcontentid AS content_id,
                 r.reporttime AS report_time,
                 hr.handled_date,
@@ -129,12 +119,8 @@ function fetchHandledReports()
         $stmt->execute();
         $handledReports = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        // Debugging: Log query results
-        error_log("Fetched handled reports: " . print_r($handledReports, true));
-
         return $handledReports;
     } catch (PDOException $e) {
-        error_log("Failed to fetch handled reports: " . $e->getMessage());
         return [];
     }
 }
@@ -143,7 +129,6 @@ function fetchUserReportsStats()
 {
     $conn = getDbConnection();
     if (!$conn) {
-        error_log("Database connection failed.");
         return [];
     }
 
@@ -166,12 +151,8 @@ function fetchUserReportsStats()
         $stmt->execute();
         $users = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
-        // Debugging: Log query results
-        error_log("Fetched users reports stats: " . print_r($users, true));
-
         return $users;
     } catch (PDOException $e) {
-        error_log("Failed to fetch user reports stats: " . $e->getMessage());
         return [];
     }
 }
@@ -180,7 +161,6 @@ function insertNotification($type, $sender, $receiver)
 {
     $conn = getDbConnection();
     if (!$conn) {
-        error_log("Database connection failed for notifications.");
         return false;
     }
 
@@ -192,7 +172,6 @@ function insertNotification($type, $sender, $receiver)
         $stmt->execute([$type, $sender, $receiver, date('Y-m-d H:i:s')]);
         return true;
     } catch (PDOException $e) {
-        error_log("Failed to insert notification: " . $e->getMessage());
         return false;
     }
 }
@@ -218,7 +197,6 @@ function handleNoViolation($reportId, $reporterId)
         $stmt = $conn->prepare("UPDATE USER SET REPORTS_MADE = REPORTS_MADE + 1 WHERE USERID = ?");
         $stmt->execute([$reporterId]);
 
-        // Log the handled report directly here
         $handledDate = date("Y-m-d H:i:s");
         $stmt = $conn->prepare("
             INSERT INTO handled_reports (report_id, admin_id, handled_date, handling_action)
@@ -253,7 +231,6 @@ function handleWarning($reportId, $reporterId, $violatorId)
     try {
         $conn->beginTransaction();
 
-        // Mark the report as handled
         $stmt = $conn->prepare("UPDATE REPORT SET isHandled = 1 WHERE ID = ?");
         $stmt->execute([$reportId]);
 
@@ -269,7 +246,6 @@ function handleWarning($reportId, $reporterId, $violatorId)
         $stmt = $conn->prepare("UPDATE USER SET WARNINGS = WARNINGS + 1 WHERE USERID = ?");
         $stmt->execute([$violatorId]);
 
-        // Log the handled report
         $handledDate = date("Y-m-d H:i:s");
         $stmt = $conn->prepare("
             INSERT INTO handled_reports (report_id, admin_id, handled_date, handling_action)
@@ -279,20 +255,24 @@ function handleWarning($reportId, $reporterId, $violatorId)
 
         $conn->commit();
 
-        // Notify the violator via email
-        $subject = "Warning Issued: Violation Found";
-        $htmlContent = "Your account has been issued a warning for violating our terms. Please review the guidelines.";
-        sendEmail(getUserEmail($violatorId), $subject, $htmlContent);
+        // Notify the violator
+        $violatorName = getUserName($violatorId);
+        $violatorEmail = getUserEmail($violatorId);
+        $violatorSubject = "Warning Issued: Violation Found";
+        $violatorHtmlContent = getEmailTemplate($violatorName, 'warning');
+        sendEmail($violatorEmail, $violatorSubject, $violatorHtmlContent);
 
-        // Notify the reporter via email
-        $subject = "Report Update: Violation Found";
-        $htmlContent = "Thank you for your report. We have reviewed the content and issued a warning to the violator.";
-        sendEmail(getUserEmail($reporterId), $subject, $htmlContent);
+        // Notify the reporter
+        $reporterName = getUserName($reporterId);
+        $reporterEmail = getUserEmail($reporterId);
+        $reporterSubject = "Report Update: Violation Found";
+        $reporterHtmlContent = getEmailTemplate($reporterName, 'warning');
+        sendEmail($reporterEmail, $reporterSubject, $reporterHtmlContent);
 
         echo json_encode(["success" => true, "message" => "Warning action completed."]);
     } catch (PDOException $e) {
         $conn->rollBack();
-        error_log("Error in handleWarning: " . $e->getMessage()); // Debugging
+        error_log("Error in handleWarning: " . $e->getMessage());
         echo json_encode(["success" => false, "message" => "Failed to handle report: " . $e->getMessage()]);
     }
 }
@@ -338,16 +318,44 @@ function handleBan($reportId, $reporterId, $violatorId, $banReason, $banDuration
 
         $conn->commit();
 
-        // Notify the reporter via email
-        $subject = "Report Update: User Banned";
-        $htmlContent = "Thank you for your report. The violator has been banned.";
-        sendEmail(getUserEmail($reporterId), $subject, $htmlContent);
+        $reporterEmail = getUserEmail($reporterId);
+        $violatorEmail = getUserEmail($violatorId);
+
+        // Notify the reporter
+        $reporterName = getUserName($reporterId);
+        $reporterSubject = "Report Update: User Banned";
+        $reporterHtmlContent = getEmailTemplate($reporterName, 'ban', $banReason, $banDuration);
+        sendEmail($reporterEmail, $reporterSubject, $reporterHtmlContent);
+
+        // Notify the violator
+        $violatorName = getUserName($violatorId);
+        $violatorSubject = "Account Banned";
+        $violatorHtmlContent = getEmailTemplate($violatorName, 'ban', $banReason, $banDuration);
+        sendEmail($violatorEmail, $violatorSubject, $violatorHtmlContent);
 
         echo json_encode(["success" => true, "message" => "Ban action completed."]);
     } catch (Exception $e) {
         $conn->rollBack();
         error_log("Failed to handle report: " . $e->getMessage());
         echo json_encode(["success" => false, "message" => "Failed to handle report: " . $e->getMessage()]);
+    }
+}
+
+function getUserName($userId)
+{
+    $conn = getDbConnection();
+    if (!$conn) {
+        error_log("Failed to fetch user name: Database connection error.");
+        return null;
+    }
+
+    try {
+        $stmt = $conn->prepare("SELECT CONCAT(FNAME, ' ', LNAME) AS full_name FROM USER WHERE USERID = ?");
+        $stmt->execute([$userId]);
+        return $stmt->fetchColumn();
+    } catch (PDOException $e) {
+        error_log("Failed to fetch user name: " . $e->getMessage());
+        return null;
     }
 }
 
@@ -378,7 +386,7 @@ function logHandledReport($reportId, $adminId, $action)
     }
 
     try {
-        $startTime = microtime(true); // Start timing
+        $startTime = microtime(true);
 
         $stmt = $conn->prepare("
             INSERT INTO handled_reports (report_id, admin_id, handled_date, handling_action)
@@ -391,7 +399,7 @@ function logHandledReport($reportId, $adminId, $action)
             $action
         ]);
 
-        $endTime = microtime(true); // End timing
+        $endTime = microtime(true);
         error_log("Handled report inserted in " . ($endTime - $startTime) . " seconds.");
 
         return true;
@@ -401,6 +409,105 @@ function logHandledReport($reportId, $adminId, $action)
     }
 }
 
+function getEmailTemplate($name, $action, $reason = '', $duration = null)
+{
+    $actionMessage = '';
+    switch ($action) {
+        case 'noViolation':
+            $actionMessage = "Thank you for your report. After reviewing the content, we found no violation.";
+            break;
+        case 'warning':
+            $actionMessage = "Your account has been issued a warning for violating our terms. Please review the guidelines.";
+            break;
+        case 'ban':
+            $banDurationMessage = $duration ? " for $duration hours" : " permanently";
+            $actionMessage = "Your account has been banned$banDurationMessage for the following reason: $reason.";
+            break;
+        case 'unban':
+            $actionMessage = "Your account has been unbanned. You can now access your account.";
+            break;
+        default:
+            $actionMessage = "There has been an update regarding your report.";
+            break;
+    }
+
+    return "
+    <html>
+    <head>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background-color: #f4f4f9;
+                color: #333;
+                margin: 0;
+                padding: 0;
+            }
+            .email-container {
+                max-width: 600px;
+                margin: 20px auto;
+                background: #ffffff;
+                padding: 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .header {
+                text-align: center;
+                padding: 10px 0;
+                background-color: #6c63ff;
+                color: #ffffff;
+                border-radius: 8px 8px 0 0;
+            }
+            .header h1 {
+                margin: 0;
+                font-size: 24px;
+            }
+            .content {
+                padding: 20px;
+                line-height: 1.6;
+            }
+            .content p {
+                margin: 0 0 10px;
+            }
+            .footer {
+                text-align: center;
+                font-size: 14px;
+                color: #888;
+                margin-top: 20px;
+            }
+            .button {
+                display: inline-block;
+                background-color: #6c63ff;
+                color: #ffffff;
+                text-decoration: none;
+                padding: 10px 20px;
+                border-radius: 5px;
+                margin-top: 20px;
+                font-weight: bold;
+            }
+            .button:hover {
+                background-color: #5750d3;
+            }
+        </style>
+    </head>
+    <body>
+        <div class='email-container'>
+            <div class='header'>
+                <h1>Report Update</h1>
+            </div>
+            <div class='content'>
+                <p>Dear <strong>$name</strong>,</p>
+                <p>$actionMessage</p>
+                <p>Thank you for your report. We are here to assist you if you have any questions or concerns.</p>
+                <a href='http://localhost/Unitt/public/Contact_Us/contact.php' class='button'>Contact Support</a>
+            </div>
+            <div class='footer'>
+                <p>&copy; " . date("Y") . " UNITT. All rights reserved.</p>
+            </div>
+        </div>
+    </body>
+    </html>
+    ";
+}
 
 ?>
 <!DOCTYPE html>
@@ -472,7 +579,7 @@ function logHandledReport($reportId, $adminId, $action)
                                     echo "<td><p class='report-type'>" . htmlspecialchars($report['report_type']) . "</p></td>";
                                     echo "<td>
                                     <div class='user-info'>
-                                        <img class='profile-pic' src='https://placehold.co/60x60' alt='User Image'>
+                                        <img class='profile-pic' src='data:image/jpeg;base64," . base64_encode($report['reporter_profile_pic']) . "' alt='User Image'>
                                         <div class='info'>
                                             <div class='info-name'>
                                                 <a target='_blank' href='../../public/profile/Profile.php' class='name' data-user-id='" . htmlspecialchars($report['reporter_id']) . "'>" . htmlspecialchars($report['reporter_name']) . "</a>
@@ -486,7 +593,7 @@ function logHandledReport($reportId, $adminId, $action)
                                 </td>";
                                     echo "<td>
       <div class='user-info'>
-          <img class='profile-pic' src='https://placehold.co/60x60' alt='User Image'>
+                    <img class='profile-pic' src='data:image/jpeg;base64," . base64_encode($report['violator_profile_pic']) . "' alt='User Image'>
           <div class='info'>
               <div class='info-name'>
                   <a target='_blank' href='../../public/profile/Profile.php' class='name' data-user-id='" . htmlspecialchars($report['violator_id']) . "'>" . htmlspecialchars($report['violator_name']) . "</a>
@@ -585,7 +692,6 @@ function logHandledReport($reportId, $adminId, $action)
                                 foreach ($handledReports as $report) {
                                     $reportLink = "http://localhost/unitt/public/posts/post.php?id=" . htmlspecialchars($report['content_id']);
 
-                                    // Determine the class based on the handling action
                                     $actionClass = '';
                                     switch (strtolower($report['handling_action'])) {
                                         case 'noviolation':
@@ -603,7 +709,7 @@ function logHandledReport($reportId, $adminId, $action)
                                     echo "<td><p class='report-type'>" . htmlspecialchars($report['report_type']) . "</p></td>";
                                     echo "<td>
                 <div class='user-info'>
-                    <img class='profile-pic' src='https://placehold.co/60x60' alt='User Image'>
+                    <img class='profile-pic' src='data:image/jpeg;base64," . base64_encode($report['violator_profile_pic']) . "' alt='User Image'>
                     <div class='info'>
                         <div class='info-name'>
                             <a target='_blank' href='../../public/profile/Profile.php' class='name' data-user-id='" . htmlspecialchars($report['reporter_id']) . "'>" . htmlspecialchars($report['reporter_name']) . "</a>
@@ -617,7 +723,7 @@ function logHandledReport($reportId, $adminId, $action)
             </td>";
                                     echo "<td>
                 <div class='user-info'>
-                    <img class='profile-pic' src='https://placehold.co/60x60' alt='User Image'>
+                    <img class='profile-pic' src='data:image/jpeg;base64," . base64_encode($report['violator_profile_pic']) . "' alt='User Image'>
                     <div class='info'>
                         <div class='info-name'>
                             <a target='_blank' href='../../public/profile/Profile.php' class='name' data-user-id='" . htmlspecialchars($report['violator_id']) . "'>" . htmlspecialchars($report['violator_name']) . "</a>
