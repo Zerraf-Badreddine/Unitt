@@ -3,8 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   actionButtons.forEach((button) => {
     button.addEventListener("click", async () => {
-      const idUnivReq = button.dataset.id; // Fetch ID_univ_req
-      const action = button.dataset.action; // Fetch action (accepted/refused)
+      const idUnivReq = button.dataset.id;
+      const action = button.dataset.action;
 
       try {
         const response = await fetch("universes_requests.php", {
