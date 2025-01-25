@@ -10,13 +10,14 @@ $sql = "SELECT
             CONCAT(USER.FNAME, ' ', USER.LNAME) AS Sender
         FROM 
             NOTIFICATIONS
-        JOIN 
+        LEFT JOIN 
             USER ON NOTIFICATIONS.Sender = USER.USERID
         WHERE 
             NOTIFICATIONS.Receiver = ? 
             AND NOTIFICATIONS.Type IN ('Comment','Reply','BanNotice','NoViolation','ThankReporter','WarningReported','registerAccept','registerReject','uploadAccept','uploadReject','newUser')
         ORDER BY 
-            NOTIFICATIONS.NotificationTime DESC";
+            NOTIFICATIONS.NotificationTime DESC
+        LIMIT 10";
 
 $stmt = $conn->prepare($sql);
 $stmt->bind_param('i', $receiverId);
@@ -33,11 +34,12 @@ $stmt->close();
 $conn->close();
 ?>
 
+
 <div class="notifications-sidebar">
     <div class="notifications-header">
         <h2>Notifications</h2>
         <a id="view-all-btn" class="mark-all-read" href="../homepage/notifications.php"
-            onclick="return checkLogin(event);">manage</a>
+            onclick="return checkLogin(event);">View all</a>
     </div>
 
     <?php
@@ -128,7 +130,7 @@ $conn->close();
                                 case 'newUser':
                                     $icon = 'fas fa-user-plus';
                                     $receiverId = $_SESSION['USERID'];
-                                    $profileLink = "../profile/Profile.php?id=" . htmlspecialchars($receiverId);
+                                    $profileLink = "../profile/Profile.php?userid=" . htmlspecialchars($receiverId);
                                     $message = "Welcome to Unitt, finish customizing your profile here: <a href=\"$profileLink\" class=\"notification-link\">View Profile</a>";
                                     break;
                             }

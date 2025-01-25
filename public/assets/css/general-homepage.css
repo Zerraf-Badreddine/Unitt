@@ -270,3 +270,41 @@
 [id*="reportModal"] button:focus {
   scale: 0.95;
 }
+
+#clear-all-btn {
+  background-color: var(--color-second);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-size: 14px;
+  margin-left: 20px;
+  transition: 0.2s;
+}
+
+#clear-all-btn:hover {
+  background-color: var(--color-blue-hover);
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.saveEdit {
+  color: white;
+  background-color: var(--color-second);
+  border: none;
+  padding-right: 10px;
+  padding-left: 10px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+.saveEdit:hover {
+  background-color: var(--color-blue-hover);
+}

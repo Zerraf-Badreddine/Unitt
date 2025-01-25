@@ -265,7 +265,6 @@ if ($comment_result->num_rows > 0) {
                                                         </form>
                                                     </div>
                                                 </div>
-
                                             </div>
                                         </div>
                                     </div>
@@ -444,12 +443,14 @@ if ($comment_result->num_rows > 0) {
                 return;
             }
 
-            const postId = <?php echo $post_id; ?>;
+            button.style.pointerEvents = 'none';
+            const postId = <?= $post_id ?>;
 
             const xhr = new XMLHttpRequest();
             xhr.open('POST', '../../private/submit-comment.php', true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.onload = function () {
+                button.disabled = false;
                 if (xhr.status === 200) {
                     const response = JSON.parse(xhr.responseText);
                     if (response.success) {
@@ -460,8 +461,14 @@ if ($comment_result->num_rows > 0) {
                 }
             };
 
+            xhr.onerror = function () {
+                button.disabled = false;
+                alert('An error occurred while submitting your comment. Please try again.');
+            };
+
             xhr.send(`post_id=${postId}&comment_content=${encodeURIComponent(commentContent)}`);
         }
+
 
         function submitReply(commentId, button) {
             const textarea = button.closest('.comment-textarea-container').querySelector('.comment-textarea');
@@ -472,10 +479,13 @@ if ($comment_result->num_rows > 0) {
                 return;
             }
 
+            button.style.pointerEvents = 'none'; 
+
             const xhr = new XMLHttpRequest();
             xhr.open('POST', '../../private/submit-reply.php', true);
             xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
             xhr.onload = function () {
+                button.disabled = false;
                 if (xhr.status === 200) {
                     const response = JSON.parse(xhr.responseText);
                     if (response.success) {
@@ -486,8 +496,14 @@ if ($comment_result->num_rows > 0) {
                 }
             };
 
+            xhr.onerror = function () {
+                button.disabled = false;
+                alert('An error occurred while submitting your reply. Please try again.');
+            };
+
             xhr.send(`comment_id=${commentId}&reply_content=${encodeURIComponent(replyContent)}`);
         }
+
     </script>
     <script src="../assets/js/single-voting.js"></script>
     <script src="../assets/js/update-comment.js"></script>
