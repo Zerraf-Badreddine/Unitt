@@ -1,3 +1,4 @@
+<<<<<<< Updated upstream
 <?php
 require_once __DIR__ . '/../../config.php';
 require ROOT_PATH . '/private/db_connection.php';
@@ -75,6 +76,24 @@ if ($userId) {
 
             }
             ?>
+=======
+<header class="header">
+    <nav class="navbar">
+        <a href="#" class="nav-logo">UNITT</a>
+        <ul class="nav-menu">
+            <li class="nav-item active">
+                <a href="#" class="nav-link">Feeds</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">UniHub</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">Contact US</a>
+            </li>
+            <li class="nav-item">
+                <a href="#" class="nav-link">About Us</a>
+            </li>
+>>>>>>> Stashed changes
         </ul>
         <div class="bars">
             <span class="bar"></span>
@@ -82,4 +101,8 @@ if ($userId) {
             <span class="bar"></span>
         </div>
     </nav>
+<<<<<<< Updated upstream
 </header>
+=======
+</header>
+>>>>>>> Stashed changes
