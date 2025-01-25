@@ -3,7 +3,6 @@
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
-
 require '../vendor/autoload.php';
 require 'db_connection.php'; // Added this line for database connection
 $dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
@@ -63,9 +62,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $mail->setFrom('adm.unitt.db@gmail.com', 'Unitt');
         $mail->addAddress('unitt.contact.sup@gmail.com', 'Recipient Name');
 
+        // Unique subject with a timestamp
+        $mail->Subject = 'Contact Form Submission - ' . time();
+
         // Content
         $mail->isHTML(true);
-        $mail->Subject = 'Contact Form Submission';
         $mail->Body = "
         <div style='font-family: \"Poppins\", Arial, sans-serif; line-height: 1.6; color: #333; padding: 20px; background-color: #f9f9f9; border-radius: 10px; border: 1px solid #ddd;'>
             <h2 style='color: #7a5cfb; font-weight: 600; text-align: center; margin-bottom: 20px;'>📩 Unitt support</h2>
@@ -79,8 +80,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $message
             </div>
         </div>";
-    
 
+        // Prevent email conversation threading
+        $mail->MessageID = '<' . uniqid('message_', true) . '@example.com>';
+        $mail->addCustomHeader('In-Reply-To', '');
+        $mail->addCustomHeader('References', '');
 
         // Send email
         if ($mail->send()) {
