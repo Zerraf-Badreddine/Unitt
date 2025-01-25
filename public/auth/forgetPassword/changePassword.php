@@ -38,6 +38,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     header("Location: expired.php");
                     exit;
                 }
+            }else{
+                header("Location: invalidToken.php");
+                    exit;
             } 
         } else {
             // Passwords do not match

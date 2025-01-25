@@ -108,6 +108,8 @@ $isCorrectUeser = true;
 if(isset($_SESSION['IS_ACTIVE'])){
     if($_SESSION['IS_ACTIVE'] == false){
         $isActive = false;
+    }else{
+        $isActive = true;
     }
 }
 // validate login form
@@ -140,7 +142,7 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         else{
             $isCorrectUeser = false;
         }
-    }
+       }
     else{
         if($row["ISACTIVE"] == '1'){
             $_SESSION['IS_ACTIVE'] == true;

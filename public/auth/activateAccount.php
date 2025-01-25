@@ -1,14 +1,16 @@
 <?php
 require '../../private/db_connection.php';
-
+session_start();
 if(isset($_GET["token"])  && isset($_GET["userid"])){
     $stmtUser = $conn->prepare("SELECT ACTIVATETOKEN FROM USER WHERE USERID = ?");
     $stmtUser->bind_param("i", $_GET["userid"]);
     $stmtUser->execute();
     $resultUser = $stmtUser->get_result();
-    if($_GET["token"] == $resultUser->fetch_assoc()["ACTIVATETOKEN"]){
+    $row = $resultUser->fetch_assoc();
+    if($_GET["token"] == $row["ACTIVATETOKEN"]){
         $stmtUpdate = $conn->prepare("UPDATE USER SET ISACTIVE = ? WHERE USERID = ?");
         $isActive = "1";
+        $_SESSION['IS_ACTIVE'] = true;
         $stmtUpdate->bind_param("si", $isActive , $_GET["userid"]);
         $stmtUpdate->execute();
     }
