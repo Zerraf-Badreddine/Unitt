@@ -105,6 +105,11 @@ function isValidUser()
 $isActive = true;
 $isBanned = false;
 $isCorrectUeser = true;
+if(isset($_SESSION['IS_ACTIVE'])){
+    if($_SESSION['IS_ACTIVE'] == false){
+        $isActive = false;
+    }
+}
 // validate login form
 if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $stmtUser = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
@@ -137,8 +142,11 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         }
     }
     else{
-        if($row["ISACTIVE"] == '0'){
-        $isActive = false;
+        if($row["ISACTIVE"] == '1'){
+            $_SESSION['IS_ACTIVE'] == true;
+            }
+        if($row["ISACTIVE"] == '0' and $_SESSION['IS_ACTIVE'] == false){
+            $isActive = false;
         }
         if($row["IS_DEL_BAN"] == '2'){
             $isBanned = true;
@@ -218,6 +226,7 @@ if(isValidUser() && $conn){
         $notifType = "newUser";
         $stmtNotif->bind_param("sis" , $notifType , $newUserId , date("Y-m-d H:i:s"));
         $stmtNotif->execute();
+        $_SESSION['IS_ACTIVE'] = false;
 
 
         header("Location: SignInUp.php");
