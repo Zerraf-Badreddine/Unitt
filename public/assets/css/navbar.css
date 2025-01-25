@@ -12,6 +12,17 @@
   color: var(--color-white);
 }
 
+.logo-text-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: Squada One, serif;
+}
+.logo-text-container p {
+  font-size: 2rem;
+}
 .navbar {
   display: flex;
   justify-content: space-between;
