@@ -165,6 +165,12 @@ input[type="radio"]:checked + label::after {
   color: var(--color-warning);
 }
 
+.done-btn.disabled
+{
+  user-select: none;
+  pointer-events: none;
+  opacity: 0.8;
+}
 @media (max-width: 832px) {
   .sidebar {
     width: 80px !important;
