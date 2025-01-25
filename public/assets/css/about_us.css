@@ -145,6 +145,7 @@ line-height: normal;
   height: 100px;
   position: absolute;
   bottom: 0;
+  cursor: pointer;
 }
 
 .scroll-down img {
