@@ -40,6 +40,27 @@ if(isset($_SESSION['USERID'])){
     exit;
 }
 
+//get the user data if he remember his login in period of 30days
+if (!isset($_SESSION['USERID']) && isset($_COOKIE['rememberMe'])) {
+    $cookieData = json_decode(base64_decode($_COOKIE['rememberMe']), true);
+    if (isset($cookieData['USERID'], $cookieData['REGISTER_EMAIL'])) {
+        $stmt = $conn->prepare("SELECT * FROM USER WHERE USERID = ? AND REGISTER_EMAIL = ?");
+        $stmt->bind_param("is", $cookieData['USERID'], $cookieData['REGISTER_EMAIL']);
+        $stmt->execute();
+        $result = $stmt->get_result();
+        
+        if ($result->num_rows === 1) {
+            $user = $result->fetch_assoc();
+            $_SESSION['USERID'] = $user['USERID'];
+            $_SESSION['FNAME'] = $user['FNAME'];
+            $_SESSION['LNAME'] = $user['LNAME'];
+            $_SESSION['REGISTER_EMAIL'] = $user['REGISTER_EMAIL'];
+            $_SESSION['USER_ROLE'] = $user['USER_ROLE'];
+        }
+    }
+}
+
+
 ob_start();
 function isValidUser()
 {
@@ -84,6 +105,11 @@ function isValidUser()
 $isActive = true;
 $isBanned = false;
 $isCorrectUeser = true;
+if(isset($_SESSION['IS_ACTIVE'])){
+    if($_SESSION['IS_ACTIVE'] == false){
+        $isActive = false;
+    }
+}
 // validate login form
 if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
     $stmtUser = $conn->prepare("SELECT * FROM USER WHERE REGISTER_EMAIL = ?");
@@ -99,6 +125,15 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         $_SESSION["LNAME"] = $row["LNAME"];
         $_SESSION["REGISTER_EMAIL"] = $row["REGISTER_EMAIL"];
         $_SESSION["USER_ROLE"] = $row["USER_ROLE"];
+        //remember the user information using cookies if the remember me is checked
+        if (isset($_POST['rememberMe']) && $_POST['rememberMe'] === 'on') {
+            $cookieValue = base64_encode(json_encode([
+                'USERID' => $row['USERID'],
+                'REGISTER_EMAIL' => $row['REGISTER_EMAIL'],
+            ]));
+            setcookie('rememberMe', $cookieValue, time() + (30 * 24 * 60 * 60), "/"); // Valid for 30 days
+        }
+        
         header("Location: ../homepage/homepage.php");
         exit;
         }
@@ -107,8 +142,11 @@ if (isset($_POST["loginEmail"] , $_POST["loginPassword"])){
         }
     }
     else{
-        if($row["ISACTIVE"] == '0'){
-        $isActive = false;
+        if($row["ISACTIVE"] == '1'){
+            $_SESSION['IS_ACTIVE'] == true;
+            }
+        if($row["ISACTIVE"] == '0' and $_SESSION['IS_ACTIVE'] == false){
+            $isActive = false;
         }
         if($row["IS_DEL_BAN"] == '2'){
             $isBanned = true;
@@ -188,6 +226,7 @@ if(isValidUser() && $conn){
         $notifType = "newUser";
         $stmtNotif->bind_param("sis" , $notifType , $newUserId , date("Y-m-d H:i:s"));
         $stmtNotif->execute();
+        $_SESSION['IS_ACTIVE'] = false;
 
 
         header("Location: SignInUp.php");
@@ -221,12 +260,15 @@ if(isValidUser() && $conn){
                         <h2 class=" title">Login</h2>
                         <div class="input-field">
                             <input type="text" placeholder="" name="loginEmail">
-                            <label><i class="fa-solid fa-envelope"></i> email</label>
+                            <label class = "input-label"><i class="fa-solid fa-envelope"></i> email</label>
                         </div>
                         <div class="input-field forget">
                             <input type="password" placeholder="" name="loginPassword">
-                            <label><i class="fa-solid fa-lock"></i> passowrd</label>
-                            <div><a href="forgetPassword/forgetPassword.php">forget password?</a></div>
+                            <label class = "input-label"><i class="fa-solid fa-lock"></i> passowrd</label>
+                            <div class="forget-remember">
+                                <div class="remember"><input type="checkbox" name="rememberMe" id="rememberMe"> <label for="rememberMe">Remember me</label></div>
+                            <a href="forgetPassword/forgetPassword.php">forget password?</a>
+                            </div>
                         </div>
                         <?php if($isActive == false){
                             echo '<div class="invalid-in is-active">this account is not active, please check your email</div>';
@@ -248,14 +290,14 @@ if(isValidUser() && $conn){
                             <div class="checking">
                                 <div class="input-field">
                                     <input type="text" placeholder="" name="FName">
-                                    <label><i class="fa-solid fa-user"></i> first name</label>
+                                    <label class = "input-label"><i class="fa-solid fa-user"></i> first name</label>
                                 </div>
                                 <p>invalid name</p>
                             </div>
                             <div class="checking">
                                 <div class="input-field">
                                     <input type="text" placeholder="" name="LName">
-                                    <label><i class="fa-solid fa-user"></i> last name</label>
+                                    <label class = "input-label"><i class="fa-solid fa-user"></i> last name</label>
                                 </div>
                                 <p>invalid name</p>
                             </div>
@@ -263,7 +305,7 @@ if(isValidUser() && $conn){
                         <div class="checking">
                             <div class="input-field educational-email">
                                 <input type="email" placeholder="" name="email">
-                                <label><i class="fa-solid fa-envelope"></i> email</label>
+                                <label class = "input-label"><i class="fa-solid fa-envelope"></i> email</label>
                                 <div>Don't have educational email? <a href="../Contact_Us/contact.php"><span> Contact Us</span></a></div>
                             </div>
                             <p>invalid email</p>
@@ -273,7 +315,7 @@ if(isValidUser() && $conn){
                         </div>
                         <div class="input-field dropdown">
                             <input type="text" placeholder="" name="University">
-                            <label><i class="fa-solid fa-lock"></i> University</label>
+                            <label class = "input-label"><i class="fa-solid fa-lock"></i> University</label>
                             <div class="dropdown-list" id="universityList">
                                 <p>ENSIA</p>
                                 <p>ESI</p>
@@ -283,18 +325,18 @@ if(isValidUser() && $conn){
                         <div class="checking">
                             <div class="input-field">
                                 <input type="password" placeholder="" name="Password">
-                                <label><i class="fa-solid fa-lock"></i> password</label>
+                                <label class = "input-label"><i class="fa-solid fa-lock"></i> password</label>
                             </div>
                             <p>invalid password</p>
                         </div>
                         <div class="user-type">
                             <div class="input-field">
                                 <input type="radio" name="userType" value="Teacher" id="Teacher">
-                                <label for="Teacher">Teacher</label>
+                                <label for="Teacher" class = "input-label">Teacher</label>
                             </div>
                             <div class="input-field">
                                 <input type="radio" name="userType" value="Student" id="Student">
-                                <label for="Student">Student</label>
+                                <label for="Student" class = "input-label">Student</label>
                             </div>
                         </div>
                         <input type="submit" value="Sign Up" id="open" class="btn solid" />

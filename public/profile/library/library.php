@@ -251,7 +251,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 file;
             }
             if($isOwner){
-                echo '<li class="add-content for-course"><i class="fa-solid fa-plus"></i>Add</li>';
+                echo '<li class="add-content for-worksheets"><i class="fa-solid fa-plus"></i>Add</li>';
             }
             echo<<< "continueContent"
             </ul>
@@ -282,7 +282,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 file;
             }
             if($isOwner){
-                echo '<li class="add-content for-course"><i class="fa-solid fa-plus"></i>Add</li>';
+                echo '<li class="add-content for-books"><i class="fa-solid fa-plus"></i>Add</li>';
             }
             echo<<< "continueContent"
             </ul>
@@ -313,7 +313,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                 file;
             }
             if($isOwner){
-                echo '<li class="add-content for-course"><i class="fa-solid fa-plus"></i>Add</li>';
+                echo '<li class="add-content for-resources"><i class="fa-solid fa-plus"></i>Add</li>';
             }
             echo<<< "continueContent"
             </ul>

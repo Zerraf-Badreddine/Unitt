@@ -8,6 +8,8 @@
     padding: 30px;
     background: rgba(53, 51, 91, 0.2);
     border-radius: 10px;
+    width: 400px;
+    box-sizing: border-box;
   }
   
   .upload-form select,
@@ -43,11 +45,22 @@
     font-family: Poppins, sans-serif;
     font-size: 14px;
     text-align: center;
-    transition: background 0.3s;
+    transition: background 0.3s, transform 0.1s;
+    width: 100%; /* Make buttons full width */
+    border: none; /* Ensure no border */
+    outline: none; /* Remove any outline */
+    transform: translateY(0); /* Starting position */
+  }
+  
+  .upload-form button:active {
+    transform: translateY(2px); /* Pressed down effect */
+    background: #4837b0; /* Slightly darker color when pressed */
   }
   
   .upload-form button:hover {
-    background: #5143c7; /* Hover effect to match */
+    background: #5143c7;
+    transform: translateY(-1px); /* Slight lift on hover */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Add subtle shadow on hover */
   }
   
   
@@ -77,6 +90,7 @@
     font-size: 0.9rem;
     color: #666;
     margin: -45px 0 12px 0;
+    max-width: 90%;
 }
 
 .contact-link {
@@ -181,6 +195,7 @@ width: 163px;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  max-width: 100%;
 }
 select:focus > option:checked { 
   background: var(--color-second) !important;
@@ -199,19 +214,88 @@ select:focus > option:checked {
   font-family: Poppins, sans-serif;
   font-size: 14px;
   text-align: center;
-  transition: background 0.3s;
+  transition: background 0.3s, transform 0.1s;
+  transform: translateY(0); /* Starting position */
+}
+
+.custom-file-label:active {
+  transform: translateY(2px); /* Pressed down effect */
+  background: #4837b0; /* Slightly darker color when pressed */
 }
 
 .custom-file-label:hover {
   background: #5143c7;
+  transform: translateY(-1px); /* Slight lift on hover */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Add subtle shadow on hover */
 }
 
 .file-name {
   color: #fff;
   font-family: Poppins, sans-serif;
   font-size: 14px;
+  max-width: 150px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .uploadButton {
-  max-width: 60%;
+    max-width: none;
+    width: 100%;
+    margin: 0 auto;
+    border: none;
+    outline: none;
+    position: relative;
+    overflow: hidden;
 }
+
+/* Add ripple effect on click */
+.uploadButton::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform .5s, opacity 1s;
+}
+
+.uploadButton:active::after {
+    transform: scale(0, 0);
+    opacity: .3;
+    transition: 0s;
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+#uploadSpinner {
+  display: inline-block;
+  color: var(--color-second);
+  animation: spin 1s linear infinite;
+  transform-origin: center center; /* Explicitly set to center */
+}
+.spinner-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+[required]:invalid {
+  border-color: #ff0060 !important;
+}
+
+

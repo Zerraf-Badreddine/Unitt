@@ -11,7 +11,7 @@ $sql = "SELECT
             CONCAT(USER.FNAME, ' ', USER.LNAME) AS Sender
         FROM 
             NOTIFICATIONS
-        JOIN 
+        LEFT JOIN 
             USER ON NOTIFICATIONS.Sender = USER.USERID
         WHERE 
             NOTIFICATIONS.Receiver = ? 
@@ -65,6 +65,7 @@ $conn->close();
         <div class="notifications-page">
             <div class="notifications-header">
                 <h2>Notifications</h2>
+                <button id="clear-all-btn" onclick="clearAllNotifications()">Clear All</button>
             </div>
             <div class="notifications-content">
                 <?php if (!empty($notifications)): ?>
@@ -149,7 +150,7 @@ $conn->close();
                                             break;
                                         case 'newUser':
                                             $icon = 'fas fa-user-plus';
-                                            $profileLink = "../profile/Profile.php?id=" . htmlspecialchars($receiverId);
+                                            $profileLink = "../profile/Profile.php?userid=" . htmlspecialchars($receiverId);
                                             $message = "Welcome to Unitt, please finish customizing your profile. <a href=\"$profileLink\" class=\"notification-link\">View Profile</a>";
                                             break;
                                     }
@@ -196,6 +197,27 @@ $conn->close();
                 console.error('Error:', error);
             });
     }
+
+    function clearAllNotifications() {
+        fetch('../../private/remove-all-notifications.php', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+        })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    document.querySelector('.notifications-content').innerHTML = '<p>No notifications available.</p>';
+                } else {
+                    alert('Failed to clear notifications.');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+    }
+
 </script>
 
 </html>

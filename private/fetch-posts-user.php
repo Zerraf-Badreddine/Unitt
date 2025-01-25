@@ -149,8 +149,8 @@ if ($result->num_rows > 0) {
 
         echo '
         <div class="edit-controls" id="edit-controls-' . $post_id . '" style="display: none; margin-top: 10px;">
-        <button onclick="savePostChanges(' . $post_id . ')">Save</button>
-        <button onclick="cancelEdit('. $post_id.' , event)">Cancel</button>
+        <button class="saveEdit" onclick="savePostChanges(' . $post_id . ')">Save</button>
+        <button class="saveEdit" onclick="cancelEdit('. $post_id.' , event)">Cancel</button>
         </div>';
 
 

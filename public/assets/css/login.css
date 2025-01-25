@@ -100,7 +100,7 @@ input:focus {
     border: 1px solid var(--secondary-text);
 }
 
-label {
+.input-label {
     position: absolute;
     font-size: 16px;
     color: var(--secondary-text);
@@ -500,13 +500,13 @@ label {
 
 .educational-email div,
 .forget div,
-div a,
-div a:visited {
-    font-size: 13px;
+.forget-remember a,
+.forget-remember a:visited {
+    font-size: 14px;
     margin-top: 1px;
     color: var(--color-white);
     align-self: flex-start;
-    margin-left: 10px;
+    margin-left: 3px;
     text-decoration: none;
     transition: 0.2s;
 }
@@ -524,7 +524,7 @@ div a:hover {
 }
 
 .educational-email div span:hover,
-.forget div:hover {
+.forget a:hover {
     text-decoration: underline;
     color: var(--color-second);
 }
@@ -580,6 +580,63 @@ div a:hover {
     border-radius: 10px;
 }
 
-.is-active{
+.is-active {
     display: block !important;
+}
+
+.forget-remember {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-left: 0px;
+}
+
+.forget div{
+    margin-top: -2px;
+}
+
+.forget-remember .remember input {
+    width: 15px;
+    height: 15px;
+    cursor: pointer;
+    appearance: none;
+    background-color: #8c8c8c;
+    border: 2px solid var(--color-second);
+    border-radius: 50%;
+    transition: background-color 0.3s, border-color 0.3s;
+    position: relative;
+    padding: 6px;
+}
+
+.forget-remember .remember input:hover {
+    background-color: var(--color-second);
+}
+
+.forget-remember .remember input:checked::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 7px;
+    height: 7px;
+    background-color: #fff;
+    border-radius: 50%; /* Inner circle */
+    transform: translate(-50%, -50%);
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.forget-remember .remember input:checked {
+    background-color: var(--color-second); 
+}
+
+.forget-remember .remember label {
+    width: 15px;
+    height: 15px;
+    position: relative;
+    top: -3px;
+    cursor: pointer;
+}
+
+.forget-remember a {
+    margin-top: 7px;
 }

@@ -25,16 +25,16 @@ body {
   gap: 20px;
 
   /* Enhanced Glassy Acrylic Effect */
-  background: rgba(255, 255, 255, 0.08); /* Lower opacity for more transparency */
-  backdrop-filter: blur(30px) saturate(180%); /* Moderate blur and saturation */
-  -webkit-backdrop-filter: blur(30px) saturate(180%);
+  /* background: rgba(255, 255, 255, 0.08); Lower opacity for more transparency */
+  /* backdrop-filter: blur(30px) saturate(180%); Moderate blur and saturation */
+  /* -webkit-backdrop-filter: blur(30px) saturate(180%); */
   
   /* Subtle Inner Glow */
   border: 0.5px solid rgba(255, 255, 255, 0); /* Slight white border for definition */
   border-radius: 20px;
 
   /* Shadow for Depth */
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); /* Softer and more subtle shadow */
+  /* box-shadow: 0 8px 10px rgba(0, 0, 0, 0.2); Softer and more subtle shadow */
   
   transition: all 0.3s ease;
   margin-top: 100px;
@@ -199,7 +199,7 @@ textarea {
 .submit-btn {
   width: auto;
   padding: 15px;
-  background-color: #7a5cfb;
+  background-color: var(--color-second);
   border: none;
   border-radius: 10px;
   color: #fff;
@@ -215,7 +215,7 @@ textarea {
 }
 
 .submit-btn:hover {
-  background-color: #6346d1;
+  background-color: var(--color-blue-hover);
   transition: background-color 0.3s ease;
 }
 .submit-btn:active {
@@ -377,7 +377,7 @@ width: 163px;
 
 @media (max-width: 1200px) {
   .contact-container {
-    width: 80%;
+    width: 100%;
   }
 }
 @media (max-width: 993px) {

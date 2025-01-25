@@ -18,7 +18,7 @@ session_start(); ?>
     <link rel="stylesheet" href="../assets/css/navbar.css">
     <link rel="stylesheet" href="../assets/css/post-styles.css">
     <link rel="stylesheet" href="../assets/css/user_post.css">
-
+    <link rel="icon" href="../assets/img/unitt_logo_white.png">
     <script src="https://kit.fontawesome.com/206b034fad.js" crossorigin="anonymous"></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

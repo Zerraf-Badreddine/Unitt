@@ -1,4 +1,4 @@
-<?php 
+<?php
 include "../../private/db_connection.php";
 session_start();
 ?>
@@ -12,6 +12,7 @@ session_start();
   <title>Contribute - Unitt</title>
   <link rel="stylesheet" href="../assets/css/contribute.css">
   <link rel="stylesheet" href="../assets/css/about_us.css" />
+  <link rel="icon" href="../assets/img/unitt_logo_white.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/footer.css" />
   <link rel="stylesheet" href="../assets/css/navbar.css" />
   <link rel="stylesheet" href="../assets/css/generalStyle.css" />
@@ -78,7 +79,7 @@ session_start();
 
               // Start the HTML form
               ?>
-              <form method="post" enctype="multipart/form-data" class="upload-form">
+              <form novalidate method="post" enctype="multipart/form-data" class="upload-form">
                 <select class="decorated" name="university" id="university" required>
                   <option value="">Select university</option>
                   <?php
@@ -115,7 +116,7 @@ session_start();
                 </select>
 
                 <input type="text" name="title" id="title" placeholder="Title" required>
-                <textarea name="description" id="description" placeholder="Brief description" rows="3"></textarea>
+                <textarea name="description" id="description" placeholder="Brief description" maxlength="80" rows="1" style="resize: none;"></textarea>
                 <div class="file-input-container">
                   <input type="file" id="file-input" name="file" required />
                   <label for="file-input" class="custom-file-label">Choose File</label>
@@ -123,8 +124,9 @@ session_start();
                 </div>
 
                 <button type="submit" id="uploadButton">Upload</button>
-                <div id="uploadSpinner" style="display:none; color:#ff0060;">Uploading...</div>
-
+                <div class="spinner-container">
+                  <i class="fa-solid fa-spinner" id="uploadSpinner" style="display: none;"></i>
+                </div>
               </form>
               <div id="uploadStatus" style="display:none; color:#ff0060;"></div>
 

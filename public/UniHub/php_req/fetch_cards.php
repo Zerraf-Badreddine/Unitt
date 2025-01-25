@@ -41,12 +41,25 @@ if (isset($_POST['selectedYear']) && isset($_POST['selectedModule'])) {
         // Prepare the result to return in JSON format
         $cards = [];
         while ($row = $result->fetch_assoc()) {
+            // Get contributor name from USERTABLE
+            $sqlUser = "SELECT FNAME, LNAME FROM USER WHERE USERID = ?";
+            $stmtUser = $conn->prepare($sqlUser);
+            $stmtUser->bind_param('i', $row['user_id']);
+            $stmtUser->execute();
+            $resultUser = $stmtUser->get_result();
+            $contributor = "";
+            if ($userRow = $resultUser->fetch_assoc()) {
+                $contributor = $userRow['FNAME'] . " " . $userRow['LNAME'];
+            }
+            $stmtUser->close();
+
             $card = [
                 'cardId' => $row['ID_univ_req'],
                 'contentType' => $row['content_type'],
                 'description' => $row['description'],
                 'uploadedFile' => base64_encode($row['uploaded_file']),  // Base64-encoded BLOB
-                'title' => $row['title']
+                'title' => $row['title'],
+                'contributor' => $contributor
             ];
             $cards[] = $card;
         }

@@ -54,8 +54,7 @@ document.querySelector(".textarea-field").addEventListener("input", (e) => {
 document.getElementById('formpost').addEventListener("submit", async function(event) {
   event.preventDefault();
   const submitButton = document.querySelector(".submit-btn"); // Assuming you have a submit button with id 'submit-btn'
-  submitButton.style.pointerEvents = "none"; // Disable clicks on the button
-  submitButton.style.opacity = "0.5"; // Apply opacity to indicate it's disabled
+
   
   const firstName = document.querySelector(".name-fields input:nth-child(1)");
   const lastName = document.querySelector(".name-fields input:nth-child(2)");
@@ -90,6 +89,8 @@ document.getElementById('formpost').addEventListener("submit", async function(ev
   if (!isValid) {
     return;
   }
+  submitButton.style.pointerEvents = "none"; // Disable clicks on the button
+  submitButton.style.opacity = "0.5"; // Apply opacity to indicate it's disabled
 
   // Create FormData object
   const formData = new FormData();

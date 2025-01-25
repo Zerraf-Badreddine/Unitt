@@ -1,3 +1,28 @@
+<?php
+require_once "../../private/db_connection.php";
+session_start();
+  //get the user data if he remember his login in period of 30days
+if (!isset($_SESSION['USERID']) && isset($_COOKIE['rememberMe'])) {
+  $cookieData = json_decode(base64_decode($_COOKIE['rememberMe']), true);
+  if (isset($cookieData['USERID'], $cookieData['REGISTER_EMAIL'])) {
+      $stmt = $conn->prepare("SELECT * FROM USER WHERE USERID = ? AND REGISTER_EMAIL = ?");
+      $stmt->bind_param("is", $cookieData['USERID'], $cookieData['REGISTER_EMAIL']);
+      $stmt->execute();
+      $result = $stmt->get_result();
+
+      if ($result->num_rows === 1) {
+          $user = $result->fetch_assoc();
+          $_SESSION['USERID'] = $user['USERID'];
+          $_SESSION['FNAME'] = $user['FNAME'];
+          $_SESSION['LNAME'] = $user['LNAME'];
+          $_SESSION['REGISTER_EMAIL'] = $user['REGISTER_EMAIL'];
+          $_SESSION['USER_ROLE'] = $user['USER_ROLE'];
+      }
+  }
+}
+ ?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -10,6 +35,7 @@
   <link rel="stylesheet" href="../assets/css/generalStyle.css" />
   <!-- <link rel="stylesheet" href="../assets/css/upload_file.css" /> -->
   <link rel="stylesheet" href="../assets/css/schools.css">
+  <link rel="icon" href="../assets/img/unitt_logo_white.png" type="image/png">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=check" />
   <!-- <script type="text/javascript" src="../assets/js/upload_options.js" defer></script> -->
   <script defer type="module" src="https://kit.fontawesome.com/ad3152a4ce.js" crossorigin="anonymous"></script>
@@ -20,6 +46,7 @@
 </head>
 
 <body>
+
   <?php include './components/unihub_sidebar.php'; ?>
   <main>
     <p id="first-warning">Please select a university, year and module to start </p>

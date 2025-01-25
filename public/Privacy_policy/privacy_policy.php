@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy | unitt</title>
   <link rel="stylesheet" href="../assets/css/privacy_policy.css">
+  <link rel="icon" href="../assets/img/unitt_logo_white.png" type="image/png">
   <link rel="stylesheet" href="../assets/css/footer.css" />
   <link rel="stylesheet" href="../assets/css/navbar.css" />
   <link rel="stylesheet" href="../assets/css/generalStyle.css">
