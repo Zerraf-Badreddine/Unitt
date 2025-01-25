@@ -159,6 +159,7 @@ line-height: normal;
 
 /* Media Queries for Frame1 */
 @media (max-width: 1083px) {
+
   .wrapper .left .title p {
     font-size: 80px;
   }
@@ -179,6 +180,9 @@ line-height: normal;
 }
 
 @media (max-width: 728px) {
+  .scroll-down-container {
+    display: none;
+  }
   .wrapper {
     flex-direction: column;
     gap: 35px;
