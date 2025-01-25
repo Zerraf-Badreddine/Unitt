@@ -6,8 +6,6 @@ document.addEventListener("DOMContentLoaded", () => {
       const requestId = button.dataset.id;
       const action = button.dataset.action;
 
-      console.log(`Sending Request ID: ${requestId}, Action: ${action}`); // Debug
-
       try {
         const response = await fetch("register_requests.php", {
           method: "POST",
@@ -18,10 +16,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const textResponse = await response.text();
-        console.log("Raw Response:", textResponse); // Debug raw response
 
         try {
-          const result = JSON.parse(textResponse); // Parse JSON
+          const result = JSON.parse(textResponse);
           if (result.success) {
             alert(result.message);
             window.location.reload();
@@ -30,10 +27,8 @@ document.addEventListener("DOMContentLoaded", () => {
           }
         } catch (parseError) {
           alert("Failed to handle request: Invalid JSON response.");
-          console.error("Response was not valid JSON:", textResponse);
         }
       } catch (error) {
-        console.error("Request failed:", error);
         alert("An error occurred while handling the request.");
       }
     });

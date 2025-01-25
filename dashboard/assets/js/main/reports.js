@@ -5,30 +5,24 @@ document.addEventListener("DOMContentLoaded", () => {
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
 
-      // Get the submit button and spinner elements
-      const submitButton = form.querySelector("button[type='submit']");
+      const submitButton = form.querySelector(".done-btn");
       const spinner = document.createElement("span");
       spinner.className = "spinner";
       spinner.style.display = "inline-block";
       spinner.innerHTML = `<i class="fa fa-spinner fa-spin"></i>`;
       submitButton.parentElement.appendChild(spinner);
 
-      // Disable the submit button while processing
-      submitButton.disabled = true;
+      submitButton.classList.add("disabled");
+      submitButton.textContent = "Sending...";
 
       const reportId = form.getAttribute("data-report-id");
       const selectedAction = form.querySelector(
         "input[name='violation']:checked"
       ).value;
 
-      console.log(
-        `Form submitted for Report ID: ${reportId}, Action: ${selectedAction}`
-      ); // Debug: Ensure form is submitted
-
-      // Get the closest <tr> element to correctly target the relevant row
       const row = form.closest("tr");
 
-      // Get reporter ID
+      // reporter ID
       const reporterElement = row.querySelector(
         "td:nth-child(2) .info-name a[data-user-id]"
       );
@@ -41,7 +35,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
       const reporterId = reporterElement.getAttribute("data-user-id");
 
-      // Get violator ID
+      // violator ID
       const violatorElement = row.querySelector(
         "td:nth-child(3) .info-name a[data-user-id]"
       );
@@ -56,7 +50,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
       console.log(`Reporter ID: ${reporterId}, Violator ID: ${violatorId}`); // Debug: Ensure IDs are correctly fetched
 
-      // Ask for reason and duration if the action is "ban"
       let banReason = "";
       let banDuration = "";
       if (selectedAction === "ban") {
@@ -84,7 +77,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       }
 
-      // Prepare the data to send
+      // prepare the data to send
       const data = {
         action: selectedAction,
         reportId: reportId,
@@ -94,9 +87,7 @@ document.addEventListener("DOMContentLoaded", () => {
         banDuration: banDuration,
       };
 
-      console.log("Sending data to backend:", data); // Debug: Log payload before sending
-
-      // Send the data to the backend
+      // send data to backend
       try {
         const response = await fetch("reports.php", {
           method: "POST",
@@ -107,7 +98,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         const result = await response.json();
-        console.log("Processed response from backend:", result); // Debug: Log processed response
 
         if (result.success) {
           alert(result.message);
@@ -116,12 +106,11 @@ document.addEventListener("DOMContentLoaded", () => {
           alert("Failed to handle the report: " + result.message);
         }
       } catch (error) {
-        console.error("Error during fetch:", error); // Debug: Log fetch error
         alert("An error occurred: " + error.message);
       } finally {
-        // Hide spinner and enable the button
+        // hide spinner and enable the button
         spinner.style.display = "none";
-        submitButton.disabled = false;
+        submitButton.classList.remove("disabled");
       }
     });
   });
