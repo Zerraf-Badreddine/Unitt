@@ -357,6 +357,7 @@ width: 163px;
 
 .email-popup-show {
   display: flex;
+
 }
 .background-blur {
   position: fixed;
@@ -453,5 +454,11 @@ width: 163px;
   .contact-image {
     max-width: 100px;
     margin: 0;
+  }
+  .email-popup-show {
+    display: flex;
+    top: 0%;
+    transform: translateY(-50%);
+    
   }
 }
