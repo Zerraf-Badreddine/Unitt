@@ -10,7 +10,7 @@ if (!isset($_SESSION['USERID']) && isset($_COOKIE['rememberMe'])) {
         $stmt->bind_param("is", $cookieData['USERID'], $cookieData['REGISTER_EMAIL']);
         $stmt->execute();
         $result = $stmt->get_result();
-        
+
         if ($result->num_rows === 1) {
             $user = $result->fetch_assoc();
             $_SESSION['USERID'] = $user['USERID'];
@@ -40,13 +40,14 @@ if ($userId) {
 }
 ?>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Langar&family=Squada+One&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Langar&family=Squada+One&display=swap');
 </style>
 <header class="header">
     <nav class="navbar">
         <div class="logo-text-container">
-        <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-logo"><img width="50px" height="50px" src="<?php echo BASE_URL; ?>/assets/img/unitt_logo_white.png" /></a>
-        <p>UNITT</p>
+            <a href="<?php echo BASE_URL . '/homepage/homepage.php'; ?>" class="nav-logo"><img width="50px"
+                    height="50px" src="<?php echo BASE_URL; ?>/assets/img/unitt_logo_white.png" /></a>
+            <p>UNITT</p>
         </div>
         <ul class="nav-menu">
             <li class="nav-item active">
@@ -62,22 +63,18 @@ if ($userId) {
                 <a href="<?php echo BASE_URL . '/About_us/about_us.php'; ?>" class="nav-link">About Us</a>
             </li>
 
-            <?php 
-            if($userId){
-            echo <<< "here"
-            <li class="nav-item">
-                <a href="/Unitt/public/profile/Profile.php?userid=$userId">
-                    <img src="$profilePic" alt="Profile Picture">
+            <?php
+            if ($userId) {
+                echo "
+            <li class='nav-item'>
+                <a href='/Unitt/public/profile/Profile.php?userid=$userId'>
+                    <img src='$profilePic' alt='Profile Picture'>
                 </a>
-            </li>
-            here;
-            }
-            else{
+            </li>";
+            } else {
                 echo '<li class="nav-item">
-                <a href="' . BASE_URL . '/auth/SignInUp.php" class="nav-link">Join Us</a>
+                <a href="' . BASE_URL . '/auth/SignInUp.php" class="nav-link join">Join Us</a>
             </li>';
-            
-
             }
             ?>
         </ul>
@@ -88,3 +85,25 @@ if ($userId) {
         </div>
     </nav>
 </header>
+
+<script>
+    const hamburger = document.querySelector(".bars");
+    const navMenu = document.querySelector(".nav-menu");
+
+    hamburger.addEventListener("click", mobileMenu);
+
+    function mobileMenu() {
+        hamburger.classList.toggle("active");
+        navMenu.classList.toggle("active");
+    }
+
+    const navLink = document.querySelectorAll(".nav-link");
+
+    navLink.forEach((n) => n.addEventListener("click", closeMenu));
+
+    function closeMenu() {
+        hamburger.classList.remove("active");
+        navMenu.classList.remove("active");
+    }
+
+</script>
