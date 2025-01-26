@@ -335,7 +335,7 @@ document.addEventListener("DOMContentLoaded", function () {
       "a.module-button.selected-button"
     );
 
-    if (selectedYear && selectedModule) {
+    if (selectedYear && selectedModule ) {
       const selectedYearName = selectedYear.textContent.trim();
       const selectedModuleName = selectedModule.textContent.trim();
       showSpinner();
@@ -422,7 +422,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 popup.classList.add("card-popup");
                 popup.textContent = card.description
                   ? card.description + " - " + card.contributor
-                  : "No description available.";
+                  : "No description available" + " - " + card.contributor;
 
                 // Position the popup near the mouse
                 popup.style.left = `${event.pageX}px`;
