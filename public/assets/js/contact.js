@@ -25,8 +25,8 @@ function validateField(field, errorSelector, validationFn) {
 
 // Define validation functions for individual fields
 const validations = {
-  firstName: (value) => value.length > 0,
-  lastName: (value) => value.length > 0,
+  firstName: (value) => value.length > 1,
+  lastName: (value) => value.length > 1,
   phoneNumber: (value) => /^(05|06|07)\d{8}$/.test(value),
   email: (value) => /\S+@\S+\.\S+/.test(value),
   message: (value) => value.length >= 50,

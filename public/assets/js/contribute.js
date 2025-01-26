@@ -35,8 +35,11 @@ document.addEventListener('DOMContentLoaded', function() {
         moduleSelect.innerHTML = '<option value="">Select Module</option>';
 
         if (selectedUniversity) {
+            // Create form data for the request
             const formData = new FormData();
             formData.append('university', selectedUniversity);
+
+            // Make AJAX request to get years
             fetch('./get_years.php', {
                 method: 'POST',
                 body: formData
@@ -148,83 +151,44 @@ function showPopup() {
 
 
 
-  document.querySelector('.upload-form').addEventListener('submit', function(e) {
-    e.preventDefault();
+  document.querySelector('.upload-form').addEventListener('submit', function (e) {
+    e.preventDefault(); // Prevent default form submission
 
-    // Reset previous error states
-    this.querySelectorAll('.error-highlight').forEach(el => {
-        el.classList.remove('error-highlight');
-    });
-
-    // Validation
-    const requiredFields = this.querySelectorAll('[required]');
-    let isValid = true;
-
-    requiredFields.forEach(field => {
-        const isSelect = field.tagName === 'SELECT';
-        if (!field.value || field.value.trim() === '' || (isSelect && field.value === '')) {
-            field.classList.add('error-highlight');
-            isValid = false;
-        }
-    });
-    
-
-    // File input special validation
-    const fileInput = document.getElementById('file-input');
-    if (!fileInput.files.length) {
-        fileInput.classList.add('error-highlight');
-        isValid = false;
-    }
-
-    // Stop if invalid
-    if (!isValid) {
-        return;
-    }
-
-    // Proceed with form submission logic...
-    const formData = new FormData(this);
+    const form = e.target; // Reference the form
+    const formData = new FormData(form); // Collect all form data
+    // Show uploading spinner
     const uploadSpinner = document.getElementById('uploadSpinner');
     const uploadStatus = document.getElementById('uploadStatus');
 
-    uploadSpinner.style.display = 'inline-block';
-    uploadStatus.style.display = 'none';
+    uploadSpinner.style.display = 'block';
 
+    // Send the form data to PHP
     fetch('./contribute_submission.php', {
         method: 'POST',
-        body: formData,
+        body: formData, // Send form data
     })
-    .then(response => response.json())
-    .then(data => {
-        uploadSpinner.style.display = 'none';
+    .then((response) => response.json()) // Parse JSON response
+    .then((data) => {
+        uploadSpinner.style.display = 'none'; // Hide spinner
         uploadStatus.style.display = 'block';
         
         if (data.success) {
             uploadStatus.textContent = 'Upload successful!';
             showPopup();
+        } else if (data.error === 'You must be logged in to contribute.') {
+            // If the error message is about not being logged in
+            uploadStatus.textContent = 'You must be logged in to contribute.';
+            alert('Please log in to contribute.');
         } else {
             uploadStatus.textContent = 'Error: ' + data.error;
             showPopupFail();
         }
     })
-    .catch(error => {
+    .catch((error) => {
         uploadSpinner.style.display = 'none';
         uploadStatus.style.display = 'block';
         uploadStatus.textContent = 'An error occurred: ' + error.message;
     });
 });
 
-// Add CSS to highlight errors
-const style = document.createElement('style');
-style.textContent = `
-    .error-highlight {
-        border: 2px solid red !important;
-    }
-`;
-document.head.appendChild(style);
-
-// Remove error highlight when user interacts
-document.querySelector('.upload-form').addEventListener('input', function(e) {
-    if (e.target.classList.contains('error-highlight')) {
-        e.target.classList.remove('error-highlight');
-    }
-});
+  
