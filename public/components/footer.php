@@ -1,5 +1,5 @@
 <footer class="footer">
-    <div class="container row">
+    <div class="container-footer row">
         <div class="footer-col">
             <h4>company</h4>
             <ul>
