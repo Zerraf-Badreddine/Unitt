@@ -198,7 +198,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <?php include '../components/navbar.php'?>
     </header>
     <div class="container">
-        <form action="" method="POST" enctype="multipart/form-data">
+        <form action="" method="POST" enctype="multipart/form-data" novalidate>
             <div class="pic">
                 <input type="file" id="changePic" name="PICTURE" accept="image/jpeg, image/png, image/jpg" />
 
@@ -263,7 +263,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                     <div class="checking">
                         <div class="input-field">
                             <input type="url" name="linkedin" placeholder=""
-                                value="<?php echo isset($UserInfo["LINKEDINLINK"]) ? $UserInfo["FACEBOOKLINK"] : ""?>" />
+                                value="<?php echo isset($UserInfo["LINKEDINLINK"]) ? $UserInfo["LINKEDINLINK"] : ""?>" />
                             <label><i class="fa-brands fa-linkedin"></i><span>LinkedIn</span></label>
                         </div>
                         <p class="error-message">Invalid LinkedIn URL</p>
