@@ -357,7 +357,13 @@ width: 163px;
 
 .email-popup-show {
   display: flex;
+  position: fixed; /* Anchor to the viewport */
 
+  top: 50%; /* Start positioning from 50% of the viewport height */
+  left: 50%; /* Start positioning from 50% of the viewport width */
+  transform: translate(-50%, -50%); /* Shift the element back to center */
+  z-index: 101; /* Keep above the background blur */
+  
 }
 .background-blur {
   position: fixed;
@@ -456,9 +462,6 @@ width: 163px;
     margin: 0;
   }
   .email-popup-show {
-    display: flex;
-    top: 0%;
-    transform: translateY(-50%);
     
   }
 }

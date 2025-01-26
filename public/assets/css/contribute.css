@@ -115,10 +115,10 @@ main {
   height: 303px;
   border-radius: 20px;
   background: rgba(140, 140, 140, 0.68);
-  position: absolute;
+  /* position: absolute; */
   top: 1100px;
   left: 50%;
-  transform: translate(-50%, -50%);
+  /* transform: translate(-50%, -50%); */
   justify-content: center;
   align-items: center;
   display: none;
@@ -168,6 +168,12 @@ width: 163px;
 
 .upload-popup-show {
   display: flex;
+  position: fixed; /* Anchor to the viewport */
+
+  top: 50%; /* Start positioning from 50% of the viewport height */
+  left: 50%; /* Start positioning from 50% of the viewport width */
+  transform: translate(-50%, -50%); /* Shift the element back to center */
+  z-index: 101; /* Keep above the background blur */
 }
 
 .background-blur {
