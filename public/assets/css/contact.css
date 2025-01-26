@@ -261,43 +261,8 @@ textarea {
   align-items: center;
   gap: 10px;
   margin-left: 8px;
+  margin: -6px 8px;
 }
-/* .last-name-error,
-.email-error,
-.phone-error,
-.textarea-error,
-.first-name-error {
-  background-color: #a03a3a;
-  color: white;
-  font-size: 12px;
-  margin-left: 10px;
-  width: fit-content;
-  padding: 10px;
-  border-radius: 10px;
-  position: absolute;
-  left: 0;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  box-shadow: 10px;
-  display: none;
-}
-.first-name-error {
-  top: 100px;
-}
-.last-name-error {
-  top: 150px;
-}
-.phone-error {
-  top: 200px;
-}
-.email-error {
-  top: 250px;
-}
-.textarea-error {
-  top: 300px;
-}
- */
 
 .email-succeed,.email-fails {
   width: 293px;
@@ -455,6 +420,7 @@ width: 163px;
   .char-counter {
     margin-right: 5px;
     text-align: right;
+    margin-bottom: -10px;
   }
 
   .contact-image {
