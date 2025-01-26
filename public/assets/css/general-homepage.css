@@ -308,3 +308,49 @@
 .saveEdit:hover {
   background-color: var(--color-blue-hover);
 }
+
+@media (max-width: 600px) {
+  .link-in-post {
+      display: inline-block; 
+      overflow: hidden; 
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100px; 
+  }
+
+  .link-in-post::after {
+      content: "link"; 
+      display: inline-block;
+      margin-left: 5px;
+  }
+
+  .link-in-post::before {
+      content: none;
+  }
+}
+
+/* Default styling for tags */
+.filters .filter {
+  display: inline-block;
+  margin-right: 5px;
+  padding: 5px 10px;
+  background-color: #f0f0f0;
+  border-radius: 15px;
+  font-size: 0.9em;
+  color: #333;
+}
+
+/* Media query for screens smaller than 400px */
+@media (max-width: 400px) {
+  .filters .filter {
+      display: none; /* Hide all tags by default */
+  }
+
+  .filters .filter:first-child {
+      display: inline-block; /* Show only the first tag */
+  }
+
+  .filters .filter:first-child::after {
+      content: "..."; /* Add ellipsis after the first tag */
+  }
+}

@@ -195,7 +195,7 @@ if ($comment_result->num_rows > 0) {
                         <?php endif; ?>
                         <p class="post-text"><?= $post_desc ?></p>
                         <?php if (!empty($post_link)): ?>
-                            <a href="<?= $post_link ?>" target="_blank"><?= $post_link ?></a>
+                            <a class="link-in-post" href="<?= $post_link ?>" target="_blank"><?= $post_link ?></a>
                         <?php endif; ?>
                         <div class="post-footer">
                             <div class="post-voting" data-post-id="<?= $post_id ?>">
