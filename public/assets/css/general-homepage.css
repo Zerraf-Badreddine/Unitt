@@ -308,3 +308,23 @@
 .saveEdit:hover {
   background-color: var(--color-blue-hover);
 }
+
+@media (max-width: 600px) {
+  .link-in-post {
+      display: inline-block; 
+      overflow: hidden; 
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 100px; 
+  }
+
+  .link-in-post::after {
+      content: "link"; 
+      display: inline-block;
+      margin-left: 5px;
+  }
+
+  .link-in-post::before {
+      content: none;
+  }
+}
