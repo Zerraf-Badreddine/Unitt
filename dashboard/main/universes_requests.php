@@ -125,7 +125,8 @@ function fetchHandledContributions()
         INNER JOIN year y ON c.year_id = y.ID_year AND y.university_id = un.university_id
         INNER JOIN modules_uh m ON c.module_id = m.ID_module AND m.year_id = y.ID_year
         WHERE c.is_handled IN ('accepted', 'refused')
-        ORDER BY c.handled_date DESC";
+        ORDER BY c.handled_date DESC
+        LIMIT 5";
 
     $stmt = $conn->prepare($query);
     $stmt->execute();
