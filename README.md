@@ -28,14 +28,25 @@ For the **navbar functionality** within the website, ensure the `BASE_URL` varia
 #### Default Configuration
 
 By default, the `BASE_URL` is set to:
-php
+
+```php
+<?php
+// config.php
+
 define('BASE_URL', '/Unitt/public');
+```
 
 #### Updating the `BASE_URL`
 
 If your server's root path differs, update the `BASE_URL` variable accordingly. For example:
-php
+
+```php
+<?php
+// config.php
+
 define('BASE_URL', '/YourProjectRoot/public');
+```
+
 Replace `/YourProjectRoot` with the actual root path of your project.
 
 #### Additional Notes
@@ -44,15 +55,51 @@ This configuration ensures that the navbar can correctly link to all sections of
 
 ## Database Connection Setup
 
-To run the Unitt project, you need to create two database connection files:
+To run the Unitt project, you need to create two database connection files in the specified locations:
 
-1. **`conn.php`** in `/Unitt/dashboard`:
-   - This file should establish a connection to your MySQL database using the appropriate credentials.
+### 1. `conn.php` in `/Unitt/dashboard`
 
-2. **`db_connection.php`** in `/Unitt/private`:
-   - This file should also establish a connection to your MySQL database and be included in various parts of the project to facilitate database interactions.
+This file establishes a connection to your MySQL database using the following format:
 
-### Disclaimer
+```php
+<?php
+define('DB_HOST', 'localhost');
+define('DB_USERNAME', 'root');
+define('DB_PASSWORD', '123');
+define('DB_NAME', 'unitt_db');
+
+function getDbConnection() {
+    try {
+        $conn = new PDO("mysql:host=" . DB_HOST . ";dbname=" . DB_NAME, DB_USERNAME, DB_PASSWORD);
+        $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+        return $conn;
+    } catch (PDOException $e) {
+        error_log("Connection failed: " . $e->getMessage());
+        return null;
+    }
+}
+```
+
+### 2. `db_connection.php` in `/Unitt/private`
+
+This file facilitates database interactions using the following format:
+
+```php
+<?php
+$host = "localhost"; // Database IP address
+$username = "root"; // Database username
+$password = "123"; // Database password
+$dbname = "unitt_db"; // Replace with your database name (optional)
+
+$conn = new mysqli($host, $username, $password, $dbname);
+
+// Check connection
+if ($conn->connect_error) {
+    die("Connection failed: " . $conn->connect_error);
+}
+```
+
+## Disclaimer
 
 While the backup has been tested and confirmed to work with MySQL version 8.0.31 and phpMyAdmin, we do not guarantee compatibility with older versions of MySQL. Ensure your environment matches the suggested configurations to avoid issues.
 
@@ -61,3 +108,4 @@ If you encounter any issues or have further questions, feel free to use AI tools
 ---
 
 For more detailed instructions and troubleshooting, please refer to the documentation or contact support.
+
