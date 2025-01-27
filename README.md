@@ -1,51 +1,63 @@
-# README: SQL Backup and Configuration Instructions
+# Unitt Project
 
-## SQL Backup Information
+Welcome to the Unitt project repository. This document provides essential information for setting up and configuring the Unitt platform, including database connection setup, SQL backup instructions, and configuration details.
 
-This repository contains a MySQL database backup created using **Google Cloud Sql Backup Feature**. The backup has been tested and verified to work successfully with **phpMyAdmin**, but with the following considerations:
+## SQL Backup and Configuration Instructions
 
-### MySQL Version Compatibility
+### SQL Backup Information
+
+This repository contains a MySQL database backup created using the **Google Cloud SQL Backup Feature**. The backup has been tested and verified to work successfully with **phpMyAdmin**, with the following considerations:
+
+#### MySQL Version Compatibility
+
 - The backup was tested with **MySQL version 8.0.31**. Older versions of MySQL may not be fully compatible.
 - To ensure compatibility, we recommend updating your MySQL version to 8.0.31 if you are using phpMyAdmin. This can be achieved by following [this tutorial](https://azibyaqoob.com/how-to-change-mariadb-to-mysql-in-xampp/#:~:text=You%20can%20easily%20replace%20MariaDB,the%20help%20of%20this%20tutorial.&text=New%20XAMPP%20comes%20with%20MariaDB,MariaDB%20with%20MySQL%20in%20XAMPP).
 
-#### About the Tutorial
-- Although the tutorial is intended for replacing MariaDB with MySQL in XAMPP, it can also be used to update the MySQL version in phpMyAdmin.
-- This update is necessary because the default MariaDB version in XAMPP may not be compatible with some database providers (e.g., Google Cloud which was the main provider for our probject database).
-- Follow the tutorial carefully and resolve any errors encountered during the process. For instance:
-  - Issues with the **controller user for phpMyAdmin** can be fixed by recreating the user.
-  - Other problems can be resolved with the help of AI tools like ChatGPT.
+#### Import Recommendation
 
-### Import Recommendation
 - We suggest using **MySQL Workbench** to import the backup since it was tested and it worked seamlessly.
 
-### Safety Verification
+#### Safety Verification
+
 - The backup file has been scanned for potential threats using VirusTotal and confirmed safe. You can view the detailed safety report [here](https://www.virustotal.com/gui/file/959e510da09bffa86733016868c054b29644db65fdb49dfc2db6ed8522301b9d).
 
-## Navbar Configuration
+### Navbar Configuration
 
-For the **navbar functionality** within the website, ensure the `BASE_URL` variable in the `config.php` file is correctly set to match your server's root path. 
+For the **navbar functionality** within the website, ensure the `BASE_URL` variable in the `config.php` file is correctly set to match your server's root path.
 
-### Default Configuration
-- By default, the `BASE_URL` is set to:
-  ```php
-  /Unitt/public
-  ```
+#### Default Configuration
 
-### Updating the `BASE_URL`
-- If your server's root path differs, update the `BASE_URL` variable accordingly. For example:
-  ```php
-  define('BASE_URL', '/YourProjectRoot/public');
-  ```
-  Replace `/YourProjectRoot` with the actual root path of your project.
+By default, the `BASE_URL` is set to:
+php
+define('BASE_URL', '/Unitt/public');
 
-### Additional Notes
-- This configuration ensures that the navbar can correctly link to all sections of the website.
+#### Updating the `BASE_URL`
 
-## Disclaimer
-- While the backup has been tested and confirmed to work with MySQL version 8.0.31 and phpMyAdmin, we do not guarantee compatibility with older versions of MySQL.
-- Ensure your environment matches the suggested configurations to avoid issues.
+If your server's root path differs, update the `BASE_URL` variable accordingly. For example:
+php
+define('BASE_URL', '/YourProjectRoot/public');
+Replace `/YourProjectRoot` with the actual root path of your project.
 
----
+#### Additional Notes
+
+This configuration ensures that the navbar can correctly link to all sections of the website.
+
+## Database Connection Setup
+
+To run the Unitt project, you need to create two database connection files:
+
+1. **`conn.php`** in `/Unitt/dashboard`:
+   - This file should establish a connection to your MySQL database using the appropriate credentials.
+
+2. **`db_connection.php`** in `/Unitt/private`:
+   - This file should also establish a connection to your MySQL database and be included in various parts of the project to facilitate database interactions.
+
+### Disclaimer
+
+While the backup has been tested and confirmed to work with MySQL version 8.0.31 and phpMyAdmin, we do not guarantee compatibility with older versions of MySQL. Ensure your environment matches the suggested configurations to avoid issues.
 
 If you encounter any issues or have further questions, feel free to use AI tools or consult relevant documentation for assistance.
 
+---
+
+For more detailed instructions and troubleshooting, please refer to the documentation or contact support.
