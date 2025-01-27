@@ -1,14 +1,13 @@
 <?php 
 require '../../private/db_connection.php';
+require_once $_SERVER['DOCUMENT_ROOT'] . '/Unitt/config.php';
 session_start();
-
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 require '../../vendor/autoload.php';
-$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv = Dotenv\Dotenv::createImmutable(PRIVATE_PATH);
 $dotenv->load();
-
 function sendEmail($recipient, $subject, $htmlContent)
 {
     $mail = new PHPMailer(true);
