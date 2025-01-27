@@ -5,7 +5,8 @@ use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
 require '../../../vendor/autoload.php';
-
+$dotenv = Dotenv\Dotenv::createImmutable(__DIR__);
+$dotenv->load();
 function sendEmail($recipient, $subject, $htmlContent)
 {
     $mail = new PHPMailer(true);
@@ -14,8 +15,8 @@ function sendEmail($recipient, $subject, $htmlContent)
         $mail->isSMTP();
         $mail->Host = 'smtp.gmail.com';
         $mail->SMTPAuth = true;
-        $mail->Username = 'adm.unitt.db@gmail.com'; // Replace with environment variables for security
-        $mail->Password = 'csgkdoeiviogerbw';       // Replace with environment variables for security
+        $mail->Username = $_ENV['MAIL_USERNAME']; // Replace with environment variables for security
+        $mail->Password = $_ENV['MAIL_PASSWORD'];       // Replace with environment variables for security
         $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
         $mail->Port = 587;
 
