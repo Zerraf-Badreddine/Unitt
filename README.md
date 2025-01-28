@@ -163,19 +163,15 @@ For more detailed instructions and troubleshooting, please refer to the document
 ## 👥 Team Contributions
 
 - **Zerraf Badreddine**  
-    - Role: ENSIA Student  
     - Contributions: Responsible for UniHub, Contact Us, About Us page, and GCloud managing.  
 
 - **Kerai Yassine**  
-    - Role: ENSIA Student  
     - Contributions: Sign up and all user authentication related tasks, user profile, and user library.  
 
 - **Blaha Ibrahim**  
-    - Role: ENSIA Student  
     - Contributions: Homepage feed page and syncing profile with posts.  
 
 - **Akram Khaled Belbakhouche**  
-    - Role: ENSIA Student  
     - Contributions: Landing page and all dashboard functionalities.  
 
 
