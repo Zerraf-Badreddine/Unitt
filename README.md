@@ -59,13 +59,13 @@ Unitt is a student-driven platform designed to facilitate the sharing and access
 
 ---
 
-## 🛡️ SQL Backup and Configuration Instructions
+## SQL Backup and Configuration Instructions
 
-### 💾 SQL Backup Information
+### SQL Backup Information
 
 This repository contains a MySQL database backup created using the **Google Cloud SQL Backup Feature**. The backup has been tested and verified to work successfully with **phpMyAdmin**, with the following considerations:
 
-#### ⚡ MySQL Version Compatibility
+####  MySQL Version Compatibility
 
 - The backup was tested with **MySQL version 8.0.31**. Older versions of MySQL may not be fully compatible.
 - To ensure compatibility, we recommend updating your MySQL version to 8.0.31 if you are using phpMyAdmin. This can be achieved by following [this tutorial](https://azibyaqoob.com/how-to-change-mariadb-to-mysql-in-xampp/#:~:text=You%20can%20easily%20replace%20MariaDB,the%20help%20of%20this%20tutorial.&text=New%20XAMPP%20comes%20with%20MariaDB,MariaDB%20with%20MySQL%20in%20XAMPP).
@@ -78,11 +78,11 @@ This repository contains a MySQL database backup created using the **Google Clou
 
 - The backup file has been scanned for potential threats using VirusTotal and confirmed safe. You can view the detailed safety report [here](https://www.virustotal.com/gui/file/959e510da09bffa86733016868c054b29644db65fdb49dfc2db6ed8522301b9d).
 
-### 🖱️ Navbar Configuration
+### Navbar Configuration
 
 For the **navbar functionality** within the website, ensure the `BASE_URL` variable in the `config.php` file is correctly set to match your server's root path.
 
-#### 🔧 Default Configuration
+####  Default Configuration
 
 By default, the `BASE_URL` is set to:
 ```php
@@ -90,7 +90,7 @@ php
 define('BASE_URL', '/Unitt/public');
 ```
 
-#### ✏️ Updating the `BASE_URL`
+####  Updating the `BASE_URL`
 
 If your server's root path differs, update the `BASE_URL` variable accordingly. For example:
 ```php
@@ -103,7 +103,7 @@ Replace `/YourProjectRoot` with the actual root path of your project.
 
 This configuration ensures that the navbar can correctly link to all sections of the website.
 
-## 🗄️ Database Connection Setup
+## Database Connection Setup
 
 To run the Unitt project, you need to create two database connection files:
 
@@ -111,12 +111,10 @@ To run the Unitt project, you need to create two database connection files:
 
 ```php
 <?php
-// conn.php
-
-define('DB_HOST', 'localhost');
-define('DB_USERNAME', 'root');
-define('DB_PASSWORD', '123');
-define('DB_NAME', 'unitt_db');
+define('DB_HOST', 'localhost'); // Database IP address
+define('DB_USERNAME', 'root'); // Database username
+define('DB_PASSWORD', '123'); // Database user password
+define('DB_NAME', 'unitt_db'); // Database name (if you're using the backup use unitt_db)
 
 function getDbConnection() {
     try {
@@ -134,16 +132,12 @@ function getDbConnection() {
 
 ```php
 <?php
-// db_connection.php
-
 $host = "localhost"; // Database IP address
 $username = "root"; // Database username
-$password = "123"; // Database password
-$dbname = "unitt_db"; // Replace with your database name (optional)
+$password = "123"; // Database user password
+$dbname = "unitt_db"; // Database name (if you're using the backup use unitt_db)
 
 $conn = new mysqli($host, $username, $password, $dbname);
-
-// Check connection
 if ($conn->connect_error) {
     die("Connection failed: " . $conn->connect_error);
 }
@@ -153,7 +147,39 @@ if ($conn->connect_error) {
 
 While the backup has been tested and confirmed to work with MySQL version 8.0.31 and phpMyAdmin, we do not guarantee compatibility with older versions of MySQL. Ensure your environment matches the suggested configurations to avoid issues.
 
+
+## Email Configuration with `ENV`
+To enable email functionality on the website using the PHPMailer library, you need to configure the `.env` file located in /Unitt/private.
+### Instructions : 
+Remember to replace sending_email and email_application_password with your actual email credentials. Using a Gmail account is recommended for its ease of setup and reliability.
+```env
+MAIL_USERNAME=sending_email # The email you want to send emails from
+MAIL_PASSWORD=email_application_password # The email application password (We suggest Gmail for its easy approach)
+```
 ---
 
 For more detailed instructions and troubleshooting, please refer to the documentation or contact support. 😊
+
+## 👥 Team Contributions
+
+- **Zerraf Badreddine**  
+    - Role: ENSIA Student  
+    - Contributions: Responsible for UniHub, Contact Us, About Us page, and GCloud managing.  
+
+- **Kerai Yassine**  
+    - Role: ENSIA Student  
+    - Contributions: Sign up and all user authentication related tasks, user profile, and user library.  
+
+- **Blaha Ibrahim**  
+    - Role: ENSIA Student  
+    - Contributions: Homepage feed page and syncing profile with posts.  
+
+- **Akram Khaled Belbakhouche**  
+    - Role: ENSIA Student  
+    - Contributions: Landing page and all dashboard functionalities.  
+
+
+## 🤝 Contributions
+
+We welcome contributions from the community to enhance the UniHub! If you have academic resources to share, suggestions for improvement, or bug reports, please get involved. Your involvement helps make UniHub better for everyone. Thank you for your support! 🙌
 
