@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 📚 Unitt Project
 
 Welcome to the Unitt project repository! This document provides essential information for setting up and configuring the Unitt platform, including database connection setup, SQL backup instructions, and configuration details. 🚀
@@ -179,3 +180,7 @@ For more detailed instructions and troubleshooting, please refer to the document
 
 We welcome contributions from the community to enhance the UniHub! If you have academic resources to share, suggestions for improvement, or bug reports, please get involved. Your involvement helps make UniHub better for everyone. Thank you for your support! 🙌
 
+=======
+# Unitt
+Unitt is a student-driven platform designed to facilitate the sharing and access of academic resources among university students and staff
+>>>>>>> 71bc8772c48fba8efc321f1f4ad7f47c72ea5d60
