@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+This is a full copy of A Project sadly my University decided to private
 # 📚 Unitt Project
 
 Welcome to the Unitt project repository! This document provides essential information for setting up and configuring the Unitt platform, including database connection setup, SQL backup instructions, and configuration details. 🚀
